@@ -1,0 +1,6060 @@
+{
+  "count": 437,
+  "categories": {
+    "craft/workshop": 281,
+    "fuel station": 70,
+    "industrial/warehouse building": 53,
+    "industrial area": 20,
+    "power plant/generator": 4,
+    "chimney": 4,
+    "factory/works": 3,
+    "wastewater plant": 2
+  },
+  "places": [
+    {
+      "osm_id": "node/765002031",
+      "name": "Nepal Police Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7147674,
+      "longitude": 85.3282512,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Nepal Police Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/945656947",
+      "name": "Mali Oil Stores",
+      "category": "fuel station",
+      "latitude": 27.6986146,
+      "longitude": 85.2998353,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Mali Oil Stores"
+      }
+    },
+    {
+      "osm_id": "node/1380113001",
+      "name": "युनिक  पम्प",
+      "category": "fuel station",
+      "latitude": 27.6714272,
+      "longitude": 85.3396609,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes",
+        "name": "युनिक  पम्प",
+        "name:en": "Unique Fuel Centre",
+        "name:ne": "युनिक  पम्प"
+      }
+    },
+    {
+      "osm_id": "node/1383284254",
+      "name": null,
+      "category": "fuel station",
+      "latitude": 27.6892058,
+      "longitude": 85.3514293,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes"
+      }
+    },
+    {
+      "osm_id": "node/1393448773",
+      "name": "तपस्या ट्रेडर्स",
+      "category": "fuel station",
+      "latitude": 27.6985361,
+      "longitude": 85.3477297,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes",
+        "name": "तपस्या ट्रेडर्स",
+        "name:en": "Tapasya Traders",
+        "name:ne": "तपस्या ट्रेडर्स"
+      }
+    },
+    {
+      "osm_id": "node/1496573246",
+      "name": "गायत्रीदेवी आयल",
+      "category": "fuel station",
+      "latitude": 27.6664536,
+      "longitude": 85.3080675,
+      "address": "एकान्तकुना-नखु सडक",
+      "tags": {
+        "addr:street": "एकान्तकुना-नखु सडक",
+        "amenity": "fuel",
+        "name": "गायत्रीदेवी आयल",
+        "name:en": "Gayatridevi Oil Store"
+      }
+    },
+    {
+      "osm_id": "node/1496676794",
+      "name": "Sajha Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6978425,
+      "longitude": 85.3029265,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Sajha Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/1496676809",
+      "name": "कनक तेल भण्डार",
+      "category": "fuel station",
+      "latitude": 27.69808,
+      "longitude": 85.3027121,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes",
+        "name": "कनक तेल भण्डार",
+        "name:en": "Kanak Oil Store",
+        "name:ne": "कनक तेल भण्डार",
+        "operator": "Kanak Traders"
+      }
+    },
+    {
+      "osm_id": "node/1497159560",
+      "name": "मैतीदेवी पेट्रोल स्टेशन",
+      "category": "power plant/generator",
+      "latitude": 27.7028872,
+      "longitude": 85.3356413,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "generator:source": "solar",
+        "name": "मैतीदेवी पेट्रोल स्टेशन",
+        "name:en": "Maitidevi Petrol Station",
+        "name:ne": "मैतीदेवी पेट्रोल स्टेशन",
+        "power": "generator"
+      }
+    },
+    {
+      "osm_id": "node/1497167607",
+      "name": "Newa Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7143663,
+      "longitude": 85.3034104,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes",
+        "name": "Newa Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/1497543109",
+      "name": "Jayanti Oil Store",
+      "category": "fuel station",
+      "latitude": 27.69468,
+      "longitude": 85.3139466,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Jayanti Oil Store",
+        "phone": "014117311"
+      }
+    },
+    {
+      "osm_id": "node/1810054568",
+      "name": "Sajha Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6796264,
+      "longitude": 85.3171546,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes",
+        "fuel:petrol": "yes",
+        "name": "Sajha Petrol Pump",
+        "operator": "Nepal Oil Corporation"
+      }
+    },
+    {
+      "osm_id": "node/1883860522",
+      "name": "जावलाखेल पेट्रोल पम्प",
+      "category": "fuel station",
+      "latitude": 27.6681702,
+      "longitude": 85.3066096,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "जावलाखेल पेट्रोल पम्प",
+        "name:en": "jawalakhel petrol pump",
+        "name:ne": "जावलाखेल पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/1894220184",
+      "name": "Noorje Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.7237394,
+      "longitude": 85.3331077,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Noorje Tailors",
+        "name:en": "Noorie Tailors"
+      }
+    },
+    {
+      "osm_id": "node/1904133889",
+      "name": "pure land thanka centre",
+      "category": "craft/workshop",
+      "latitude": 27.6742223,
+      "longitude": 85.3253,
+      "address": null,
+      "tags": {
+        "amenity": "arts_centre",
+        "craft": "handicraft",
+        "name": "pure land thanka centre"
+      }
+    },
+    {
+      "osm_id": "node/1905155341",
+      "name": "Ganga Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7394878,
+      "longitude": 85.3378731,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Ganga Petrol Pump",
+        "name:en": "Shita Jasolin"
+      }
+    },
+    {
+      "osm_id": "node/1905248669",
+      "name": "Ajay Furnitures",
+      "category": "craft/workshop",
+      "latitude": 27.7072886,
+      "longitude": 85.3382517,
+      "address": null,
+      "tags": {
+        "craft": "carpenter",
+        "name": "Ajay Furnitures"
+      }
+    },
+    {
+      "osm_id": "node/1914275563",
+      "name": "Aradhana Oil Stores",
+      "category": "fuel station",
+      "latitude": 27.7128984,
+      "longitude": 85.3419217,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Aradhana Oil Stores"
+      }
+    },
+    {
+      "osm_id": "node/1927565367",
+      "name": "ललित मार्केटिङ सेन्टर (ग्यास स्टेशन)",
+      "category": "fuel station",
+      "latitude": 27.668365,
+      "longitude": 85.3338826,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "ललित मार्केटिङ सेन्टर (ग्यास स्टेशन)",
+        "name:en": "Lalit Marketing Center (Gas Station)",
+        "name:ne": "ललित मार्केटिङ सेन्टर (ग्यास स्टेशन)"
+      }
+    },
+    {
+      "osm_id": "node/1933443849",
+      "name": "Three Brothers oil store",
+      "category": "fuel station",
+      "latitude": 27.6875602,
+      "longitude": 85.3375254,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Three Brothers oil store",
+        "toilets:wheelchair": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "osm_id": "node/1936281001",
+      "name": "New Bibek and Binay Furniture",
+      "category": "craft/workshop",
+      "latitude": 27.6874662,
+      "longitude": 85.3380616,
+      "address": null,
+      "tags": {
+        "craft": "carpenter",
+        "name": "New Bibek and Binay Furniture",
+        "shop": "furniture"
+      }
+    },
+    {
+      "osm_id": "node/1936314282",
+      "name": "पेट्रोल पम्प",
+      "category": "fuel station",
+      "latitude": 27.7356212,
+      "longitude": 85.3186039,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "पेट्रोल पम्प",
+        "name:en": "Petrol pump",
+        "name:ne": "पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/1937692238",
+      "name": "Gallery for Unique Creative Arts",
+      "category": "craft/workshop",
+      "latitude": 27.6773666,
+      "longitude": 85.3087087,
+      "address": null,
+      "tags": {
+        "building": "yes",
+        "craft": "handicraft",
+        "name": "Gallery for Unique Creative Arts"
+      }
+    },
+    {
+      "osm_id": "node/1937709196",
+      "name": "Machhindra Oil Centre",
+      "category": "fuel station",
+      "latitude": 27.6705914,
+      "longitude": 85.3207459,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Machhindra Oil Centre",
+        "name:en": "Machhindra Oil Centre"
+      }
+    },
+    {
+      "osm_id": "node/1962190026",
+      "name": "Manjushree Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6671181,
+      "longitude": 85.3235355,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Manjushree Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/1962190540",
+      "name": "Army Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6643454,
+      "longitude": 85.3239003,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Army Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/1962192694",
+      "name": "Bhadrakali Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6987806,
+      "longitude": 85.3169184,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Bhadrakali Petrol Pump",
+        "operator": "Nepal Army"
+      }
+    },
+    {
+      "osm_id": "node/1962196328",
+      "name": "Pani Pokhari Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7289071,
+      "longitude": 85.3250858,
+      "address": "Pani pokhari",
+      "tags": {
+        "addr:street": "Pani pokhari",
+        "amenity": "fuel",
+        "name": "Pani Pokhari Petrol Pump",
+        "name:en": "Trilochan Enterprise Pvt. Ltd"
+      }
+    },
+    {
+      "osm_id": "node/1962196452",
+      "name": "तलेजु पेट्रोल पम्प",
+      "category": "fuel station",
+      "latitude": 27.7349966,
+      "longitude": 85.3198104,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "तलेजु पेट्रोल पम्प",
+        "name:en": "Taleju Petrol Pump",
+        "name:ne": "तलेजु पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/1962197253",
+      "name": "Basundhara Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7384763,
+      "longitude": 85.3261858,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Basundhara Petrol Pump",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "osm_id": "node/1962197285",
+      "name": "Shree Harisiddhi petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6868981,
+      "longitude": 85.342524,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes",
+        "fuel:octane_95": "yes",
+        "name": "Shree Harisiddhi petrol Pump",
+        "self_service": "no"
+      }
+    },
+    {
+      "osm_id": "node/1962216709",
+      "name": "Elite Fuel Concern",
+      "category": "fuel station",
+      "latitude": 27.7292835,
+      "longitude": 85.3462113,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Elite Fuel Concern"
+      }
+    },
+    {
+      "osm_id": "node/1962218893",
+      "name": "बालाजु पेट्रोल पम्प",
+      "category": "fuel station",
+      "latitude": 27.726362,
+      "longitude": 85.3051588,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "बालाजु पेट्रोल पम्प",
+        "name:en": "Balaju Petrol Pump",
+        "name:ne": "बालाजु पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/1982131525",
+      "name": "Jaya Kumari Enterprise",
+      "category": "fuel station",
+      "latitude": 27.7198768,
+      "longitude": 85.3090956,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Jaya Kumari Enterprise"
+      }
+    },
+    {
+      "osm_id": "node/1989508624",
+      "name": "Bikki Electric Center",
+      "category": "craft/workshop",
+      "latitude": 27.6832857,
+      "longitude": 85.3485415,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "name": "Bikki Electric Center",
+        "shop": "electronics"
+      }
+    },
+    {
+      "osm_id": "node/1989508646",
+      "name": "Kantipur Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6844729,
+      "longitude": 85.34563,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Kantipur Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/1989508704",
+      "name": "Tripura Sundari Bhagwati Grill Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.6849689,
+      "longitude": 85.3456139,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Tripura Sundari Bhagwati Grill Workshop"
+      }
+    },
+    {
+      "osm_id": "node/1996660335",
+      "name": "Sano Gaucharan Oil store",
+      "category": "fuel station",
+      "latitude": 27.7118606,
+      "longitude": 85.3343469,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "no",
+        "name": "Sano Gaucharan Oil store"
+      }
+    },
+    {
+      "osm_id": "node/1996660339",
+      "name": "JayaShree Chandra Oil Store",
+      "category": "fuel station",
+      "latitude": 27.7122982,
+      "longitude": 85.3359001,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "JayaShree Chandra Oil Store"
+      }
+    },
+    {
+      "osm_id": "node/2006144735",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7197859,
+      "longitude": 85.3306419,
+      "address": null,
+      "tags": {
+        "craft": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/2017920144",
+      "name": "Bhat Bhatini Super Star Ashik Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.7183957,
+      "longitude": 85.3315327,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Bhat Bhatini Super Star Ashik Tailors"
+      }
+    },
+    {
+      "osm_id": "node/2027885450",
+      "name": "Joshi Carpet Industry",
+      "category": "industrial/warehouse building",
+      "latitude": 27.6915534,
+      "longitude": 85.3295085,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "name": "Joshi Carpet Industry"
+      }
+    },
+    {
+      "osm_id": "node/2074278693",
+      "name": "Youth Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7305145,
+      "longitude": 85.3259214,
+      "address": null,
+      "tags": {
+        "craft": "photographic_laboratory",
+        "name": "Youth Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/2082987723",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.718205,
+      "longitude": 85.3392919,
+      "address": null,
+      "tags": {
+        "craft": "carpenter"
+      }
+    },
+    {
+      "osm_id": "node/2083084811",
+      "name": "Krishna Grill Udhyog",
+      "category": "craft/workshop",
+      "latitude": 27.7224399,
+      "longitude": 85.3386656,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Krishna Grill Udhyog"
+      }
+    },
+    {
+      "osm_id": "node/2084138456",
+      "name": "Smile Digital Color Lab",
+      "category": "craft/workshop",
+      "latitude": 27.7194367,
+      "longitude": 85.3310973,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Smile Digital Color Lab",
+        "phone": "+977014424716"
+      }
+    },
+    {
+      "osm_id": "node/2084372336",
+      "name": "Tip Top Shirting and Suiting",
+      "category": "craft/workshop",
+      "latitude": 27.718704,
+      "longitude": 85.3308277,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Tip Top Shirting and Suiting"
+      }
+    },
+    {
+      "osm_id": "node/2087434220",
+      "name": "Ciko Times Centre",
+      "category": "craft/workshop",
+      "latitude": 27.717898,
+      "longitude": 85.3357522,
+      "address": null,
+      "tags": {
+        "craft": "watchmaker",
+        "name": "Ciko Times Centre"
+      }
+    },
+    {
+      "osm_id": "node/2088200823",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7227687,
+      "longitude": 85.3228568,
+      "address": null,
+      "tags": {
+        "craft": "carpenter"
+      }
+    },
+    {
+      "osm_id": "node/2088287978",
+      "name": "Narayan Grill Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.7215078,
+      "longitude": 85.3366565,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Narayan Grill Workshop"
+      }
+    },
+    {
+      "osm_id": "node/2088458815",
+      "name": "A-One Ladies Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.7214795,
+      "longitude": 85.3377681,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "A-One Ladies Tailors"
+      }
+    },
+    {
+      "osm_id": "node/2088458834",
+      "name": "Rising photo studio",
+      "category": "craft/workshop",
+      "latitude": 27.7216389,
+      "longitude": 85.3356443,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Rising photo studio"
+      }
+    },
+    {
+      "osm_id": "node/2089552901",
+      "name": "Baidhath Furniture House",
+      "category": "craft/workshop",
+      "latitude": 27.7194586,
+      "longitude": 85.3241241,
+      "address": null,
+      "tags": {
+        "craft": "carpenter",
+        "name": "Baidhath Furniture House"
+      }
+    },
+    {
+      "osm_id": "node/2089705232",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7302518,
+      "longitude": 85.3283164,
+      "address": null,
+      "tags": {
+        "craft": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/2090724874",
+      "name": "New Sagarmatha Grill Udhyog",
+      "category": "craft/workshop",
+      "latitude": 27.7174246,
+      "longitude": 85.3248621,
+      "address": null,
+      "tags": {
+        "craft": "metal_works",
+        "name": "New Sagarmatha Grill Udhyog"
+      }
+    },
+    {
+      "osm_id": "node/2090735379",
+      "name": "Google & Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7164761,
+      "longitude": 85.3331745,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Google & Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/2090742153",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7279705,
+      "longitude": 85.3348058,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction"
+      }
+    },
+    {
+      "osm_id": "node/2090824704",
+      "name": "Sarita ladies Tailor",
+      "category": "craft/workshop",
+      "latitude": 27.7268374,
+      "longitude": 85.3260127,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Sarita ladies Tailor"
+      }
+    },
+    {
+      "osm_id": "node/2090824707",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7234774,
+      "longitude": 85.3257976,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker"
+      }
+    },
+    {
+      "osm_id": "node/2091833597",
+      "name": "Dhan Ganesh Grill Udyog",
+      "category": "craft/workshop",
+      "latitude": 27.7211271,
+      "longitude": 85.3380421,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Dhan Ganesh Grill Udyog"
+      }
+    },
+    {
+      "osm_id": "node/2091836378",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.7202788,
+      "longitude": 85.3228161,
+      "address": null,
+      "tags": {
+        "industrial": "mill"
+      }
+    },
+    {
+      "osm_id": "node/2093231477",
+      "name": "Creative Classes",
+      "category": "craft/workshop",
+      "latitude": 27.71561,
+      "longitude": 85.3304051,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Creative Classes"
+      }
+    },
+    {
+      "osm_id": "node/2093231492",
+      "name": "New Manakamana Sabitri Grill Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.715757,
+      "longitude": 85.331896,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "New Manakamana Sabitri Grill Workshop"
+      }
+    },
+    {
+      "osm_id": "node/2094299960",
+      "name": "Shree Ganesh Grill and Wrought Furniture Centre",
+      "category": "craft/workshop",
+      "latitude": 27.7147552,
+      "longitude": 85.3322725,
+      "address": null,
+      "tags": {
+        "building": "shed",
+        "craft": "metal_construction",
+        "name": "Shree Ganesh Grill and Wrought Furniture Centre"
+      }
+    },
+    {
+      "osm_id": "node/2097794107",
+      "name": "Panchakanya Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7304227,
+      "longitude": 85.3362255,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Panchakanya Photo Studio",
+        "shop": "photo"
+      }
+    },
+    {
+      "osm_id": "node/2101277338",
+      "name": "Manakamana Astha Catering and Tent House",
+      "category": "craft/workshop",
+      "latitude": 27.7114953,
+      "longitude": 85.3339559,
+      "address": null,
+      "tags": {
+        "craft": "caterer",
+        "name": "Manakamana Astha Catering and Tent House"
+      }
+    },
+    {
+      "osm_id": "node/2102709327",
+      "name": "Shree Mahalaxmi Carving Centre",
+      "category": "craft/workshop",
+      "latitude": 27.7119996,
+      "longitude": 85.3339607,
+      "address": null,
+      "tags": {
+        "craft": "carpenter",
+        "name": "Shree Mahalaxmi Carving Centre"
+      }
+    },
+    {
+      "osm_id": "node/2102896755",
+      "name": "Bhagwati Watch Center",
+      "category": "craft/workshop",
+      "latitude": 27.7127657,
+      "longitude": 85.3284956,
+      "address": null,
+      "tags": {
+        "craft": "watchmaker",
+        "name": "Bhagwati Watch Center"
+      }
+    },
+    {
+      "osm_id": "node/2102896760",
+      "name": "Lucky Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.712759,
+      "longitude": 85.3285335,
+      "address": null,
+      "tags": {
+        "craft": "photographic_laboratory",
+        "name": "Lucky Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/2102896762",
+      "name": "Om Ghadi Center",
+      "category": "craft/workshop",
+      "latitude": 27.7127472,
+      "longitude": 85.3286231,
+      "address": null,
+      "tags": {
+        "craft": "watchmaker",
+        "name": "Om Ghadi Center"
+      }
+    },
+    {
+      "osm_id": "node/2122376233",
+      "name": "Sita Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6881403,
+      "longitude": 85.2867512,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "brand": "PETROL PUMP",
+        "name": "Sita Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/2166417335",
+      "name": "मायाराम भोलाराम पेट्रोल पम्प",
+      "category": "fuel station",
+      "latitude": 27.69381,
+      "longitude": 85.3144951,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "मायाराम भोलाराम पेट्रोल पम्प",
+        "name:en": "Mayaram Bholaram Petrol Pump",
+        "name:ne": "मायाराम भोलाराम पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/2166427222",
+      "name": "Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6972204,
+      "longitude": 85.2957035,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/2188312994",
+      "name": "Ujjwal Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.666214,
+      "longitude": 85.3322667,
+      "address": "Ring Road, Lalitpur Municipality",
+      "tags": {
+        "addr:city": "Lalitpur Municipality",
+        "addr:postcode": "44700",
+        "addr:street": "Ring Road",
+        "amenity": "fuel",
+        "ele": "1297",
+        "fuel:diesel": "yes",
+        "fuel:octane_91": "yes",
+        "name": "Ujjwal Petrol Pump",
+        "name:en": "Ujjwal Petrol Pump",
+        "name:ne": "उज्जवल पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/2214528977",
+      "name": "शिव शक्ति पेट्रोल पम्प",
+      "category": "fuel station",
+      "latitude": 27.6604102,
+      "longitude": 85.318898,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "शिव शक्ति पेट्रोल पम्प",
+        "name:en": "Shiva Shakti Petrol Pump",
+        "name:ne": "शिव शक्ति पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/2584769290",
+      "name": "श्री महालक्ष्मी विश्वकर्मा व्यापारी",
+      "category": "fuel station",
+      "latitude": 27.6576467,
+      "longitude": 85.3224805,
+      "address": "सातदोबाटो-टिकाभैरब सडक, Satdobato",
+      "tags": {
+        "addr:city": "Satdobato",
+        "addr:street": "सातदोबाटो-टिकाभैरब सडक",
+        "amenity": "fuel",
+        "fuel:Petrol": "yes",
+        "fuel:diesel": "yes",
+        "name": "श्री महालक्ष्मी विश्वकर्मा व्यापारी",
+        "name:en": "Shri Mahalaxmi Bishwakarma Traders",
+        "name:ne": "श्री महालक्ष्मी विश्वकर्मा व्यापारी",
+        "phone": "01-5541988"
+      }
+    },
+    {
+      "osm_id": "node/2796675183",
+      "name": "People's Digital Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7144396,
+      "longitude": 85.3083846,
+      "address": null,
+      "tags": {
+        "craft": "photographic_laboratory",
+        "name": "People's Digital Studio"
+      }
+    },
+    {
+      "osm_id": "node/2808807923",
+      "name": "Puja Catering and Rental Service",
+      "category": "craft/workshop",
+      "latitude": 27.7165274,
+      "longitude": 85.3050899,
+      "address": null,
+      "tags": {
+        "craft": "caterer",
+        "name": "Puja Catering and Rental Service"
+      }
+    },
+    {
+      "osm_id": "node/3071592563",
+      "name": "S.K.V. Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7323053,
+      "longitude": 85.3147074,
+      "address": "Samakhusi Marg, Kathmandu",
+      "tags": {
+        "addr:city": "Kathmandu",
+        "addr:street": "Samakhusi Marg",
+        "craft": "photographer",
+        "name": "S.K.V. Photo Studio",
+        "note": "Remember for all type of photography as well as for mobile repairing.",
+        "opening_hours": "09:30-19:30",
+        "phone": "014380503"
+      }
+    },
+    {
+      "osm_id": "node/3074585316",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7173042,
+      "longitude": 85.3472449,
+      "address": null,
+      "tags": {
+        "craft": "photographic_laboratory"
+      }
+    },
+    {
+      "osm_id": "node/3158106720",
+      "name": "ज्ञानेश्वर पेट्रोल पम्प",
+      "category": "fuel station",
+      "latitude": 27.7089795,
+      "longitude": 85.3299548,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "ज्ञानेश्वर पेट्रोल पम्प",
+        "name:en": "Gyaneshwor Petrol Pump",
+        "name:ne": "ज्ञानेश्वर पेट्रोल पम्प",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "osm_id": "node/3158114593",
+      "name": "यस्पी इन्टरनेशनल",
+      "category": "fuel station",
+      "latitude": 27.6749943,
+      "longitude": 85.3151971,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "यस्पी इन्टरनेशनल",
+        "name:en": " SP International",
+        "name:ne": "यस्पी इन्टरनेशनल",
+        "operator": "SP International"
+      }
+    },
+    {
+      "osm_id": "node/3325176037",
+      "name": "Milan Wedding Photography",
+      "category": "craft/workshop",
+      "latitude": 27.7099132,
+      "longitude": 85.3169611,
+      "address": null,
+      "tags": {
+        "check_date": "2023-10-10",
+        "craft": "photographer",
+        "name": "Milan Wedding Photography",
+        "opening_hours": "Mo-Fr 10:00-18:30; Su 10:00-18:30"
+      }
+    },
+    {
+      "osm_id": "node/3325289396",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7087887,
+      "longitude": 85.3171361,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "electrician": "radio repair"
+      }
+    },
+    {
+      "osm_id": "node/3326122821",
+      "name": "watch&see",
+      "category": "craft/workshop",
+      "latitude": 27.7102654,
+      "longitude": 85.3171289,
+      "address": null,
+      "tags": {
+        "craft": "watchmaker",
+        "name": "watch&see"
+      }
+    },
+    {
+      "osm_id": "node/3347632388",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6821543,
+      "longitude": 85.3169698,
+      "address": null,
+      "tags": {
+        "craft": "pottery"
+      }
+    },
+    {
+      "osm_id": "node/3355885741",
+      "name": "Omega",
+      "category": "craft/workshop",
+      "latitude": 27.7096309,
+      "longitude": 85.3170575,
+      "address": null,
+      "tags": {
+        "craft": "clockmaker",
+        "name": "Omega"
+      }
+    },
+    {
+      "osm_id": "node/3355885742",
+      "name": "Seiko",
+      "category": "craft/workshop",
+      "latitude": 27.7095336,
+      "longitude": 85.3170037,
+      "address": null,
+      "tags": {
+        "craft": "clockmaker",
+        "name": "Seiko"
+      }
+    },
+    {
+      "osm_id": "node/3355885743",
+      "name": "Titan",
+      "category": "craft/workshop",
+      "latitude": 27.7094824,
+      "longitude": 85.3169354,
+      "address": null,
+      "tags": {
+        "craft": "clockmaker",
+        "name": "Titan"
+      }
+    },
+    {
+      "osm_id": "node/3488601017",
+      "name": "Optic Palace",
+      "category": "craft/workshop",
+      "latitude": 27.7088553,
+      "longitude": 85.3148192,
+      "address": null,
+      "tags": {
+        "craft": "optician",
+        "name": "Optic Palace"
+      }
+    },
+    {
+      "osm_id": "node/3488601018",
+      "name": "Shree Ganesh",
+      "category": "craft/workshop",
+      "latitude": 27.7088004,
+      "longitude": 85.3142862,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Shree Ganesh"
+      }
+    },
+    {
+      "osm_id": "node/3508175144",
+      "name": "Bahadur Photos",
+      "category": "craft/workshop",
+      "latitude": 27.7101669,
+      "longitude": 85.310662,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Bahadur Photos"
+      }
+    },
+    {
+      "osm_id": "node/3640850573",
+      "name": "हामा आयल प्रा. लि.",
+      "category": "fuel station",
+      "latitude": 27.7150886,
+      "longitude": 85.2838363,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "हामा आयल प्रा. लि.",
+        "name:en": "Hama Oil Pvt. Ltd."
+      }
+    },
+    {
+      "osm_id": "node/3640853050",
+      "name": null,
+      "category": "fuel station",
+      "latitude": 27.7027878,
+      "longitude": 85.2823742,
+      "address": null,
+      "tags": {
+        "amenity": "fuel"
+      }
+    },
+    {
+      "osm_id": "node/3779255524",
+      "name": "Maha Laxmi fuel",
+      "category": "fuel station",
+      "latitude": 27.7361768,
+      "longitude": 85.3227997,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:GTL_diesel": "yes",
+        "fuel:HGV_diesel": "yes",
+        "fuel:diesel": "yes",
+        "name": "Maha Laxmi fuel",
+        "toilets:wheelchair": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "osm_id": "node/3872367302",
+      "name": "Luminous service center",
+      "category": "craft/workshop",
+      "latitude": 27.673891,
+      "longitude": 85.3016785,
+      "address": null,
+      "tags": {
+        "craft": "electronics",
+        "name": "Luminous service center",
+        "phone": "9802002566",
+        "shop": "electronics"
+      }
+    },
+    {
+      "osm_id": "node/4109453028",
+      "name": "Nepal Gas",
+      "category": "fuel station",
+      "latitude": 27.6998928,
+      "longitude": 85.3275693,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Nepal Gas"
+      }
+    },
+    {
+      "osm_id": "node/4154709791",
+      "name": "Kumari Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7047702,
+      "longitude": 85.3418089,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Kumari Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/4204133390",
+      "name": "Shoe Repair",
+      "category": "craft/workshop",
+      "latitude": 27.7017784,
+      "longitude": 85.3277203,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker",
+        "name": "Shoe Repair"
+      }
+    },
+    {
+      "osm_id": "node/4317704591",
+      "name": "Sajha Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6852846,
+      "longitude": 85.2993072,
+      "address": null,
+      "tags": {
+        "addr:postcode": "44613",
+        "amenity": "fuel",
+        "name": "Sajha Petrol Pump",
+        "name:ne": "साझा: पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/4329294092",
+      "name": "Fit Well Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.6732004,
+      "longitude": 85.3247645,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Fit Well Tailors"
+      }
+    },
+    {
+      "osm_id": "node/4421521294",
+      "name": "सुबी ग्यास आपूर्तिकर्ता",
+      "category": "fuel station",
+      "latitude": 27.6669319,
+      "longitude": 85.3059401,
+      "address": "Nakhu Road",
+      "tags": {
+        "addr:street": "Nakhu Road",
+        "amenity": "fuel",
+        "internet_access": "wlan",
+        "name": "सुबी ग्यास आपूर्तिकर्ता",
+        "name:en": "SuBi Gas Suppliers",
+        "name:ne": "सुबी ग्यास आपूर्तिकर्ता",
+        "opening_hours": "Mo-Su 09:00-19:00",
+        "phone": "015533705"
+      }
+    },
+    {
+      "osm_id": "node/4428735609",
+      "name": "Shoe Repair Shop",
+      "category": "craft/workshop",
+      "latitude": 27.696522,
+      "longitude": 85.3517068,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker",
+        "name:en": "Shoe Repair Shop"
+      }
+    },
+    {
+      "osm_id": "node/4464313689",
+      "name": "Subhakamana Nursery",
+      "category": "craft/workshop",
+      "latitude": 27.7369459,
+      "longitude": 85.3389208,
+      "address": null,
+      "tags": {
+        "craft": "gardener",
+        "name": "Subhakamana Nursery"
+      }
+    },
+    {
+      "osm_id": "node/4476665019",
+      "name": "Camera Repair Shop",
+      "category": "craft/workshop",
+      "latitude": 27.7181553,
+      "longitude": 85.3121809,
+      "address": null,
+      "tags": {
+        "craft": "electronics",
+        "name": "Camera Repair Shop"
+      }
+    },
+    {
+      "osm_id": "node/4476671289",
+      "name": "सशस्त्र प्रहरी चौकी",
+      "category": "fuel station",
+      "latitude": 27.7173878,
+      "longitude": 85.2834114,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "सशस्त्र प्रहरी चौकी",
+        "name:en": "Armed Police Station",
+        "name:ne": "सशस्त्र प्रहरी चौकी"
+      }
+    },
+    {
+      "osm_id": "node/4504509789",
+      "name": "Oodni Boutique",
+      "category": "craft/workshop",
+      "latitude": 27.6849673,
+      "longitude": 85.3184093,
+      "address": "Kupondole Road",
+      "tags": {
+        "addr:street": "Kupondole Road",
+        "craft": "tailor",
+        "name:en": "Oodni Boutique"
+      }
+    },
+    {
+      "osm_id": "node/4505729761",
+      "name": "Balkumari sewage plant",
+      "category": "wastewater plant",
+      "latitude": 27.6742125,
+      "longitude": 85.3371934,
+      "address": null,
+      "tags": {
+        "man_made": "wastewater_plant",
+        "name": "Balkumari sewage plant"
+      }
+    },
+    {
+      "osm_id": "node/4516898490",
+      "name": "shiva bag 💼 karkhana",
+      "category": "craft/workshop",
+      "latitude": 27.7156295,
+      "longitude": 85.3004087,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "shiva bag 💼 karkhana",
+        "phone": "9803565302"
+      }
+    },
+    {
+      "osm_id": "node/4576534291",
+      "name": "Om Everest ceramic",
+      "category": "craft/workshop",
+      "latitude": 27.7103644,
+      "longitude": 85.3236323,
+      "address": "29, Pashupati Marga",
+      "tags": {
+        "addr:housenumber": "29",
+        "addr:street": "Pashupati Marga",
+        "craft": "pottery",
+        "email": "omeverestceramic@gmail.com",
+        "internet_access": "wlan",
+        "name:en": "Om Everest ceramic",
+        "phone": "014436746",
+        "website": "http://www.omeverestceramic.np.com"
+      }
+    },
+    {
+      "osm_id": "node/4576745893",
+      "name": "Sajha petrol pump Sanepa, Lalitpur",
+      "category": "fuel station",
+      "latitude": 27.6827389,
+      "longitude": 85.302022,
+      "address": "Ring Road",
+      "tags": {
+        "addr:street": "Ring Road",
+        "amenity": "fuel",
+        "name:en": "Sajha petrol pump Sanepa, Lalitpur",
+        "operator": "Sajha"
+      }
+    },
+    {
+      "osm_id": "node/4576761389",
+      "name": "Trishakti Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6842435,
+      "longitude": 85.300626,
+      "address": "Ring Road",
+      "tags": {
+        "addr:street": "Ring Road",
+        "amenity": "fuel",
+        "name:en": "Trishakti Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/4596399194",
+      "name": "Makalu Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6958665,
+      "longitude": 85.2811632,
+      "address": "Kalanki",
+      "tags": {
+        "addr:street": "Kalanki",
+        "amenity": "fuel",
+        "name:en": "Makalu Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/4697575389",
+      "name": "Dachinkali oil store",
+      "category": "fuel station",
+      "latitude": 27.6844075,
+      "longitude": 85.2972528,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name:en": "Dachinkali oil store"
+      }
+    },
+    {
+      "osm_id": "node/4720084791",
+      "name": "द ईमेज पार्क",
+      "category": "craft/workshop",
+      "latitude": 27.705863,
+      "longitude": 85.3096378,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "द ईमेज पार्क",
+        "name:en": "THE IMAGEPARK",
+        "name:ne": "द ईमेज पार्क"
+      }
+    },
+    {
+      "osm_id": "node/4722316891",
+      "name": "Matina Ladies Tailor",
+      "category": "craft/workshop",
+      "latitude": 27.7209319,
+      "longitude": 85.3095445,
+      "address": "Rayamajhi Marg",
+      "tags": {
+        "addr:street": "Rayamajhi Marg",
+        "craft": "tailor",
+        "name:en": "Matina Ladies Tailor",
+        "opening_hours": "Su-Fr 09:00-18:00",
+        "phone": "+9779841419052"
+      }
+    },
+    {
+      "osm_id": "node/4723545208",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6747329,
+      "longitude": 85.322832,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker"
+      }
+    },
+    {
+      "osm_id": "node/4731849522",
+      "name": "Sujila ladies tailor",
+      "category": "craft/workshop",
+      "latitude": 27.6912285,
+      "longitude": 85.3057371,
+      "address": "Raj Tirtha",
+      "tags": {
+        "addr:street": "Raj Tirtha",
+        "craft": "tailor",
+        "name:en": "Sujila ladies tailor",
+        "opening_hours": "Su-Fr 10:00-19:00"
+      }
+    },
+    {
+      "osm_id": "node/4761809076",
+      "name": "New Roj Nisha Jeans Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.7082313,
+      "longitude": 85.3235849,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "New Roj Nisha Jeans Tailors",
+        "phone": "9813764335"
+      }
+    },
+    {
+      "osm_id": "node/4772707025",
+      "name": "Shrestha Tailoring",
+      "category": "craft/workshop",
+      "latitude": 27.7164288,
+      "longitude": 85.3462678,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Shrestha Tailoring"
+      }
+    },
+    {
+      "osm_id": "node/4772745422",
+      "name": "S.K. Tailoring",
+      "category": "craft/workshop",
+      "latitude": 27.7165554,
+      "longitude": 85.3463096,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "S.K. Tailoring"
+      }
+    },
+    {
+      "osm_id": "node/4772746624",
+      "name": "Ma Laxmi Ladies Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.6936734,
+      "longitude": 85.2828767,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Ma Laxmi Ladies Tailors"
+      }
+    },
+    {
+      "osm_id": "node/4793641322",
+      "name": "kewals uniform taiolring center patan",
+      "category": "craft/workshop",
+      "latitude": 27.6752113,
+      "longitude": 85.316367,
+      "address": "MACHHINDRA MARGA, Lalitpur",
+      "tags": {
+        "addr:city": "Lalitpur",
+        "addr:street": "MACHHINDRA MARGA",
+        "craft": "tailor",
+        "name": "kewals uniform taiolring center patan",
+        "opening_hours": "Mo-Su 09:00-18:00",
+        "phone": "015009225"
+      }
+    },
+    {
+      "osm_id": "node/4793641323",
+      "name": "kewals uniform tailoring center",
+      "category": "craft/workshop",
+      "latitude": 27.7032597,
+      "longitude": 85.3105437,
+      "address": "Pako Marg",
+      "tags": {
+        "addr:street": "Pako Marg",
+        "craft": "tailor",
+        "name:en": "kewals uniform tailoring center",
+        "opening_hours": "Su-Fr 10:30-19:00",
+        "phone": "014259121"
+      }
+    },
+    {
+      "osm_id": "node/4807283923",
+      "name": "Pipal bot",
+      "category": "craft/workshop",
+      "latitude": 27.7034727,
+      "longitude": 85.3102305,
+      "address": "Pako Sadak",
+      "tags": {
+        "addr:street": "Pako Sadak",
+        "craft": "shoemaker",
+        "name:en": "Pipal bot"
+      }
+    },
+    {
+      "osm_id": "node/4809205724",
+      "name": "Samjhana Ladies Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.711376,
+      "longitude": 85.3337283,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Samjhana Ladies Tailors"
+      }
+    },
+    {
+      "osm_id": "node/4832978822",
+      "name": "City Jeans",
+      "category": "craft/workshop",
+      "latitude": 27.7038779,
+      "longitude": 85.3102921,
+      "address": "Ranjana marg",
+      "tags": {
+        "addr:street": "Ranjana marg",
+        "craft": "tailor",
+        "name": "City Jeans",
+        "name:en": "City Jeans",
+        "phone": "014223667",
+        "website": "http://www.cityjeanstailors.com"
+      }
+    },
+    {
+      "osm_id": "node/4861633325",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7105375,
+      "longitude": 85.3113498,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker"
+      }
+    },
+    {
+      "osm_id": "node/4908962621",
+      "name": "Seasonal Tailoring",
+      "category": "craft/workshop",
+      "latitude": 27.7053886,
+      "longitude": 85.321698,
+      "address": "Baghbazar",
+      "tags": {
+        "addr:street": "Baghbazar",
+        "craft": "tailor",
+        "name:en": "Seasonal Tailoring"
+      }
+    },
+    {
+      "osm_id": "node/4918450486",
+      "name": "Dhumbarahi shoes centre",
+      "category": "craft/workshop",
+      "latitude": 27.7275531,
+      "longitude": 85.3417794,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker",
+        "name": "Dhumbarahi shoes centre"
+      }
+    },
+    {
+      "osm_id": "node/4918508244",
+      "name": "Furniture",
+      "category": "craft/workshop",
+      "latitude": 27.7280148,
+      "longitude": 85.3433177,
+      "address": null,
+      "tags": {
+        "craft": "carpenter",
+        "name": "Furniture"
+      }
+    },
+    {
+      "osm_id": "node/4924455126",
+      "name": "Studio Evoke",
+      "category": "craft/workshop",
+      "latitude": 27.7185558,
+      "longitude": 85.3387349,
+      "address": "Studio Evoke, Bhatkeko Pul, Hadigaun, Kathmandu",
+      "tags": {
+        "addr:city": "Kathmandu",
+        "addr:street": "Studio Evoke, Bhatkeko Pul, Hadigaun",
+        "craft": "photographer",
+        "email": "studioevoke@outlook.com",
+        "name": "Studio Evoke",
+        "studio": "Makeup,_photography"
+      }
+    },
+    {
+      "osm_id": "node/4928419605",
+      "name": " रिकेश पेट्रोल पम्प",
+      "category": "fuel station",
+      "latitude": 27.6877102,
+      "longitude": 85.3505807,
+      "address": "sairam marga, kathmandu municipality",
+      "tags": {
+        "addr:city": "kathmandu municipality",
+        "addr:place": "gairigaun tinkune-32",
+        "addr:street": "sairam marga",
+        "amenity": "fuel",
+        "name": " रिकेश पेट्रोल पम्प",
+        "name:en": "valley Rikesh petrol pump",
+        "name:ne": " रिकेश पेट्रोल पम्प"
+      }
+    },
+    {
+      "osm_id": "node/4928546220",
+      "name": "bandana petrol pump",
+      "category": "fuel station",
+      "latitude": 27.6836581,
+      "longitude": 85.3564119,
+      "address": "Suganda Marga, kathmandu municipality",
+      "tags": {
+        "addr:city": "kathmandu municipality",
+        "addr:place": "pepsicola-32",
+        "addr:street": "Suganda Marga",
+        "amenity": "fuel",
+        "internet_access": "wlan",
+        "name": "bandana petrol pump",
+        "name:en": "Praful Land",
+        "name:hi": "बन्दना पेट्रोल पम्प",
+        "opening_hours": "06:00-20:00",
+        "operator": "private",
+        "phone": "9866877113"
+      }
+    },
+    {
+      "osm_id": "node/4988311821",
+      "name": "Gas Store",
+      "category": "fuel station",
+      "latitude": 27.70515,
+      "longitude": 85.336439,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name:en": "Gas Store"
+      }
+    },
+    {
+      "osm_id": "node/4990527322",
+      "name": null,
+      "category": "chimney",
+      "latitude": 27.6617406,
+      "longitude": 85.3244494,
+      "address": null,
+      "tags": {
+        "man_made": "chimney"
+      }
+    },
+    {
+      "osm_id": "node/5024161179",
+      "name": "National Trading pvt. Limited Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.6978911,
+      "longitude": 85.3029241,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "National Trading pvt. Limited Petrol Pump"
+      }
+    },
+    {
+      "osm_id": "node/5069558280",
+      "name": "Hishi Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7188473,
+      "longitude": 85.3087768,
+      "address": null,
+      "tags": {
+        "craft": "photographic_laboratory",
+        "name": "Hishi Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/5069571268",
+      "name": "Mithai Pasal",
+      "category": "craft/workshop",
+      "latitude": 27.7192078,
+      "longitude": 85.3061993,
+      "address": null,
+      "tags": {
+        "craft": "confectionery",
+        "name": "Mithai Pasal"
+      }
+    },
+    {
+      "osm_id": "node/5094087722",
+      "name": "Ladies Liwas Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.7057694,
+      "longitude": 85.3179649,
+      "address": "Baghbazaar Road",
+      "tags": {
+        "addr:street": "Baghbazaar Road",
+        "craft": "tailor",
+        "name": "Ladies Liwas Tailors",
+        "name:en": "Ladies Liwas Tailors",
+        "phone": "014230389",
+        "shop": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/5267518520",
+      "name": "Karki Catering and Tent House",
+      "category": "craft/workshop",
+      "latitude": 27.6897099,
+      "longitude": 85.3240477,
+      "address": null,
+      "tags": {
+        "craft": "caterer",
+        "name": "Karki Catering and Tent House"
+      }
+    },
+    {
+      "osm_id": "node/5319931824",
+      "name": "Mithila Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.6839356,
+      "longitude": 85.3348815,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Mithila Workshop"
+      }
+    },
+    {
+      "osm_id": "node/5347183522",
+      "name": "Kamal Shoes Center",
+      "category": "craft/workshop",
+      "latitude": 27.7024177,
+      "longitude": 85.3370177,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker",
+        "name:en": "Kamal Shoes Center",
+        "phone": "9813874177"
+      }
+    },
+    {
+      "osm_id": "node/5381516922",
+      "name": "Apsara Tailoring",
+      "category": "craft/workshop",
+      "latitude": 27.6586814,
+      "longitude": 85.3207557,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Apsara Tailoring",
+        "opening_hours": "Su-Fr 08:00-20:00"
+      }
+    },
+    {
+      "osm_id": "node/5450216414",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6746026,
+      "longitude": 85.3270033,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "shop": "yes",
+        "type": "statues"
+      }
+    },
+    {
+      "osm_id": "node/5450241670",
+      "name": "Corner Pashmina",
+      "category": "craft/workshop",
+      "latitude": 27.6737449,
+      "longitude": 85.3259108,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Corner Pashmina",
+        "shop": "yes"
+      }
+    },
+    {
+      "osm_id": "node/5450258184",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6735688,
+      "longitude": 85.3247648,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "shop": "yes"
+      }
+    },
+    {
+      "osm_id": "node/5450258185",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6734518,
+      "longitude": 85.3247145,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "shop": "yes"
+      }
+    },
+    {
+      "osm_id": "node/5450260608",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6736666,
+      "longitude": 85.3248566,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "shop": "yes"
+      }
+    },
+    {
+      "osm_id": "node/5450260609",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6736285,
+      "longitude": 85.3247886,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "shop": "yes"
+      }
+    },
+    {
+      "osm_id": "node/5638034021",
+      "name": null,
+      "category": "chimney",
+      "latitude": 27.711684,
+      "longitude": 85.2982426,
+      "address": null,
+      "tags": {
+        "man_made": "chimney"
+      }
+    },
+    {
+      "osm_id": "node/5638034121",
+      "name": null,
+      "category": "chimney",
+      "latitude": 27.7117128,
+      "longitude": 85.2982632,
+      "address": null,
+      "tags": {
+        "man_made": "chimney"
+      }
+    },
+    {
+      "osm_id": "node/5819341862",
+      "name": "Mandala Pashmina and Handicrafts",
+      "category": "craft/workshop",
+      "latitude": 27.7187616,
+      "longitude": 85.3055942,
+      "address": "Dathu Sadak, Kathmandu",
+      "tags": {
+        "addr:city": "Kathmandu",
+        "addr:country": "NP",
+        "addr:street": "Dathu Sadak",
+        "craft": "handicraft",
+        "facebook": "https://www.facebook.com/MandalaPashminaAndHandicrafts/",
+        "name": "Mandala Pashmina and Handicrafts",
+        "phone": "+977 9851026974,+977 9841805279,+977 1 4363569",
+        "website": "https://www.mandalapashmina.com/"
+      }
+    },
+    {
+      "osm_id": "node/5921949706",
+      "name": "Gyaneshwor Electric",
+      "category": "craft/workshop",
+      "latitude": 27.708775,
+      "longitude": 85.3315537,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "description": "Invertor, battery, solar, electric appliances and its repairing",
+        "name": "Gyaneshwor Electric"
+      }
+    },
+    {
+      "osm_id": "node/5961692312",
+      "name": "Pioneer Fuel and Lubricant Pvt. Ltd.",
+      "category": "fuel station",
+      "latitude": 27.7338193,
+      "longitude": 85.3074488,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Pioneer Fuel and Lubricant Pvt. Ltd.",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "osm_id": "node/5998511213",
+      "name": "Arshiya",
+      "category": "craft/workshop",
+      "latitude": 27.6850047,
+      "longitude": 85.3183062,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Arshiya"
+      }
+    },
+    {
+      "osm_id": "node/6021127824",
+      "name": "The Carpenter Hardware Center",
+      "category": "craft/workshop",
+      "latitude": 27.7093855,
+      "longitude": 85.3288779,
+      "address": null,
+      "tags": {
+        "craft": "carpenter",
+        "name": "The Carpenter Hardware Center",
+        "toilets:wheelchair": "no",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "osm_id": "node/6021302885",
+      "name": "Hill Top Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.7055608,
+      "longitude": 85.3214404,
+      "address": "Baghbazaar Road",
+      "tags": {
+        "addr:street": "Baghbazaar Road",
+        "craft": "tailor",
+        "email": "usceem17@gmail.com",
+        "name:en": "Hill Top Tailors",
+        "opening_hours": "24/7",
+        "phone": "014245981"
+      }
+    },
+    {
+      "osm_id": "node/6053557889",
+      "name": "नारायणी पेट्रोल सेन्टर",
+      "category": "fuel station",
+      "latitude": 27.7007819,
+      "longitude": 85.2821846,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "नारायणी पेट्रोल सेन्टर",
+        "name:en": "Narayani Petrol Center"
+      }
+    },
+    {
+      "osm_id": "node/6058036486",
+      "name": "Gita",
+      "category": "fuel station",
+      "latitude": 27.7018714,
+      "longitude": 85.2814892,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name:en": "Gita"
+      }
+    },
+    {
+      "osm_id": "node/6167332849",
+      "name": "Lydia Design",
+      "category": "craft/workshop",
+      "latitude": 27.7136773,
+      "longitude": 85.306308,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Lydia Design"
+      }
+    },
+    {
+      "osm_id": "node/6205360697",
+      "name": "K.D. Catering and Rental Service",
+      "category": "craft/workshop",
+      "latitude": 27.7171329,
+      "longitude": 85.3035873,
+      "address": null,
+      "tags": {
+        "craft": "caterer",
+        "name": "K.D. Catering and Rental Service"
+      }
+    },
+    {
+      "osm_id": "node/6260094900",
+      "name": "D&D Fashion Zone",
+      "category": "craft/workshop",
+      "latitude": 27.7166681,
+      "longitude": 85.3044439,
+      "address": null,
+      "tags": {
+        "craft": "dressmaker",
+        "name": "D&D Fashion Zone"
+      }
+    },
+    {
+      "osm_id": "node/6400344901",
+      "name": "Hill Top Tailoring Center",
+      "category": "craft/workshop",
+      "latitude": 27.6941809,
+      "longitude": 85.313336,
+      "address": "Tripureshwor Marg",
+      "tags": {
+        "addr:street": "Tripureshwor Marg",
+        "craft": "tailor",
+        "name:en": "Hill Top Tailoring Center",
+        "opening_hours": "24/7",
+        "phone": "014117177"
+      }
+    },
+    {
+      "osm_id": "node/6532004585",
+      "name": "Avrest Uniform",
+      "category": "craft/workshop",
+      "latitude": 27.7292735,
+      "longitude": 85.3307679,
+      "address": "Thirbam Sadak",
+      "tags": {
+        "addr:street": "Thirbam Sadak",
+        "craft": "tailor",
+        "name": "Avrest Uniform",
+        "phone": "9841451608"
+      }
+    },
+    {
+      "osm_id": "node/6532107786",
+      "name": "Boutique D'or",
+      "category": "craft/workshop",
+      "latitude": 27.7291385,
+      "longitude": 85.3309409,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Boutique D'or",
+        "name:en": "Kaycee's",
+        "shop": "beauty"
+      }
+    },
+    {
+      "osm_id": "node/6548928892",
+      "name": "Craft Souvenir",
+      "category": "craft/workshop",
+      "latitude": 27.6842306,
+      "longitude": 85.3185365,
+      "address": null,
+      "tags": {
+        "craft": "yes",
+        "name": "Craft Souvenir"
+      }
+    },
+    {
+      "osm_id": "node/6548967270",
+      "name": "Himalayan Handicraft- Furniture Gallery",
+      "category": "craft/workshop",
+      "latitude": 27.6843511,
+      "longitude": 85.3185122,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Himalayan Handicraft- Furniture Gallery",
+        "phone": "+01 5528444"
+      }
+    },
+    {
+      "osm_id": "node/6721919388",
+      "name": "Perfect Jeans Tailor",
+      "category": "craft/workshop",
+      "latitude": 27.740602,
+      "longitude": 85.3371842,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Perfect Jeans Tailor",
+        "phone": "9860318189"
+      }
+    },
+    {
+      "osm_id": "node/7111828585",
+      "name": null,
+      "category": "chimney",
+      "latitude": 27.7184294,
+      "longitude": 85.3058,
+      "address": null,
+      "tags": {
+        "man_made": "chimney"
+      }
+    },
+    {
+      "osm_id": "node/7236254085",
+      "name": "Chandani Ladies Tailor",
+      "category": "craft/workshop",
+      "latitude": 27.6980382,
+      "longitude": 85.3096045,
+      "address": "Suna Gava Marga",
+      "tags": {
+        "addr:street": "Suna Gava Marga",
+        "craft": "tailor",
+        "name:en": "Chandani Ladies Tailor",
+        "opening_hours": "Su-Fr 11:00-17:00"
+      }
+    },
+    {
+      "osm_id": "node/8190677811",
+      "name": "Rojan Digital Media",
+      "category": "craft/workshop",
+      "latitude": 27.6988919,
+      "longitude": 85.3365176,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Rojan Digital Media"
+      }
+    },
+    {
+      "osm_id": "node/8332903953",
+      "name": "Jay Shree Mandli Mai Catering Service",
+      "category": "craft/workshop",
+      "latitude": 27.7099151,
+      "longitude": 85.3395332,
+      "address": null,
+      "tags": {
+        "craft": "caterer",
+        "name": "Jay Shree Mandli Mai Catering Service"
+      }
+    },
+    {
+      "osm_id": "node/8986886482",
+      "name": "Rashmi Alufoil Products",
+      "category": "factory/works",
+      "latitude": 27.6814798,
+      "longitude": 85.3474891,
+      "address": "80, Shiddha Marg, Kathmandu",
+      "tags": {
+        "addr:city": "Kathmandu",
+        "addr:housenumber": "80",
+        "addr:street": "Shiddha Marg",
+        "man_made": "works",
+        "name": "Rashmi Alufoil Products"
+      }
+    },
+    {
+      "osm_id": "node/9226700217",
+      "name": "Gaas store  ,om mahal",
+      "category": "fuel station",
+      "latitude": 27.7016026,
+      "longitude": 85.30784,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name:en": "Gaas store  ,om mahal"
+      }
+    },
+    {
+      "osm_id": "node/9297005048",
+      "name": "Pro Photography Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7034903,
+      "longitude": 85.3115259,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Pro Photography Studio"
+      }
+    },
+    {
+      "osm_id": "node/9521565417",
+      "name": "A.N. Tailoring Center",
+      "category": "craft/workshop",
+      "latitude": 27.7082461,
+      "longitude": 85.3351349,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "A.N. Tailoring Center"
+      }
+    },
+    {
+      "osm_id": "node/9523234617",
+      "name": "Yasu ladies tailor",
+      "category": "craft/workshop",
+      "latitude": 27.7230822,
+      "longitude": 85.3390142,
+      "address": "Dhumbharai Marg",
+      "tags": {
+        "addr:street": "Dhumbharai Marg",
+        "craft": "tailor",
+        "name": "Yasu ladies tailor",
+        "phone": "9803368461",
+        "shop": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/9524303717",
+      "name": "Tailor",
+      "category": "craft/workshop",
+      "latitude": 27.7286469,
+      "longitude": 85.3276868,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Tailor"
+      }
+    },
+    {
+      "osm_id": "node/9525362558",
+      "name": "Pratik Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7246009,
+      "longitude": 85.3397824,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Pratik Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/9526101918",
+      "name": "Universal Dress code",
+      "category": "craft/workshop",
+      "latitude": 27.7346299,
+      "longitude": 85.3155486,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Universal Dress code"
+      }
+    },
+    {
+      "osm_id": "node/9526102321",
+      "name": "Merina Impex",
+      "category": "craft/workshop",
+      "latitude": 27.7347926,
+      "longitude": 85.3172097,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Merina Impex"
+      }
+    },
+    {
+      "osm_id": "node/9526102419",
+      "name": "Mero tailor",
+      "category": "craft/workshop",
+      "latitude": 27.7347753,
+      "longitude": 85.3174208,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Mero tailor"
+      }
+    },
+    {
+      "osm_id": "node/9526107119",
+      "name": "Shrestha Tailoring",
+      "category": "craft/workshop",
+      "latitude": 27.717783,
+      "longitude": 85.34712,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Shrestha Tailoring"
+      }
+    },
+    {
+      "osm_id": "node/9528647518",
+      "name": "Santosh shoes center",
+      "category": "craft/workshop",
+      "latitude": 27.7388209,
+      "longitude": 85.3255727,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker",
+        "name": "Santosh shoes center"
+      }
+    },
+    {
+      "osm_id": "node/9899608428",
+      "name": "Lokta Paper Craft",
+      "category": "craft/workshop",
+      "latitude": 27.6700179,
+      "longitude": 85.3093398,
+      "address": null,
+      "tags": {
+        "amenity": "printer",
+        "craft": "printer",
+        "name": "Lokta Paper Craft"
+      }
+    },
+    {
+      "osm_id": "node/9916636700",
+      "name": "Joshi Photo Process and Digital Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7052219,
+      "longitude": 85.3228822,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Joshi Photo Process and Digital Studio",
+        "phone": "014517957"
+      }
+    },
+    {
+      "osm_id": "node/9916637960",
+      "name": "Bhirkuti Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7013537,
+      "longitude": 85.3223374,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "email": "sb1jhapali@gmail.com",
+        "mobile": "9841279403",
+        "name": "Bhirkuti Digital Photo Studio",
+        "phone": "4530559,4530493"
+      }
+    },
+    {
+      "osm_id": "node/9916683280",
+      "name": "Bajracharya Hastakala Udhog",
+      "category": "craft/workshop",
+      "latitude": 27.7077198,
+      "longitude": 85.3220051,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "mobile": "9840050517",
+        "name": "Bajracharya Hastakala Udhog"
+      }
+    },
+    {
+      "osm_id": "node/9916683312",
+      "name": "Bajra Art Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7066923,
+      "longitude": 85.3228046,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Bajra Art Studio"
+      }
+    },
+    {
+      "osm_id": "node/9916725528",
+      "name": "Shree Saii Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6999246,
+      "longitude": 85.321831,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Shree Saii Digital Photo Studio",
+        "phone": "014232424"
+      }
+    },
+    {
+      "osm_id": "node/9924347818",
+      "name": "Rijalco Mobile & Laptop Repair",
+      "category": "craft/workshop",
+      "latitude": 27.7162164,
+      "longitude": 85.3461153,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "Rijalco Mobile & Laptop Repair"
+      }
+    },
+    {
+      "osm_id": "node/9924347819",
+      "name": "VS Laptop Repair Centre",
+      "category": "craft/workshop",
+      "latitude": 27.7162996,
+      "longitude": 85.3461399,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "VS Laptop Repair Centre"
+      }
+    },
+    {
+      "osm_id": "node/9926053079",
+      "name": "Maintenance and Servicing Center",
+      "category": "craft/workshop",
+      "latitude": 27.708146,
+      "longitude": 85.3175529,
+      "address": null,
+      "tags": {
+        "craft": "electonic_repair",
+        "mobile": "9851033824,9808072696",
+        "name": "Maintenance and Servicing Center",
+        "phone": "014226830"
+      }
+    },
+    {
+      "osm_id": "node/9927093119",
+      "name": "DG Click Chabahil",
+      "category": "craft/workshop",
+      "latitude": 27.7169924,
+      "longitude": 85.3476431,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "DG Click Chabahil",
+        "shop": "photo"
+      }
+    },
+    {
+      "osm_id": "node/9928566195",
+      "name": "Bath House Trading Pvt.Ltd",
+      "category": "craft/workshop",
+      "latitude": 27.6919929,
+      "longitude": 85.3157869,
+      "address": null,
+      "tags": {
+        "craft": "tiler",
+        "name": "Bath House Trading Pvt.Ltd"
+      }
+    },
+    {
+      "osm_id": "node/9928566202",
+      "name": "Home Furnishers Pvt.Ltd",
+      "category": "craft/workshop",
+      "latitude": 27.6922127,
+      "longitude": 85.3155921,
+      "address": null,
+      "tags": {
+        "craft": "tiler",
+        "name": "Home Furnishers Pvt.Ltd"
+      }
+    },
+    {
+      "osm_id": "node/9928566207",
+      "name": "Friends Digital Photo Process",
+      "category": "craft/workshop",
+      "latitude": 27.6925976,
+      "longitude": 85.3151997,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Friends Digital Photo Process"
+      }
+    },
+    {
+      "osm_id": "node/9928590092",
+      "name": "Brikcs Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6985874,
+      "longitude": 85.3132131,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "mobile": "9861834016,9865995434",
+        "name": "Brikcs Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/9942139417",
+      "name": "Amrit Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.6729287,
+      "longitude": 85.3245308,
+      "address": null,
+      "tags": {
+        "amenity": "fast_food",
+        "craft": "tailor",
+        "name": "Amrit Tailors",
+        "name:en": "Cups and cones"
+      }
+    },
+    {
+      "osm_id": "node/9942140917",
+      "name": "Amrit tailors",
+      "category": "craft/workshop",
+      "latitude": 27.6729497,
+      "longitude": 85.3245045,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Amrit tailors"
+      }
+    },
+    {
+      "osm_id": "node/9942157017",
+      "name": "Road name \"Sahid Sukraraj Sadak (pa)\"",
+      "category": "craft/workshop",
+      "latitude": 27.673622,
+      "longitude": 85.3261755,
+      "address": null,
+      "tags": {
+        "craft": "beekeeper",
+        "name": "Road name \"Sahid Sukraraj Sadak (pa)\""
+      }
+    },
+    {
+      "osm_id": "node/9942157118",
+      "name": "Human fit tailors",
+      "category": "craft/workshop",
+      "latitude": 27.6732616,
+      "longitude": 85.3238866,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Human fit tailors",
+        "phone": "97701-5533774"
+      }
+    },
+    {
+      "osm_id": "node/9942169818",
+      "name": "Gyanu Stone Handicraft",
+      "category": "craft/workshop",
+      "latitude": 27.671649,
+      "longitude": 85.3258794,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "Gyanu Stone Handicraft",
+        "phone": "9851152083"
+      }
+    },
+    {
+      "osm_id": "node/9942187118",
+      "name": "Om Office Care",
+      "category": "craft/workshop",
+      "latitude": 27.6723357,
+      "longitude": 85.3274023,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "Om Office Care"
+      }
+    },
+    {
+      "osm_id": "node/9942220019",
+      "name": "Amazing budhha arts",
+      "category": "craft/workshop",
+      "latitude": 27.6741526,
+      "longitude": 85.3247298,
+      "address": "Patan",
+      "tags": {
+        "addr:street": "Patan",
+        "craft": "handicraft",
+        "name:en": "Amazing budhha arts",
+        "phone": "00977-9841398302"
+      }
+    },
+    {
+      "osm_id": "node/9942220317",
+      "name": "Sulav handicraft manufacture and wholeseller",
+      "category": "craft/workshop",
+      "latitude": 27.6703972,
+      "longitude": 85.3271791,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "Sulav handicraft manufacture and wholeseller"
+      }
+    },
+    {
+      "osm_id": "node/9942220318",
+      "name": "Newa carving wood",
+      "category": "craft/workshop",
+      "latitude": 27.67521,
+      "longitude": 85.3249323,
+      "address": "Kwalakhu Road",
+      "tags": {
+        "addr:street": "Kwalakhu Road",
+        "craft": "handicraft",
+        "name:en": "Newa carving wood"
+      }
+    },
+    {
+      "osm_id": "node/9942248917",
+      "name": "The history handicraft",
+      "category": "craft/workshop",
+      "latitude": 27.674083,
+      "longitude": 85.3248762,
+      "address": "Patan",
+      "tags": {
+        "addr:street": "Patan",
+        "craft": "handicraft",
+        "name:en": "The history handicraft"
+      }
+    },
+    {
+      "osm_id": "node/9942248920",
+      "name": "Suman Electric Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.674296,
+      "longitude": 85.3241204,
+      "address": "Pimbaha Dhauga Gali",
+      "tags": {
+        "addr:street": "Pimbaha Dhauga Gali",
+        "craft": "electronics_repair",
+        "name:en": "Suman Electric Workshop"
+      }
+    },
+    {
+      "osm_id": "node/9942249017",
+      "name": "Fabulous handicraft center",
+      "category": "craft/workshop",
+      "latitude": 27.6741443,
+      "longitude": 85.3247514,
+      "address": "Patan",
+      "tags": {
+        "addr:street": "Patan",
+        "craft": "handicraft",
+        "name:en": "Fabulous handicraft center"
+      }
+    },
+    {
+      "osm_id": "node/9942249020",
+      "name": "Golden Temple singing bowl center",
+      "category": "craft/workshop",
+      "latitude": 27.675114,
+      "longitude": 85.3248554,
+      "address": "Kwalakhu Road",
+      "tags": {
+        "addr:street": "Kwalakhu Road",
+        "craft": "handicraft",
+        "name:en": "Golden Temple singing bowl center"
+      }
+    },
+    {
+      "osm_id": "node/9942249118",
+      "name": "Craft Lalitpur",
+      "category": "craft/workshop",
+      "latitude": 27.6756433,
+      "longitude": 85.325146,
+      "address": "To Jhyata pole",
+      "tags": {
+        "addr:street": "To Jhyata pole",
+        "craft": "handicraft",
+        "name:en": "Craft Lalitpur"
+      }
+    },
+    {
+      "osm_id": "node/9942255319",
+      "name": "Mani Mandap Craft",
+      "category": "craft/workshop",
+      "latitude": 27.6741644,
+      "longitude": 85.3244693,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "Mani Mandap Craft",
+        "phone": "9851046249"
+      }
+    },
+    {
+      "osm_id": "node/9942585123",
+      "name": "Bajra Meta Craft",
+      "category": "craft/workshop",
+      "latitude": 27.6779675,
+      "longitude": 85.3210418,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Bajra Meta Craft"
+      }
+    },
+    {
+      "osm_id": "node/9942585217",
+      "name": "Durbar Handicraft",
+      "category": "craft/workshop",
+      "latitude": 27.674242,
+      "longitude": 85.3242589,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Durbar Handicraft"
+      }
+    },
+    {
+      "osm_id": "node/9942585219",
+      "name": "Diya Hastakala",
+      "category": "craft/workshop",
+      "latitude": 27.6777899,
+      "longitude": 85.321432,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Diya Hastakala"
+      }
+    },
+    {
+      "osm_id": "node/9943979520",
+      "name": "Collection Art Gallery & Craft",
+      "category": "craft/workshop",
+      "latitude": 27.6742131,
+      "longitude": 85.3254159,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "Collection Art Gallery & Craft",
+        "phone": "0155296998,9851065251"
+      }
+    },
+    {
+      "osm_id": "node/9943979523",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6749935,
+      "longitude": 85.3258665,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair"
+      }
+    },
+    {
+      "osm_id": "node/9943979617",
+      "name": "Patan Durbar Square Handicrafts",
+      "category": "craft/workshop",
+      "latitude": 27.6738827,
+      "longitude": 85.3255387,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "Patan Durbar Square Handicrafts"
+      }
+    },
+    {
+      "osm_id": "node/9943979618",
+      "name": "L.M. Swotha Wood Carving",
+      "category": "craft/workshop",
+      "latitude": 27.6749816,
+      "longitude": 85.3258518,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "L.M. Swotha Wood Carving"
+      }
+    },
+    {
+      "osm_id": "node/9943979718",
+      "name": "Everest Tea Shop & Handicraft",
+      "category": "craft/workshop",
+      "latitude": 27.6750418,
+      "longitude": 85.3258943,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "Everest Tea Shop & Handicraft",
+        "phone": "015532931"
+      }
+    },
+    {
+      "osm_id": "node/9943979817",
+      "name": "Sujan Handicrafts",
+      "category": "craft/workshop",
+      "latitude": 27.6742039,
+      "longitude": 85.3254146,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "email": "sujanhandicraftnepal@gmail.com",
+        "name:en": "Sujan Handicrafts"
+      }
+    },
+    {
+      "osm_id": "node/9943979917",
+      "name": "Rena Art Gallery",
+      "category": "craft/workshop",
+      "latitude": 27.6752815,
+      "longitude": 85.3259937,
+      "address": "Swotha",
+      "tags": {
+        "addr:street": "Swotha",
+        "craft": "handicraft",
+        "name:en": "Rena Art Gallery"
+      }
+    },
+    {
+      "osm_id": "node/9943980017",
+      "name": "Laxmi Watch Center",
+      "category": "craft/workshop",
+      "latitude": 27.6715097,
+      "longitude": 85.3261033,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name:en": "Laxmi Watch Center"
+      }
+    },
+    {
+      "osm_id": "node/9943980217",
+      "name": "Deepak Handicraft",
+      "category": "craft/workshop",
+      "latitude": 27.6714772,
+      "longitude": 85.3261323,
+      "address": "Hakha Tol",
+      "tags": {
+        "addr:street": "Hakha Tol",
+        "craft": "handicraft",
+        "name:en": "Deepak Handicraft",
+        "phone": "9803012819"
+      }
+    },
+    {
+      "osm_id": "node/9943980317",
+      "name": "Pravin and Prajal Handicrafts",
+      "category": "craft/workshop",
+      "latitude": 27.6714242,
+      "longitude": 85.326214,
+      "address": "Hakha Tol",
+      "tags": {
+        "addr:street": "Hakha Tol",
+        "craft": "handicraft",
+        "name:en": "Pravin and Prajal Handicrafts",
+        "phone": "015535761"
+      }
+    },
+    {
+      "osm_id": "node/9944039819",
+      "name": "Awesome Ladies Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.6731531,
+      "longitude": 85.3236223,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Awesome Ladies Tailors"
+      }
+    },
+    {
+      "osm_id": "node/9944039922",
+      "name": "Chakra Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.6722934,
+      "longitude": 85.3236703,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Chakra Tailors"
+      }
+    },
+    {
+      "osm_id": "node/9944040221",
+      "name": "S.M Tailors",
+      "category": "craft/workshop",
+      "latitude": 27.6730869,
+      "longitude": 85.3236101,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "S.M Tailors"
+      }
+    },
+    {
+      "osm_id": "node/9944040717",
+      "name": "Patan Handicrafts and Co-operative Centre",
+      "category": "craft/workshop",
+      "latitude": 27.6728205,
+      "longitude": 85.3234899,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "Patan Handicrafts and Co-operative Centre",
+        "phone": "01525554"
+      }
+    },
+    {
+      "osm_id": "node/9944088520",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6723766,
+      "longitude": 85.3236579,
+      "address": null,
+      "tags": {
+        "craft": "carpenter"
+      }
+    },
+    {
+      "osm_id": "node/9944090617",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6726576,
+      "longitude": 85.3235232,
+      "address": null,
+      "tags": {
+        "craft": "carpenter"
+      }
+    },
+    {
+      "osm_id": "node/9956502734",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.671528,
+      "longitude": 85.3259895,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "phone": "9851195176"
+      }
+    },
+    {
+      "osm_id": "node/9956502836",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6716457,
+      "longitude": 85.3258472,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "phone": "9851152083"
+      }
+    },
+    {
+      "osm_id": "node/9956509421",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6719811,
+      "longitude": 85.3254724,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "phone": "015533486"
+      }
+    },
+    {
+      "osm_id": "node/9956509722",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6705779,
+      "longitude": 85.3271276,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "phone": "015527519"
+      }
+    },
+    {
+      "osm_id": "node/9956509723",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6703371,
+      "longitude": 85.3274215,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "phone": "9851232308"
+      }
+    },
+    {
+      "osm_id": "node/9956525019",
+      "name": "Stupa Crafts",
+      "category": "craft/workshop",
+      "latitude": 27.6704256,
+      "longitude": 85.3265954,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name:en": "Stupa Crafts",
+        "phone": "015526110"
+      }
+    },
+    {
+      "osm_id": "node/9967127045",
+      "name": "Amar Welding Works",
+      "category": "craft/workshop",
+      "latitude": 27.67681,
+      "longitude": 85.345769,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "mobile": "9841370215,9841370216",
+        "name": "Amar Welding Works",
+        "phone": "4602930"
+      }
+    },
+    {
+      "osm_id": "node/9967127063",
+      "name": "Koteshwor Key House",
+      "category": "craft/workshop",
+      "latitude": 27.6762222,
+      "longitude": 85.3449339,
+      "address": null,
+      "tags": {
+        "craft": "locksmith",
+        "mobile": "9800778171,9867157171",
+        "name": "Koteshwor Key House"
+      }
+    },
+    {
+      "osm_id": "node/9969194278",
+      "name": "Himchuli Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6755491,
+      "longitude": 85.3450299,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "mobile": "9841618915",
+        "name": "Himchuli Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/10005423934",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7358636,
+      "longitude": 85.3165231,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "phone": "01-4357264 , 98511615258 , 9851001528"
+      }
+    },
+    {
+      "osm_id": "node/10005502142",
+      "name": "Rikesh Seat Hook Maker",
+      "category": "craft/workshop",
+      "latitude": 27.7356779,
+      "longitude": 85.3185687,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Rikesh Seat Hook Maker",
+        "phone": "9840511371, 9803511519, 9841208"
+      }
+    },
+    {
+      "osm_id": "node/10005502143",
+      "name": "आकाश जोगिनी इन्टरप्राइजेज",
+      "category": "fuel station",
+      "latitude": 27.7356558,
+      "longitude": 85.318552,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "आकाश जोगिनी इन्टरप्राइजेज",
+        "name:en": "Aakash Jogini Enterprises",
+        "name:ne": "आकाश जोगिनी इन्टरप्राइजेज"
+      }
+    },
+    {
+      "osm_id": "node/10009601902",
+      "name": "S.P. Masala Udhyog",
+      "category": "craft/workshop",
+      "latitude": 27.7358839,
+      "longitude": 85.3107963,
+      "address": null,
+      "tags": {
+        "craft": "grinding_mill",
+        "name": "S.P. Masala Udhyog"
+      }
+    },
+    {
+      "osm_id": "node/10010484019",
+      "name": "Malika Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.7364887,
+      "longitude": 85.3220293,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Malika Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/10010983324",
+      "name": "Everest Refregeration and Electrical Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.7373816,
+      "longitude": 85.3195287,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "name": "Everest Refregeration and Electrical Workshop"
+      }
+    },
+    {
+      "osm_id": "node/10011755629",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7363467,
+      "longitude": 85.311438,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair"
+      }
+    },
+    {
+      "osm_id": "node/10011926525",
+      "name": "Perfect Photo and Video Service",
+      "category": "craft/workshop",
+      "latitude": 27.7424646,
+      "longitude": 85.3293117,
+      "address": null,
+      "tags": {
+        "craft": "photographic_laboratory",
+        "name": "Perfect Photo and Video Service"
+      }
+    },
+    {
+      "osm_id": "node/10014715775",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7376782,
+      "longitude": 85.3179121,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction"
+      }
+    },
+    {
+      "osm_id": "node/10015040522",
+      "name": "Jeewan Hardware",
+      "category": "craft/workshop",
+      "latitude": 27.7372994,
+      "longitude": 85.3189264,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Jeewan Hardware"
+      }
+    },
+    {
+      "osm_id": "node/10015040523",
+      "name": "Sharma Electronics and Repairing Center",
+      "category": "craft/workshop",
+      "latitude": 27.7374006,
+      "longitude": 85.3189552,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "Sharma Electronics and Repairing Center",
+        "phone": "9841391285"
+      }
+    },
+    {
+      "osm_id": "node/10017276541",
+      "name": "Raj Photo",
+      "category": "craft/workshop",
+      "latitude": 27.7406865,
+      "longitude": 85.3266648,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Raj Photo"
+      }
+    },
+    {
+      "osm_id": "node/10017276544",
+      "name": "Rapti Photo",
+      "category": "craft/workshop",
+      "latitude": 27.7406985,
+      "longitude": 85.3267215,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Rapti Photo"
+      }
+    },
+    {
+      "osm_id": "node/10017278874",
+      "name": "Santosh Kastha Udhyog",
+      "category": "craft/workshop",
+      "latitude": 27.7406797,
+      "longitude": 85.3289474,
+      "address": null,
+      "tags": {
+        "craft": "carpenter",
+        "name": "Santosh Kastha Udhyog"
+      }
+    },
+    {
+      "osm_id": "node/10017278880",
+      "name": "Bhawani Shiva Metal Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.7408476,
+      "longitude": 85.3291563,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Bhawani Shiva Metal Workshop"
+      }
+    },
+    {
+      "osm_id": "node/10017280893",
+      "name": "A. B. Catering",
+      "category": "craft/workshop",
+      "latitude": 27.7373171,
+      "longitude": 85.3166804,
+      "address": null,
+      "tags": {
+        "craft": "caterer",
+        "name": "A. B. Catering"
+      }
+    },
+    {
+      "osm_id": "node/10017313515",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7424322,
+      "longitude": 85.3333291,
+      "address": null,
+      "tags": {
+        "craft": "plumber"
+      }
+    },
+    {
+      "osm_id": "node/10024794496",
+      "name": "Surya Binayak Metal Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.682871,
+      "longitude": 85.3434499,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "mobile": "984966390,9841665253",
+        "name": "Surya Binayak Metal Workshop"
+      }
+    },
+    {
+      "osm_id": "node/10024851025",
+      "name": "Jalpa Devi Masala Pasal",
+      "category": "craft/workshop",
+      "latitude": 27.6830091,
+      "longitude": 85.3445305,
+      "address": null,
+      "tags": {
+        "craft": "grinding_mill",
+        "mobile": "9809660625",
+        "name": "Jalpa Devi Masala Pasal"
+      }
+    },
+    {
+      "osm_id": "node/10024851032",
+      "name": "Dot Focus Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6833879,
+      "longitude": 85.3446379,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "email": "dotfocus11@gmail.com",
+        "mobile": "9860678584",
+        "name": "Dot Focus Studio"
+      }
+    },
+    {
+      "osm_id": "node/10024851070",
+      "name": "Photo Life Photographic Station",
+      "category": "craft/workshop",
+      "latitude": 27.6853603,
+      "longitude": 85.3447131,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "email": "photolifenepal@gmail.com",
+        "mobile": "9851017700",
+        "name": "Photo Life Photographic Station"
+      }
+    },
+    {
+      "osm_id": "node/10033757582",
+      "name": "Shree Jay Ganesh Suppliers",
+      "category": "craft/workshop",
+      "latitude": 27.7355461,
+      "longitude": 85.3196517,
+      "address": null,
+      "tags": {
+        "craft": "stonemason",
+        "name": "Shree Jay Ganesh Suppliers"
+      }
+    },
+    {
+      "osm_id": "node/10034114455",
+      "name": "New Malika Mobile Repairing Center",
+      "category": "craft/workshop",
+      "latitude": 27.7351672,
+      "longitude": 85.3133451,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "New Malika Mobile Repairing Center"
+      }
+    },
+    {
+      "osm_id": "node/10035511147",
+      "name": "Binod Dhunga SUppliers",
+      "category": "craft/workshop",
+      "latitude": 27.7355719,
+      "longitude": 85.3164247,
+      "address": null,
+      "tags": {
+        "craft": "stonemason",
+        "name": "Binod Dhunga SUppliers"
+      }
+    },
+    {
+      "osm_id": "node/10035511149",
+      "name": "AAJU GLASS",
+      "category": "craft/workshop",
+      "latitude": 27.7353381,
+      "longitude": 85.3162664,
+      "address": null,
+      "tags": {
+        "craft": "glaziery",
+        "name": "AAJU GLASS"
+      }
+    },
+    {
+      "osm_id": "node/10035781453",
+      "name": "Odisa Plumbing Sewa",
+      "category": "craft/workshop",
+      "latitude": 27.7355175,
+      "longitude": 85.3190851,
+      "address": null,
+      "tags": {
+        "craft": "plumber",
+        "name": "Odisa Plumbing Sewa"
+      }
+    },
+    {
+      "osm_id": "node/10035798492",
+      "name": "Divya Suppliers Pvt.Ltd.",
+      "category": "fuel station",
+      "latitude": 27.7373941,
+      "longitude": 85.3234347,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Divya Suppliers Pvt.Ltd."
+      }
+    },
+    {
+      "osm_id": "node/10036515838",
+      "name": "DR Pathibhara Gudpak Pustakari",
+      "category": "craft/workshop",
+      "latitude": 27.7351002,
+      "longitude": 85.3120684,
+      "address": null,
+      "tags": {
+        "craft": "confectionery",
+        "name": "DR Pathibhara Gudpak Pustakari"
+      }
+    },
+    {
+      "osm_id": "node/10036515848",
+      "name": "Super fast light house",
+      "category": "craft/workshop",
+      "latitude": 27.735125,
+      "longitude": 85.3117206,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "name": "Super fast light house"
+      }
+    },
+    {
+      "osm_id": "node/10036515869",
+      "name": "Sulabh obile Service Center",
+      "category": "craft/workshop",
+      "latitude": 27.7350685,
+      "longitude": 85.3113111,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "Sulabh obile Service Center"
+      }
+    },
+    {
+      "osm_id": "node/10036515905",
+      "name": "ACDC laptop repair",
+      "category": "craft/workshop",
+      "latitude": 27.7351332,
+      "longitude": 85.3099617,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "ACDC laptop repair"
+      }
+    },
+    {
+      "osm_id": "node/10121362082",
+      "name": "New Pankajini Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6793446,
+      "longitude": 85.349213,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "New Pankajini Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/10121362092",
+      "name": "Kodak Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6797446,
+      "longitude": 85.3492663,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "mobile": "9841247088",
+        "name": "Kodak Photo Studio",
+        "phone": "014600909"
+      }
+    },
+    {
+      "osm_id": "node/10121362102",
+      "name": "Digital Samjhana Colour Lab and Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6798813,
+      "longitude": 85.3492752,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Digital Samjhana Colour Lab and Studio"
+      }
+    },
+    {
+      "osm_id": "node/10121388534",
+      "name": "Foto First Digital Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6807162,
+      "longitude": 85.349223,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "mobile": "9841646632",
+        "name": "Foto First Digital Studio",
+        "phone": "014610882"
+      }
+    },
+    {
+      "osm_id": "node/10121388598",
+      "name": "Shree Ganapati Tiles and Sanitary House",
+      "category": "craft/workshop",
+      "latitude": 27.6842329,
+      "longitude": 85.348439,
+      "address": null,
+      "tags": {
+        "craft": "tiler",
+        "name": "Shree Ganapati Tiles and Sanitary House",
+        "phone": "015199148"
+      }
+    },
+    {
+      "osm_id": "node/10121388635",
+      "name": "Urban Research Photography",
+      "category": "craft/workshop",
+      "latitude": 27.6857838,
+      "longitude": 85.3454961,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Urban Research Photography"
+      }
+    },
+    {
+      "osm_id": "node/10121395902",
+      "name": "J.S Trade Link",
+      "category": "power plant/generator",
+      "latitude": 27.6818007,
+      "longitude": 85.343432,
+      "address": null,
+      "tags": {
+        "generator:source": "solar",
+        "mobile": "9851012057",
+        "name": "J.S Trade Link",
+        "power": "generator"
+      }
+    },
+    {
+      "osm_id": "node/10121397629",
+      "name": "Dantakali Electric Pasal",
+      "category": "craft/workshop",
+      "latitude": 27.6832253,
+      "longitude": 85.3433257,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "mobile": "9808352699",
+        "name": "Dantakali Electric Pasal"
+      }
+    },
+    {
+      "osm_id": "node/10121397652",
+      "name": "Moment Capture Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6844373,
+      "longitude": 85.3444575,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "mobile": "9841833859",
+        "name": "Moment Capture Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/10121403411",
+      "name": "Sunrise Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6832681,
+      "longitude": 85.3482979,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Sunrise Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/10121403624",
+      "name": "Mahadev Electric Center",
+      "category": "craft/workshop",
+      "latitude": 27.6814787,
+      "longitude": 85.340763,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "mobile": "9851104406,9847540006",
+        "name": "Mahadev Electric Center"
+      }
+    },
+    {
+      "osm_id": "node/10121408426",
+      "name": "Studio Aarya",
+      "category": "craft/workshop",
+      "latitude": 27.6802519,
+      "longitude": 85.3422164,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "mobile": "9860190020,9841054790",
+        "name": "Studio Aarya"
+      }
+    },
+    {
+      "osm_id": "node/10121408447",
+      "name": "Mahadevsthan Electric Center",
+      "category": "craft/workshop",
+      "latitude": 27.6808364,
+      "longitude": 85.3415994,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "name": "Mahadevsthan Electric Center"
+      }
+    },
+    {
+      "osm_id": "node/10121408461",
+      "name": "Kamana Digital Photo Lab",
+      "category": "craft/workshop",
+      "latitude": 27.6796699,
+      "longitude": 85.3397722,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Kamana Digital Photo Lab",
+        "phone": "015909211"
+      }
+    },
+    {
+      "osm_id": "node/10121408487",
+      "name": "Nayak Remix Bijuli and Bhada Pasal",
+      "category": "craft/workshop",
+      "latitude": 27.6792118,
+      "longitude": 85.3404888,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "mobile": "9807783001,9814952619",
+        "name": "Nayak Remix Bijuli and Bhada Pasal"
+      }
+    },
+    {
+      "osm_id": "node/10121417259",
+      "name": "Shree Tripura Sundari Grill Udhayog",
+      "category": "craft/workshop",
+      "latitude": 27.6846011,
+      "longitude": 85.3476938,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "mobile": "9851098507,9840097922",
+        "name": "Shree Tripura Sundari Grill Udhayog"
+      }
+    },
+    {
+      "osm_id": "node/10121424326",
+      "name": "Digi House",
+      "category": "craft/workshop",
+      "latitude": 27.6787724,
+      "longitude": 85.3434047,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "email": "digihousedigital@gmail.com",
+        "mobile": "9813835201,9861755727",
+        "name": "Digi House",
+        "website": "digihouse.com.np"
+      }
+    },
+    {
+      "osm_id": "node/10121424409",
+      "name": "Pukar International Pvt.Ltd",
+      "category": "craft/workshop",
+      "latitude": 27.6772678,
+      "longitude": 85.3450795,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "name": "Pukar International Pvt.Ltd",
+        "phone": "014661602,015147290"
+      }
+    },
+    {
+      "osm_id": "node/10121424529",
+      "name": "Shah Electric Center",
+      "category": "craft/workshop",
+      "latitude": 27.6808666,
+      "longitude": 85.3463811,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "mobile": "9851074926,9841214752",
+        "name": "Shah Electric Center"
+      }
+    },
+    {
+      "osm_id": "node/10121542463",
+      "name": "RK Shots",
+      "category": "craft/workshop",
+      "latitude": 27.6838048,
+      "longitude": 85.3461611,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "email": "rkshots61@gmail.com",
+        "mobile": "9851158461,9841658461",
+        "name": "RK Shots"
+      }
+    },
+    {
+      "osm_id": "node/10121542493",
+      "name": "Kantipur Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6853285,
+      "longitude": 85.3455764,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "mobile": "9861036826",
+        "name": "Kantipur Digital Photo Studio"
+      }
+    },
+    {
+      "osm_id": "node/10121566056",
+      "name": "देवी आयल स्टोर",
+      "category": "fuel station",
+      "latitude": 27.6770761,
+      "longitude": 85.3377351,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "देवी आयल स्टोर",
+        "name:en": "Devi Oil Store",
+        "name:ne": "देवी आयल स्टोर"
+      }
+    },
+    {
+      "osm_id": "node/10121566078",
+      "name": "Shree Harati Aluminum And Steel Frabication Pvt.Ltd",
+      "category": "craft/workshop",
+      "latitude": 27.6793107,
+      "longitude": 85.3373298,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "mobile": "9879079439",
+        "name": "Shree Harati Aluminum And Steel Frabication Pvt.Ltd"
+      }
+    },
+    {
+      "osm_id": "node/10121566079",
+      "name": "Gautam Bijuli Pasal",
+      "category": "craft/workshop",
+      "latitude": 27.6793009,
+      "longitude": 85.3374583,
+      "address": null,
+      "tags": {
+        "craft": "electrician",
+        "mobile": "9846546550",
+        "name": "Gautam Bijuli Pasal"
+      }
+    },
+    {
+      "osm_id": "node/10121566091",
+      "name": "Shrestha Aluminium Pvt.Ltd",
+      "category": "craft/workshop",
+      "latitude": 27.6795119,
+      "longitude": 85.3385895,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "email": "shresthaaluminium@gmail.com",
+        "mobile": "9845402866,9845411717,9860035927",
+        "name": "Shrestha Aluminium Pvt.Ltd"
+      }
+    },
+    {
+      "osm_id": "node/10121566100",
+      "name": "Kalika Digital Photo Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6815006,
+      "longitude": 85.3409979,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Kalika Digital Photo Studio",
+        "phone": "014155413"
+      }
+    },
+    {
+      "osm_id": "node/10121599009",
+      "name": "Fotowelcome Studio",
+      "category": "craft/workshop",
+      "latitude": 27.68055,
+      "longitude": 85.3404386,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Fotowelcome Studio"
+      }
+    },
+    {
+      "osm_id": "node/10121601028",
+      "name": "Shivam Metal Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.6792417,
+      "longitude": 85.3418323,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "mobile": "9816273258",
+        "name": "Shivam Metal Workshop"
+      }
+    },
+    {
+      "osm_id": "node/10147414003",
+      "name": "Bhimwshwor Metal Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.6772926,
+      "longitude": 85.3427537,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "mobile": "9841347370",
+        "name": "Bhimwshwor Metal Workshop"
+      }
+    },
+    {
+      "osm_id": "node/10147414017",
+      "name": "Rabin Masala Pasal",
+      "category": "craft/workshop",
+      "latitude": 27.6774194,
+      "longitude": 85.3440683,
+      "address": null,
+      "tags": {
+        "craft": "grinding_mill",
+        "mobile": "9849067291",
+        "name": "Rabin Masala Pasal"
+      }
+    },
+    {
+      "osm_id": "node/10147414092",
+      "name": "Kathmandu Onine Handicraft",
+      "category": "craft/workshop",
+      "latitude": 27.6819513,
+      "longitude": 85.3457138,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "email": "ktm@tpcglobe.com",
+        "mobile": "9841736225",
+        "name": "Kathmandu Onine Handicraft",
+        "phone": "015104698,015104699"
+      }
+    },
+    {
+      "osm_id": "node/10147414101",
+      "name": "Jayshree Ram Metal Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.6805641,
+      "longitude": 85.3458302,
+      "address": null,
+      "tags": {
+        "craft": "metal_construction",
+        "name": "Jayshree Ram Metal Workshop"
+      }
+    },
+    {
+      "osm_id": "node/10275046709",
+      "name": "super star tailor",
+      "category": "craft/workshop",
+      "latitude": 27.7065717,
+      "longitude": 85.3097337,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "super star tailor"
+      }
+    },
+    {
+      "osm_id": "node/10660684905",
+      "name": "Ladies Tailor",
+      "category": "craft/workshop",
+      "latitude": 27.6730714,
+      "longitude": 85.3341208,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Ladies Tailor"
+      }
+    },
+    {
+      "osm_id": "node/10728779579",
+      "name": "Lalitpur Drainage Planning Plan",
+      "category": "wastewater plant",
+      "latitude": 27.6740735,
+      "longitude": 85.3372326,
+      "address": null,
+      "tags": {
+        "man_made": "wastewater_plant",
+        "name": "Lalitpur Drainage Planning Plan"
+      }
+    },
+    {
+      "osm_id": "node/10770493101",
+      "name": "Digital Infosys",
+      "category": "craft/workshop",
+      "latitude": 27.703313,
+      "longitude": 85.3312221,
+      "address": "Birendra Marg, kathmandu",
+      "tags": {
+        "addr:city": "kathmandu",
+        "addr:street": "Birendra Marg",
+        "craft": "electronics_repair",
+        "name": "Digital Infosys",
+        "opening_hours": "sun-fri",
+        "phone": "01-5909496"
+      }
+    },
+    {
+      "osm_id": "node/10859502709",
+      "name": "New S M Ladies Tailor",
+      "category": "craft/workshop",
+      "latitude": 27.6996732,
+      "longitude": 85.3291846,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "New S M Ladies Tailor"
+      }
+    },
+    {
+      "osm_id": "node/11219550038",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7094302,
+      "longitude": 85.3131886,
+      "address": null,
+      "tags": {
+        "craft": "shoemaker"
+      }
+    },
+    {
+      "osm_id": "node/11341113398",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.682693,
+      "longitude": 85.31401,
+      "address": null,
+      "tags": {
+        "craft": "electrician"
+      }
+    },
+    {
+      "osm_id": "node/11353466812",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.6870264,
+      "longitude": 85.3136979,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair"
+      }
+    },
+    {
+      "osm_id": "node/11353479465",
+      "name": "Petel electronics",
+      "category": "craft/workshop",
+      "latitude": 27.6872862,
+      "longitude": 85.3140195,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "Petel electronics"
+      }
+    },
+    {
+      "osm_id": "node/11365759322",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7220383,
+      "longitude": 85.3206958,
+      "address": null,
+      "tags": {
+        "craft": "electrician"
+      }
+    },
+    {
+      "osm_id": "node/11555815069",
+      "name": "Shoe Repair",
+      "category": "craft/workshop",
+      "latitude": 27.6703183,
+      "longitude": 85.3387079,
+      "address": "Kathmandu Ringroad",
+      "tags": {
+        "addr:street": "Kathmandu Ringroad",
+        "craft": "shoemaker",
+        "name:en": "Shoe Repair"
+      }
+    },
+    {
+      "osm_id": "node/11740523271",
+      "name": "Shailee",
+      "category": "craft/workshop",
+      "latitude": 27.6758934,
+      "longitude": 85.3187552,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name:en": "Shailee"
+      }
+    },
+    {
+      "osm_id": "node/11750063269",
+      "name": "Artisans Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.6751293,
+      "longitude": 85.3165013,
+      "address": "Kathmandu",
+      "tags": {
+        "addr:city": "Kathmandu",
+        "craft": "handicraft",
+        "email": "info@artisans.com.np",
+        "name": "Artisans Workshop",
+        "website": "http://www.artisans.com.np"
+      }
+    },
+    {
+      "osm_id": "node/12147731784",
+      "name": "Studio Lotus",
+      "category": "craft/workshop",
+      "latitude": 27.6941793,
+      "longitude": 85.3369908,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "Studio Lotus"
+      }
+    },
+    {
+      "osm_id": "node/12759537425",
+      "name": "PIXY Studio",
+      "category": "craft/workshop",
+      "latitude": 27.6843876,
+      "longitude": 85.3237499,
+      "address": null,
+      "tags": {
+        "craft": "photographer",
+        "name": "PIXY Studio",
+        "phone": "+977 9840061245"
+      }
+    },
+    {
+      "osm_id": "node/12839352151",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.695733,
+      "longitude": 85.3323566,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair"
+      }
+    },
+    {
+      "osm_id": "node/13164656201",
+      "name": "Key Concern",
+      "category": "craft/workshop",
+      "latitude": 27.6792638,
+      "longitude": 85.3170041,
+      "address": null,
+      "tags": {
+        "craft": "key_cutter",
+        "name": "Key Concern"
+      }
+    },
+    {
+      "osm_id": "node/13172559440",
+      "name": "Quality embroidery",
+      "category": "craft/workshop",
+      "latitude": 27.7171517,
+      "longitude": 85.3089537,
+      "address": null,
+      "tags": {
+        "craft": "tailor",
+        "name": "Quality embroidery"
+      }
+    },
+    {
+      "osm_id": "node/13172559441",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7170655,
+      "longitude": 85.3089598,
+      "address": null,
+      "tags": {
+        "craft": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/13172559548",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.716812,
+      "longitude": 85.3091303,
+      "address": null,
+      "tags": {
+        "craft": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/13172576918",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7159102,
+      "longitude": 85.3112443,
+      "address": null,
+      "tags": {
+        "craft": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/13172585223",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7157104,
+      "longitude": 85.3110122,
+      "address": null,
+      "tags": {
+        "craft": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/13172585647",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7153798,
+      "longitude": 85.3087774,
+      "address": null,
+      "tags": {
+        "craft": "tailor"
+      }
+    },
+    {
+      "osm_id": "node/13261168502",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.715774,
+      "longitude": 85.3099581,
+      "address": null,
+      "tags": {
+        "craft": "handicraft"
+      }
+    },
+    {
+      "osm_id": "node/13304327601",
+      "name": "Gorkhali Handicrafts",
+      "category": "craft/workshop",
+      "latitude": 27.7150399,
+      "longitude": 85.3109574,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Gorkhali Handicrafts"
+      }
+    },
+    {
+      "osm_id": "node/13308183501",
+      "name": "Namaste Handicrafts & Beads Store",
+      "category": "craft/workshop",
+      "latitude": 27.7146166,
+      "longitude": 85.3111281,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Namaste Handicrafts & Beads Store"
+      }
+    },
+    {
+      "osm_id": "node/13308193401",
+      "name": "Namaste Handicrafts & Beads Store",
+      "category": "craft/workshop",
+      "latitude": 27.7146166,
+      "longitude": 85.3111281,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Namaste Handicrafts & Beads Store"
+      }
+    },
+    {
+      "osm_id": "node/13308193501",
+      "name": "R.R. Handicraft",
+      "category": "craft/workshop",
+      "latitude": 27.7145829,
+      "longitude": 85.3111182,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "R.R. Handicraft"
+      }
+    },
+    {
+      "osm_id": "node/13308194901",
+      "name": "R.R. Handicraft",
+      "category": "craft/workshop",
+      "latitude": 27.7145829,
+      "longitude": 85.3111182,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "R.R. Handicraft"
+      }
+    },
+    {
+      "osm_id": "node/13308218701",
+      "name": "Nepalese Crafts",
+      "category": "craft/workshop",
+      "latitude": 27.7154664,
+      "longitude": 85.3105124,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Nepalese Crafts"
+      }
+    },
+    {
+      "osm_id": "node/13308257601",
+      "name": "Nepalese Crafts",
+      "category": "craft/workshop",
+      "latitude": 27.7154664,
+      "longitude": 85.3105124,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Nepalese Crafts"
+      }
+    },
+    {
+      "osm_id": "node/13308261301",
+      "name": "Niranjana Handicrafts",
+      "category": "craft/workshop",
+      "latitude": 27.715886,
+      "longitude": 85.3103186,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "Niranjana Handicrafts"
+      }
+    },
+    {
+      "osm_id": "node/13308328702",
+      "name": "New Everest Handicraft Export",
+      "category": "craft/workshop",
+      "latitude": 27.715354,
+      "longitude": 85.3107537,
+      "address": null,
+      "tags": {
+        "craft": "handicraft",
+        "name": "New Everest Handicraft Export"
+      }
+    },
+    {
+      "osm_id": "node/13994506385",
+      "name": "universal IT care sloution",
+      "category": "craft/workshop",
+      "latitude": 27.7199422,
+      "longitude": 85.297502,
+      "address": null,
+      "tags": {
+        "craft": "electronics_repair",
+        "name": "universal IT care sloution"
+      }
+    },
+    {
+      "osm_id": "node/14081390601",
+      "name": "Samir Pradhananga",
+      "category": "craft/workshop",
+      "latitude": 27.7255931,
+      "longitude": 85.3421339,
+      "address": "385/35",
+      "tags": {
+        "addr:housenumber": "385/35",
+        "addr:postcode": "+977",
+        "contact:facebook": "samirpradhananga",
+        "craft": "photographer",
+        "name": "Samir Pradhananga",
+        "opening_hours": "Su-Fr 11:00-16:00",
+        "phone": "9841231905",
+        "website": "https://www.facebook.com/samirsPOV"
+      }
+    },
+    {
+      "osm_id": "node/14081404201",
+      "name": "Samir Pradhananga",
+      "category": "craft/workshop",
+      "latitude": 27.7255931,
+      "longitude": 85.3421339,
+      "address": "385/35, Baraha Marga",
+      "tags": {
+        "addr:housenumber": "385/35",
+        "addr:postcode": "+977",
+        "addr:street": "Baraha Marga",
+        "contact:facebook": "samirpradhananga",
+        "contact:instagram": "samirpradhananga",
+        "craft": "photographer",
+        "email": "samirpradhananga@gmail.com",
+        "internet_access": "wlan",
+        "name": "Samir Pradhananga",
+        "opening_hours": "Su-Fr 11:00-16:00",
+        "phone": "9841231905",
+        "website": "https://www.facebook.com/samirsPOV"
+      }
+    },
+    {
+      "osm_id": "node/14235556001",
+      "name": "Painter house",
+      "category": "craft/workshop",
+      "latitude": 27.7209467,
+      "longitude": 85.3057332,
+      "address": null,
+      "tags": {
+        "craft": "painter",
+        "name": "Painter house"
+      }
+    },
+    {
+      "osm_id": "node/14250025401",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7070365,
+      "longitude": 85.2969512,
+      "address": null,
+      "tags": {
+        "craft": "painter"
+      }
+    },
+    {
+      "osm_id": "way/146199236",
+      "name": "NEA Diesel Generator Plant",
+      "category": "power plant/generator",
+      "latitude": 27.7041622,
+      "longitude": 85.3167222,
+      "address": null,
+      "tags": {
+        "generator:method": "combustion",
+        "generator:source": "diesel",
+        "name": "NEA Diesel Generator Plant",
+        "power": "generator"
+      }
+    },
+    {
+      "osm_id": "way/177949340",
+      "name": "Mahayan petrol pump",
+      "category": "fuel station",
+      "latitude": 27.6698322,
+      "longitude": 85.3215328,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes",
+        "fuel:petrol": "yes",
+        "name": "Mahayan petrol pump",
+        "operator": "Nepal oil corporation",
+        "toilets:wheelchair": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "osm_id": "way/178431624",
+      "name": "Chapal Karkhana",
+      "category": "factory/works",
+      "latitude": 27.7346814,
+      "longitude": 85.34329,
+      "address": null,
+      "tags": {
+        "building": "yes",
+        "man_made": "works",
+        "name": "Chapal Karkhana"
+      }
+    },
+    {
+      "osm_id": "way/179466894",
+      "name": "Shree Jaya Goma Ganesh Oil Store",
+      "category": "fuel station",
+      "latitude": 27.7214161,
+      "longitude": 85.3278313,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "building": "roof",
+        "compressed_air": "yes",
+        "name": "Shree Jaya Goma Ganesh Oil Store"
+      }
+    },
+    {
+      "osm_id": "way/181953005",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.681501,
+      "longitude": 85.3427097,
+      "address": "Bigyan Marg",
+      "tags": {
+        "addr:street": "Bigyan Marg",
+        "building": "house",
+        "craft": "carpenter"
+      }
+    },
+    {
+      "osm_id": "way/183251153",
+      "name": "Tripura Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.6850708,
+      "longitude": 85.3378776,
+      "address": null,
+      "tags": {
+        "craft": "blacksmith",
+        "name": "Tripura Workshop"
+      }
+    },
+    {
+      "osm_id": "way/185941764",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6760506,
+      "longitude": 85.3342877,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/192229526",
+      "name": "Annapurna Catering Service",
+      "category": "craft/workshop",
+      "latitude": 27.6899368,
+      "longitude": 85.3391434,
+      "address": null,
+      "tags": {
+        "building": "yes",
+        "craft": "caterer",
+        "name": "Annapurna Catering Service"
+      }
+    },
+    {
+      "osm_id": "way/193255912",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.7202547,
+      "longitude": 85.3227596,
+      "address": null,
+      "tags": {
+        "building": "house",
+        "industrial": "mill",
+        "shop": "convenience"
+      }
+    },
+    {
+      "osm_id": "way/193255919",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.7200201,
+      "longitude": 85.3240767,
+      "address": null,
+      "tags": {
+        "addr:place": "lazimpat 2",
+        "landuse": "industrial",
+        "leisure": "playground",
+        "operator": "private"
+      }
+    },
+    {
+      "osm_id": "way/194254874",
+      "name": "Shaan furniture",
+      "category": "industrial/warehouse building",
+      "latitude": 27.6797451,
+      "longitude": 85.3206099,
+      "address": null,
+      "tags": {
+        "building": "warehouse",
+        "name": "Shaan furniture",
+        "opening_hours": "08:00-20:00",
+        "shop": "furniture"
+      }
+    },
+    {
+      "osm_id": "way/195887196",
+      "name": "Shree Polythene & Plastic Udhyog P. Ltd.",
+      "category": "industrial/warehouse building",
+      "latitude": 27.7298815,
+      "longitude": 85.3016123,
+      "address": null,
+      "tags": {
+        "Household Code": "U17/4B/1HH",
+        "Household Info By": "HERD Urban Health Survey 2015",
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "name": "Shree Polythene & Plastic Udhyog P. Ltd.",
+        "office": "company",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019",
+        "toilets:wheelchair": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "osm_id": "way/195887225",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7310846,
+      "longitude": 85.3021768,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "4",
+        "building:levels:underground": "none",
+        "capacity:persons": "50andabove",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/195887233",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7280563,
+      "longitude": 85.3001455,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/195887271",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7284514,
+      "longitude": 85.3017102,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/195887309",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7303853,
+      "longitude": 85.3022043,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "mixed",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/196867975",
+      "name": null,
+      "category": "fuel station",
+      "latitude": 27.7289369,
+      "longitude": 85.3251517,
+      "address": "narayan gopal sadak",
+      "tags": {
+        "Household Code": "U50_45B_0HH",
+        "Household Info By": "HERD Urban Health Survey",
+        "addr:place": "pani pokhari 3",
+        "addr:street": "narayan gopal sadak",
+        "amenity": "fuel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm_id": "way/196967540",
+      "name": "Gita Pashmina Udhyog",
+      "category": "industrial/warehouse building",
+      "latitude": 27.7296244,
+      "longitude": 85.3269331,
+      "address": null,
+      "tags": {
+        "building": "warehouse",
+        "name": "Gita Pashmina Udhyog"
+      }
+    },
+    {
+      "osm_id": "way/197140381",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7344425,
+      "longitude": 85.3153623,
+      "address": null,
+      "tags": {
+        "building": "warehouse",
+        "building:levels": "1"
+      }
+    },
+    {
+      "osm_id": "way/198874815",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.7200415,
+      "longitude": 85.3244794,
+      "address": null,
+      "tags": {
+        "landuse": "industrial"
+      }
+    },
+    {
+      "osm_id": "way/200129214",
+      "name": "Patan Industrial Estate",
+      "category": "industrial area",
+      "latitude": 27.6635689,
+      "longitude": 85.3260944,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Patan Industrial Estate",
+        "toilets:wheelchair": "limited",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "osm_id": "way/206057128",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7069428,
+      "longitude": 85.3404235,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "craft": "metal_construction"
+      }
+    },
+    {
+      "osm_id": "way/206888047",
+      "name": "Onion films",
+      "category": "craft/workshop",
+      "latitude": 27.6909439,
+      "longitude": 85.343081,
+      "address": null,
+      "tags": {
+        "building": "yes",
+        "craft": "photographic_laboratory",
+        "name": "Onion films"
+      }
+    },
+    {
+      "osm_id": "way/207667427",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.6701558,
+      "longitude": 85.3393068,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "source": "personal"
+      }
+    },
+    {
+      "osm_id": "way/208214345",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7197224,
+      "longitude": 85.3394383,
+      "address": null,
+      "tags": {
+        "building": "warehouse",
+        "building:adjacency": "yes",
+        "building:gable_wall": "no",
+        "building:levels": "4",
+        "building:overhang": "no",
+        "building:soft_storey": "yes",
+        "building:structure": "engineered_reinforced_concrete",
+        "building:use": "residential",
+        "floor:material:type": "rigid",
+        "roof:material:type": "rigid",
+        "shape:elevation": "irregular",
+        "shape:plan": "regular"
+      }
+    },
+    {
+      "osm_id": "way/208844922",
+      "name": "Nepal Maida Factory",
+      "category": "industrial area",
+      "latitude": 27.7294398,
+      "longitude": 85.3014191,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Nepal Maida Factory",
+        "office": "company",
+        "toilets:wheelchair": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "osm_id": "way/211751610",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7291635,
+      "longitude": 85.3007119,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/219895012",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7071182,
+      "longitude": 85.3402634,
+      "address": null,
+      "tags": {
+        "building": "yes",
+        "craft": "metal_construction"
+      }
+    },
+    {
+      "osm_id": "way/224282942",
+      "name": "Urmi Handloom",
+      "category": "craft/workshop",
+      "latitude": 27.6797422,
+      "longitude": 85.3228429,
+      "address": null,
+      "tags": {
+        "building": "yes",
+        "craft": "handicraft",
+        "name": "Urmi Handloom",
+        "source": "survey"
+      }
+    },
+    {
+      "osm_id": "way/226336934",
+      "name": "Bishranti party palace and catering services",
+      "category": "craft/workshop",
+      "latitude": 27.6931546,
+      "longitude": 85.3446025,
+      "address": null,
+      "tags": {
+        "building": "yes",
+        "craft": "caterer",
+        "name": "Bishranti party palace and catering services",
+        "website": "http://www.bisranti.com/"
+      }
+    },
+    {
+      "osm_id": "way/226690292",
+      "name": "Balaju Film Studio",
+      "category": "industrial area",
+      "latitude": 27.7260316,
+      "longitude": 85.2987119,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Balaju Film Studio"
+      }
+    },
+    {
+      "osm_id": "way/226693580",
+      "name": "Dairy Development Comitee",
+      "category": "industrial area",
+      "latitude": 27.7283731,
+      "longitude": 85.2996394,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Dairy Development Comitee"
+      }
+    },
+    {
+      "osm_id": "way/226693783",
+      "name": "Pooja International (Volks walgon)",
+      "category": "industrial area",
+      "latitude": 27.7286006,
+      "longitude": 85.3004248,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Pooja International (Volks walgon)",
+        "office": "company",
+        "toilets:wheelchair": "no",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "osm_id": "way/226695840",
+      "name": "Coca Cola Nepal (Bottlers Nepal)",
+      "category": "industrial area",
+      "latitude": 27.7290735,
+      "longitude": 85.3025143,
+      "address": null,
+      "tags": {
+        "Household Code": "U17/3B/0HH",
+        "Household Info By": "HERD Urban Health Survey 2015",
+        "landuse": "industrial",
+        "name": "Coca Cola Nepal (Bottlers Nepal)"
+      }
+    },
+    {
+      "osm_id": "way/238062470",
+      "name": "Rice mill",
+      "category": "industrial/warehouse building",
+      "latitude": 27.7301383,
+      "longitude": 85.3320334,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "no",
+        "building:gable_wall": "no",
+        "building:levels": "0",
+        "building:overhang": "no",
+        "building:soft_storey": "no",
+        "building:structure": "load_bearing_brick_wall_in_cement_mortar",
+        "building:use": "residential",
+        "floor:material:type": "rigid",
+        "name": "Rice mill",
+        "roof:material:type": "rigid",
+        "shape:elevation": "irregular",
+        "shape:plan": "regular"
+      }
+    },
+    {
+      "osm_id": "way/238062489",
+      "name": null,
+      "category": "craft/workshop",
+      "latitude": 27.7304812,
+      "longitude": 85.3344358,
+      "address": null,
+      "tags": {
+        "building": "roof",
+        "craft": "carpenter"
+      }
+    },
+    {
+      "osm_id": "way/244364332",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7301737,
+      "longitude": 85.3016463,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/244369761",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7314744,
+      "longitude": 85.3022455,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/245005097",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7276794,
+      "longitude": 85.2999696,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "4",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "monopitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/245005215",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7276109,
+      "longitude": 85.3009554,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/245214562",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.6673398,
+      "longitude": 85.3225954,
+      "address": "lagenkhel to mangal bazar road",
+      "tags": {
+        "addr:street": "lagenkhel to mangal bazar road",
+        "email": "info@kksupermartnepal.com",
+        "landuse": "industrial",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "phone": "+977 15544200",
+        "toilets:wheelchair": "no",
+        "website": "www.kksupermartnepal.com",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "osm_id": "way/245425543",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.7208685,
+      "longitude": 85.3276474,
+      "address": null,
+      "tags": {
+        "landuse": "industrial"
+      }
+    },
+    {
+      "osm_id": "way/245448795",
+      "name": "Bhatbhareni Warehouse",
+      "category": "industrial/warehouse building",
+      "latitude": 27.7242302,
+      "longitude": 85.3273854,
+      "address": null,
+      "tags": {
+        "building": "warehouse",
+        "building:adjacency": "no",
+        "building:gable_wall": "no",
+        "building:levels": "3",
+        "building:overhang": "no",
+        "building:soft_storey": "no",
+        "building:structure": "engineered_reinforced_concrete",
+        "building:use": "commercial",
+        "floor:material:type": "rigid",
+        "kll:oid": "3038-13",
+        "name": "Bhatbhareni Warehouse",
+        "roof:material:type": "rigid",
+        "shape:elevation": "regular",
+        "shape:plan": "regular"
+      }
+    },
+    {
+      "osm_id": "way/255494772",
+      "name": null,
+      "category": "fuel station",
+      "latitude": 27.7204542,
+      "longitude": 85.28926,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "fuel:diesel": "yes"
+      }
+    },
+    {
+      "osm_id": "way/262803587",
+      "name": "Ranjana's Crafts",
+      "category": "industrial/warehouse building",
+      "latitude": 27.7136547,
+      "longitude": 85.3088036,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "name": "Ranjana's Crafts",
+        "website": "https://ranjanascrafts.yolasite.com/"
+      }
+    },
+    {
+      "osm_id": "way/272755751",
+      "name": "Siprati Energy Pvt Ltd",
+      "category": "industrial area",
+      "latitude": 27.673831,
+      "longitude": 85.3018021,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Siprati Energy Pvt Ltd"
+      }
+    },
+    {
+      "osm_id": "way/286363713",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6897811,
+      "longitude": 85.3289096,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "source": "Bing"
+      }
+    },
+    {
+      "osm_id": "way/297888862",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7286193,
+      "longitude": 85.3019275,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/297888893",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7289419,
+      "longitude": 85.3019452,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "pitched",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/297888896",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7291158,
+      "longitude": 85.3019372,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "pitched",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/297888926",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7307383,
+      "longitude": 85.3022096,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/297888927",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7307435,
+      "longitude": 85.3025399,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "3",
+        "building:levels:underground": "none",
+        "capacity:persons": "20to49",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/297888928",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.72941,
+      "longitude": 85.3020284,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/297888958",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7312747,
+      "longitude": 85.3021944,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "4",
+        "building:levels:underground": "none",
+        "capacity:persons": "20to49",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/297888963",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7310513,
+      "longitude": 85.3018052,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "monopitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/297923676",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7275641,
+      "longitude": 85.3006641,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "4",
+        "building:levels:underground": "none",
+        "capacity:persons": "20to49",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/303141015",
+      "name": "Petrolimex",
+      "category": "fuel station",
+      "latitude": 27.711724,
+      "longitude": 85.3446941,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "area": "yes",
+        "building": "yes",
+        "name": "Petrolimex"
+      }
+    },
+    {
+      "osm_id": "way/303142517",
+      "name": "Kaplivastu Furniture & Supplies",
+      "category": "factory/works",
+      "latitude": 27.7106847,
+      "longitude": 85.343278,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "man_made": "works",
+        "name": "Kaplivastu Furniture & Supplies"
+      }
+    },
+    {
+      "osm_id": "way/309031108",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7293928,
+      "longitude": 85.3011186,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "5",
+        "building:levels:underground": "none",
+        "capacity:persons": "50andabove",
+        "fixme": "another building is in east direction which is not in osm map.",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/309031113",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7294761,
+      "longitude": 85.3012807,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "20to49",
+        "roof:material": "concrete",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/315649163",
+      "name": "Shankhar Metal Workshop",
+      "category": "craft/workshop",
+      "latitude": 27.7154866,
+      "longitude": 85.3418305,
+      "address": "Bulbulley Marg-1",
+      "tags": {
+        "addr:street": "Bulbulley Marg-1",
+        "area": "yes",
+        "craft": "metal_construction",
+        "name": "Shankhar Metal Workshop"
+      }
+    },
+    {
+      "osm_id": "way/330026148",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6739727,
+      "longitude": 85.3253702,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:colour": "white",
+        "building:condition": "poor",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "2",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "height": "8",
+        "roof:colour": "red",
+        "roof:height": "2.2",
+        "roof:material": "slate",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/330231109",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6764637,
+      "longitude": 85.3354893,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "poor",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/337733985",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6875468,
+      "longitude": 85.2997351,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "pre_2000",
+        "building:condition": "poor",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/340535722",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6862389,
+      "longitude": 85.3311772,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "post_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/342749734",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6876354,
+      "longitude": 85.3520896,
+      "address": null,
+      "tags": {
+        "building": "industrial"
+      }
+    },
+    {
+      "osm_id": "way/342873228",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6968148,
+      "longitude": 85.3177913,
+      "address": null,
+      "tags": {
+        "building": "industrial"
+      }
+    },
+    {
+      "osm_id": "way/343265092",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6762234,
+      "longitude": 85.3353719,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "post_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "monopitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/405958538",
+      "name": "Balaju Battery Industry",
+      "category": "industrial area",
+      "latitude": 27.725173,
+      "longitude": 85.3013495,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Balaju Battery Industry"
+      }
+    },
+    {
+      "osm_id": "way/439642657",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.6898265,
+      "longitude": 85.3458376,
+      "address": null,
+      "tags": {
+        "landuse": "industrial"
+      }
+    },
+    {
+      "osm_id": "way/495342009",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7063699,
+      "longitude": 85.3198322,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/499727958",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6925667,
+      "longitude": 85.3530075,
+      "address": null,
+      "tags": {
+        "building": "warehouse"
+      }
+    },
+    {
+      "osm_id": "way/501320962",
+      "name": "Sunrise Guards Warehouse",
+      "category": "industrial/warehouse building",
+      "latitude": 27.6757495,
+      "longitude": 85.3012004,
+      "address": null,
+      "tags": {
+        "building": "warehouse",
+        "name": "Sunrise Guards Warehouse"
+      }
+    },
+    {
+      "osm_id": "way/502014121",
+      "name": "Sajha Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7208312,
+      "longitude": 85.2905834,
+      "address": "Swoyambhu Marga, Kathmandu Metro",
+      "tags": {
+        "addr:city": "Kathmandu Metro",
+        "addr:place": "Sano Bharyang 15",
+        "addr:street": "Swoyambhu Marga",
+        "amenity": "fuel",
+        "name": "Sajha Petrol Pump",
+        "opening_hours": "06:00-20:00",
+        "operator": "Private"
+      }
+    },
+    {
+      "osm_id": "way/502062414",
+      "name": "Valley fuel centre",
+      "category": "fuel station",
+      "latitude": 27.7089044,
+      "longitude": 85.3299766,
+      "address": "Gyaneswor Mrgha",
+      "tags": {
+        "addr:place": "Gyaneswor 30",
+        "addr:street": "Gyaneswor Mrgha",
+        "amenity": "fuel",
+        "building": "garage",
+        "name": "Valley fuel centre",
+        "operator": "private"
+      }
+    },
+    {
+      "osm_id": "way/502320441",
+      "name": "City Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7260266,
+      "longitude": 85.3051734,
+      "address": "Balaju, kathmandu Municipality",
+      "tags": {
+        "addr:city": "kathmandu Municipality",
+        "addr:place": "balaju 16",
+        "addr:street": "Balaju",
+        "amenity": "fuel",
+        "name": "City Petrol Pump",
+        "opening_hours": "5:00-21:00",
+        "operator": "private"
+      }
+    },
+    {
+      "osm_id": "way/515863912",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6781974,
+      "longitude": 85.3207915,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "2",
+        "building:levels:underground": "none",
+        "capacity:persons": "20to49",
+        "roof:material": "unknown",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/516973375",
+      "name": "Kamala Wood Industry",
+      "category": "industrial area",
+      "latitude": 27.6695944,
+      "longitude": 85.3381869,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Kamala Wood Industry"
+      }
+    },
+    {
+      "osm_id": "way/516973376",
+      "name": "Himal Gas Udhyog",
+      "category": "industrial area",
+      "latitude": 27.6689397,
+      "longitude": 85.3381496,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Himal Gas Udhyog"
+      }
+    },
+    {
+      "osm_id": "way/517191723",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.6916469,
+      "longitude": 85.3376073,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:levels": "1"
+      }
+    },
+    {
+      "osm_id": "way/574925090",
+      "name": "Jawalakel Handicraft Center (Tibetan Campp Ekantakuna)",
+      "category": "industrial area",
+      "latitude": 27.6681218,
+      "longitude": 85.3089303,
+      "address": null,
+      "tags": {
+        "landuse": "industrial",
+        "name": "Jawalakel Handicraft Center (Tibetan Campp Ekantakuna)"
+      }
+    },
+    {
+      "osm_id": "way/648967064",
+      "name": "Rajdhani Petrol Pump",
+      "category": "fuel station",
+      "latitude": 27.7227222,
+      "longitude": 85.3456761,
+      "address": null,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Rajdhani Petrol Pump",
+        "name:ne": "राजधानि पेट्रोल पम्प",
+        "operator": "Rajdhani Petrol Station"
+      }
+    },
+    {
+      "osm_id": "way/649798345",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7275525,
+      "longitude": 85.3003279,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "hybrid",
+        "building:levels": "2",
+        "building:levels:underground": "1",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "monopitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/649798348",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7279709,
+      "longitude": 85.3004318,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "steel",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "double_pitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/649861306",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7297752,
+      "longitude": 85.3016657,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "brick",
+        "building:lateral:system": "masonry_wall",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "cgi",
+        "roof:shape": "monopitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/650008238",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7282018,
+      "longitude": 85.3019197,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "2",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/650008239",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7279975,
+      "longitude": 85.3019097,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "2",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/650008243",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7292352,
+      "longitude": 85.3014482,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "post_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "2",
+        "building:levels:underground": "none",
+        "capacity:persons": "10to19",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/650008244",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7289856,
+      "longitude": 85.3006675,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "pre_2000",
+        "building:condition": "average",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "cgi",
+        "roof:shape": "monopitch",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/650008250",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7286834,
+      "longitude": 85.3017226,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "free_standing",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "1",
+        "building:levels:underground": "none",
+        "capacity:persons": "5to9",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/668401198",
+      "name": null,
+      "category": "industrial/warehouse building",
+      "latitude": 27.7050223,
+      "longitude": 85.3094442,
+      "address": null,
+      "tags": {
+        "building": "industrial",
+        "building:adjacency": "attached",
+        "building:age": "post_2000",
+        "building:condition": "good",
+        "building:geological_site": "flat_land",
+        "building:lateral:material": "concrete_reinforced",
+        "building:lateral:system": "moment_resisting_frame",
+        "building:levels": "6",
+        "building:levels:underground": "none",
+        "capacity:persons": "20to49",
+        "roof:material": "concrete",
+        "roof:shape": "flat",
+        "source": "METEOR Kathmandu Field Survey 2019"
+      }
+    },
+    {
+      "osm_id": "way/668854801",
+      "name": null,
+      "category": "power plant/generator",
+      "latitude": 27.7090211,
+      "longitude": 85.3113341,
+      "address": null,
+      "tags": {
+        "generator:method": "photovoltaic",
+        "generator:source": "solar",
+        "power": "generator"
+      }
+    },
+    {
+      "osm_id": "way/1335297382",
+      "name": "Designer Tailors Studio",
+      "category": "craft/workshop",
+      "latitude": 27.668271,
+      "longitude": 85.3257943,
+      "address": "Prayag Pokhari , Lagankhel,, Lalitpur",
+      "tags": {
+        "addr:city": "Lalitpur",
+        "addr:postcode": "44700",
+        "addr:street": "Prayag Pokhari , Lagankhel,",
+        "addr:ward": "6",
+        "building": "yes",
+        "craft": "tailor",
+        "email": "info@designertailorstudio.com",
+        "name": "Designer Tailors Studio",
+        "opening_hours": "Mo-Su 09:00-20:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+9779712020586",
+        "shop": "tailor",
+        "website": "https://www.designertailorstudio.com/"
+      }
+    },
+    {
+      "osm_id": "way/1415673559",
+      "name": null,
+      "category": "industrial area",
+      "latitude": 27.6672208,
+      "longitude": 85.3233209,
+      "address": null,
+      "tags": {
+        "landuse": "industrial"
+      }
+    }
+  ]
+}
