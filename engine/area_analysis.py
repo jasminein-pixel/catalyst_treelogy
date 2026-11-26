@@ -147,7 +147,7 @@ def _dominant_soil(composition):
     return classes[0] if classes else None
 
 
-def _site_for_zone(zone, props, roads, industry, soil_rows, engine):
+def _site_for_zone(zone, props, roads, industry, soil_rows):
     centroid = zone.representative_point()
     lon, lat = TO_WGS84(centroid.x, centroid.y)
     site_type = props.get("site_type") or "vacant_public_land"
@@ -156,7 +156,8 @@ def _site_for_zone(zone, props, roads, industry, soil_rows, engine):
 
     # Existing point-based context logic remains available. A zone's dominant
     # soil is used for the legacy scorer; the full mixture is reported separately.
-    site = engine.describe_site(
+    import engine as engine_module
+    site = engine_module.describe_site(
         lat, lon, roads, industry, site_type=site_type,
         soil=None,
     )
@@ -182,6 +183,7 @@ def analyze_area(
     soil_path=None,
     buildings_path=None,
     existing_green_path=None,
+    road_areas_path=None,
     roads=None,
     industry=None,
     top=5,
@@ -193,7 +195,7 @@ def analyze_area(
     soil_rows = _soil_layer(soil_path)
     roads = roads or []
     industry = industry or []
-    exclusions = _load_exclusions([buildings_path, existing_green_path])
+    exclusions = _load_exclusions([buildings_path, existing_green_path, road_areas_path])
 
     limitations = []
     if not candidate_spaces_path:
@@ -205,6 +207,8 @@ def analyze_area(
         limitations.append("No building-footprint layer supplied; buildings cannot be excluded.")
     if not existing_green_path:
         limitations.append("No existing-vegetation layer supplied; existing green cover cannot be excluded.")
+    if not road_areas_path:
+        limitations.append("No road-carriageway polygon layer supplied; road surfaces cannot be excluded geometrically.")
     if not soil_path:
         limitations.append("No soil layer supplied; soil compatibility is unknown.")
     if not roads:
@@ -216,12 +220,14 @@ def analyze_area(
         clipped = candidate.intersection(boundary)
         if exclusions is not None and not clipped.is_empty:
             clipped = clipped.difference(exclusions)
-        clipped = _polygonal(clipped, f"candidate space {index}") if not clipped.is_empty else clipped
+        if clipped.is_empty or clipped.geom_type not in ("Polygon", "MultiPolygon") or clipped.area <= 0:
+            continue
+        clipped = _polygonal(clipped, f"candidate space {index}")
         if clipped.is_empty or clipped.area <= 0:
             continue
 
         site, soil_composition = _site_for_zone(
-            clipped, props, roads, industry, soil_rows, recommender
+            clipped, props, roads, industry, soil_rows
         )
         allowed_types = species_db.meta.get("site_types", {})
         if allowed_types and site.site_type not in allowed_types:
