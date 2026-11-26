@@ -45,6 +45,14 @@ def tree_record():
     }
 
 
+def shrub_record():
+    record = tree_record()
+    record["id"] = "KTM-SP-002"
+    record["scientific_name"] = "Testus frutex"
+    record["growth_form"] = "shrub"
+    return record
+
+
 def make_db():
     return e.SpeciesDB({
         "metadata": {
@@ -96,6 +104,8 @@ class PolygonAnalysisTests(unittest.TestCase):
         zone = result["candidate_zones"][0]
         self.assertGreater(zone["area_m2"], 0)
         self.assertEqual(zone["recommended_trees"][0]["scientific_name"], "Testus arbor")
+        self.assertEqual(zone["eligible_tree_count"], 1)
+        self.assertTrue(any("growth form" in reason for reason in zone["rejected"]))
         self.assertEqual(zone["geometry"]["type"], "Polygon")
 
     def test_multipolygon_boundary(self):
