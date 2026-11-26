@@ -434,6 +434,7 @@ def main(argv=None) -> int:
     parser.add_argument("--candidate-spaces", help="GeoJSON polygons explicitly mapped as potential planting spaces")
     parser.add_argument("--buildings", help="optional building-footprint polygons to exclude")
     parser.add_argument("--existing-green", help="optional existing-vegetation polygons to exclude")
+    parser.add_argument("--road-areas", help="optional road-carriageway polygons to exclude")
     parser.add_argument("--output", help="optional path for JSON output")
     parser.add_argument("--lat", type=float)
     parser.add_argument("--lon", type=float)
@@ -468,6 +469,7 @@ def main(argv=None) -> int:
                 soil_path=args.soil,
                 buildings_path=args.buildings,
                 existing_green_path=args.existing_green,
+                road_areas_path=args.road_areas,
                 roads=roads, industry=industry, top=args.top,
                 sheltered=args.sheltered, wires=args.wires,
             )
