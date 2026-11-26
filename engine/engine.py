@@ -475,7 +475,7 @@ def main(argv=None) -> int:
             )
             rendered = json.dumps(result, ensure_ascii=False, indent=2)
             if args.output:
-                Path(args.output).write_text(rendered + "\\n", encoding="utf-8")
+                Path(args.output).write_text(rendered + "\n", encoding="utf-8")
             print(rendered)
             return 0
         point = [args.lat, args.lon] if args.command == "recommend" else [args.sites]
@@ -502,7 +502,7 @@ def main(argv=None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
-    except (OSError, SchemaError) as exc:
+    except (OSError, SchemaError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
