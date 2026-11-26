@@ -70,6 +70,7 @@ FIELDS = {
     "scientific": ["scientific_name", "names.scientific", "scientific"],
     "common": ["common_name", "names.english", "common_name_english", "english"],
     "family": ["family", "taxonomy.family"],
+    "growth_form": ["growth_form", "plant_form", "growth_habit"],
 }
 # Without these the engine cannot filter safely, so loading stops.
 REQUIRED = ("suitability", "scores", "climate_fit", "invasive", "frost", "canyon")
@@ -385,9 +386,12 @@ class Recommender:
             "reasons": reasons, "flags": flags,
         }, None
 
-    def recommend(self, site: Site, top=5, **options) -> dict:
+    def recommend(self, site: Site, top=5, tree_only=False, **options) -> dict:
         accepted, rejected = [], Counter()
         for record in self.db.species:
+            if tree_only and _text(lookup(record, "growth_form")) != "tree":
+                rejected["growth form is not tree or is unknown"] += 1
+                continue
             result, why = self.evaluate(record, site, **options)
             if result:
                 accepted.append(result)
@@ -420,12 +424,17 @@ class Recommender:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="GreenPrint KTM recommender")
-    parser.add_argument("command", choices=["check", "recommend", "plan"])
+    parser.add_argument("command", choices=["check", "recommend", "plan", "analyze-area"])
     parser.add_argument("--species", required=True)
     parser.add_argument("--roads")
     parser.add_argument("--industry")
     parser.add_argument("--soil", help="soil polygons (GeoJSON)")
     parser.add_argument("--sites", help="JSON list of {latitude, longitude, site_type?}")
+    parser.add_argument("--boundary", help="selected area Polygon/MultiPolygon GeoJSON")
+    parser.add_argument("--candidate-spaces", help="GeoJSON polygons explicitly mapped as potential planting spaces")
+    parser.add_argument("--buildings", help="optional building-footprint polygons to exclude")
+    parser.add_argument("--existing-green", help="optional existing-vegetation polygons to exclude")
+    parser.add_argument("--output", help="optional path for JSON output")
     parser.add_argument("--lat", type=float)
     parser.add_argument("--lon", type=float)
     parser.add_argument("--site-type")
@@ -439,6 +448,33 @@ def main(argv=None) -> int:
             print(f"{len(db.species)} species loaded")
             for name, count in db.coverage().items():
                 print(f"  {name:12} {count}/{len(db.species)}")
+            return 0
+        if args.command == "analyze-area":
+            if not args.boundary:
+                parser.error("analyze-area requires --boundary")
+            try:
+                from area_analysis import analyze_area
+            except ImportError as exc:
+                raise SchemaError(
+                    "Polygon analysis requires Shapely and PyProj. Install with: "
+                    "python -m pip install shapely pyproj"
+                ) from exc
+            roads = load_points(args.roads, "road_tier") if args.roads else []
+            industry = load_points(args.industry, "category") if args.industry else []
+            engine = Recommender(db)
+            result = analyze_area(
+                args.boundary, db, engine,
+                candidate_spaces_path=args.candidate_spaces,
+                soil_path=args.soil,
+                buildings_path=args.buildings,
+                existing_green_path=args.existing_green,
+                roads=roads, industry=industry, top=args.top,
+                sheltered=args.sheltered, wires=args.wires,
+            )
+            rendered = json.dumps(result, ensure_ascii=False, indent=2)
+            if args.output:
+                Path(args.output).write_text(rendered + "\\n", encoding="utf-8")
+            print(rendered)
             return 0
         point = [args.lat, args.lon] if args.command == "recommend" else [args.sites]
         if None in (args.roads, args.industry, *point):
