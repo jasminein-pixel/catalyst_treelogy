@@ -1,720 +1,1567 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard — GREENPRINT KTM</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
-  <style>
-    html, body { margin: 0; padding: 0; height: 100%; }
-    #map { position: fixed; inset: 0; }
-
-    /* error toast */
-    #toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      background: #d63a2f; color: #fff; padding: 10px 16px; border-radius: 8px;
-      font: 14px system-ui, sans-serif; z-index: 2000; display: none;
-      box-shadow: 0 2px 8px rgba(0,0,0,.3); max-width: min(560px, 92vw);
-    }
-
-    /* marker popup */
-    .info { font: 13px/1.45 system-ui, sans-serif; min-width: 270px; max-height: 360px; overflow-y: auto; }
-    .info h4 { margin: 0 0 6px; font-size: 14px; }
-    .info h5 { margin: 10px 0 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5a7a62; }
-    .info table { border-collapse: collapse; width: 100%; }
-    .info td { padding: 2px 0; vertical-align: top; }
-    .info td:first-child { color: #666; padding-right: 10px; white-space: nowrap; }
-    .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-weight: 600; }
-    .plist { margin: 6px 0 8px; padding-left: 0; list-style: none; }
-    .plist li { margin-bottom: 4px; display: flex; gap: 6px; align-items: baseline; }
-    .plist .rk { color: #888; min-width: 22px; font-size: 12px; }
-    .plist .sc { margin-left: auto; font-weight: 600; color: #1f7a3d; }
-    .plant-link { color: #1f7a3d; font-weight: 600; text-decoration: none; cursor: pointer; }
-    .plant-link:hover { text-decoration: underline; }
-    .info small { color: #777; }
-    .info .err { color: #b3261e; }
-    .info details { margin: 4px 0; }
-    .info summary { cursor: pointer; color: #1f7a3d; font-weight: 600; }
-    .info .bar { display: inline-block; width: 60px; height: 6px; background: #e6efe8; border-radius: 3px; margin-right: 6px; vertical-align: middle; overflow: hidden; }
-    .info .bar i { display: block; height: 100%; background: #e67e22; }
-    .info .part { border-top: 1px solid #e3e3e3; margin-top: 8px; padding-top: 4px; }
-    .del-mark { cursor: pointer; }
-
-    /* planting-context control */
-    #ctx {
-      position: fixed; top: 12px; right: 12px; z-index: 1200; width: 250px; box-sizing: border-box;
-      background: #fff; border-radius: 10px; padding: 8px 12px; box-shadow: 0 2px 10px rgba(0,0,0,.25);
-      font: 13px/1.4 system-ui, sans-serif; color: #222;
-    }
-    #ctx summary { cursor: pointer; font-weight: 700; color: #1f7a3d; }
-    #ctx label { display: block; margin-top: 7px; color: #5a7a62; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-    #ctx select { display: block; width: 100%; margin-top: 2px; padding: 4px 6px; font: 13px system-ui, sans-serif; border: 1px solid #cfd8d1; border-radius: 6px; background: #fff; }
-    #ctx input[type=number] { display: block; width: 100%; box-sizing: border-box; margin-top: 2px; padding: 4px 6px; font: 13px system-ui, sans-serif; border: 1px solid #cfd8d1; border-radius: 6px; }
-    #ctx input[type=number].bad { border-color: #b3261e; background: #fdecea; }
-    #ctx .hint { margin-top: 2px; font-size: 11px; color: #777; }
-    #ctx .hint.bad { color: #b3261e; }
-    #ctx select:disabled { background: #f2f2f2; color: #888; }
-    #ctx .more { margin-top: 6px; }
-    #ctx .more summary { font-weight: 600; font-size: 12px; }
-    #ctx .note { margin: 8px 0 0; font-size: 11px; color: #777; line-height: 1.4; }
-    #ctx .status { margin: 8px 0 0; font-size: 12px; color: #b3261e; display: none; }
-
-    .spin { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 2px solid #cfe3d5; border-top-color: #1f7a3d; border-radius: 50%; animation: spin .8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* plant detail drawer */
-    #drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100%);
-      background: #fff; z-index: 1500; overflow-y: auto;
-      box-shadow: -4px 0 16px rgba(0,0,0,.25);
-      transform: translateX(105%); transition: transform .25s ease;
-      font: 14px/1.5 system-ui, sans-serif; color: #222;
-    }
-    #drawer.open { transform: translateX(0); }
-    #drawer .close {
-      position: absolute; top: 8px; right: 8px; width: 34px; height: 34px;
-      border: 0; border-radius: 50%; background: rgba(255,255,255,.9);
-      font-size: 22px; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.3);
-    }
-    #drawer .photo { width: 100%; height: 220px; background: #e6efe8; object-fit: cover; display: block; }
-    #drawer .body { padding: 14px 16px 24px; }
-    #drawer h3 { margin: 0; font-size: 20px; }
-    #drawer .sci { color: #666; font-style: italic; margin-bottom: 4px; }
-    #drawer .meta { color: #777; font-size: 12px; margin-bottom: 6px; }
-    #drawer .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
-    #drawer .box { background: #f2f7f3; border-radius: 8px; padding: 8px 10px; }
-    #drawer .box b { display: block; font-size: 11px; text-transform: uppercase; color: #5a7a62; letter-spacing: .04em; }
-    #drawer h5 { margin: 14px 0 4px; font-size: 14px; }
-    #drawer ul { margin: 0; padding-left: 18px; }
-    #drawer .warn { background: #fff4e5; border-radius: 8px; padding: 8px 10px; margin-top: 12px; }
-    #drawer .nophoto { background: #f2f2f2; color: #777; font-size: 12px; border-radius: 8px; padding: 8px 10px; margin: 0 0 10px; }
-    #drawer .credit { font-size: 11px; color: #888; margin-top: 14px; }
-  </style>
-</head>
-<body>
-  <div id="map"></div>
-  <div id="toast"></div>
-
-  <details id="ctx" open>
-    <summary>Planting context</summary>
-    <label for="ctxSite">Site type</label>
-    <select id="ctxSite" disabled><option value="">Loading…</option></select>
-    <label for="ctxGoal">Goal</label>
-    <select id="ctxGoal" disabled><option value="">Loading…</option></select>
-    <label for="ctxMin">Minimum score (0 to 1)</label>
-    <input id="ctxMin" type="number" min="0" max="1" step="0.05" value="0.4">
-    <div class="hint" id="ctxMinHint">Species scoring below this are hidden.</div>
-    <details class="more">
-      <summary>More options</summary>
-      <label for="ctxWater">Water available</label>
-      <select id="ctxWater"><option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option></select>
-      <label for="ctxWires">Overhead wires</label>
-      <select id="ctxWires"><option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option></select>
-      <label for="ctxCanyon">Street canyon</label>
-      <select id="ctxCanyon"><option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option></select>
-    </details>
-    <div class="status" id="ctxStatus"></div>
-    <p class="note">Choose before or after marking the map; changes re-run every selection. Anything left as "Not specified" is not used, and is listed in the results.</p>
-    <p class="note"><b>Two boundaries:</b> this map only accepts selections inside the approximate Ring Road outline (red). The server checks them against the Kathmandu Valley boundary, which is a different, larger shape.</p>
-  </details>
-
-  <aside id="drawer">
-    <button class="close" id="drawerClose" aria-label="Close">&times;</button>
-    <img class="photo" id="dPhoto" alt="">
-    <div class="body" id="dBody"></div>
-  </aside>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
-  <script>
-    var map = L.map('map').setView([27.7172, 85.3240], 13);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
-
-    // ================= 1. STUDY AREA (Ring Road) =================
-    // APPROXIMATE points - replace with your traced polygon [lat, lng].
-    // This is only the boundary this MAP accepts. The server validates against the Kathmandu
-    // Valley boundary (data/Valley Data/valley.txt), which is a different shape.
-    var RING_ROAD = [
-      [27.6935, 85.2815], [27.7080, 85.2800], [27.7355, 85.3035], [27.7350, 85.3135],
-      [27.7425, 85.3290], [27.7300, 85.3420], [27.7180, 85.3470], [27.6860, 85.3500],
-      [27.6700, 85.3500], [27.6620, 85.3400], [27.6660, 85.3330], [27.6580, 85.3230],
-      [27.6540, 85.3200], [27.6700, 85.3050], [27.6840, 85.2950]
-    ];
-
-    var boundary = L.polygon(RING_ROAD, {
-      color: '#d63a2f', weight: 2, fillOpacity: 0.03, interactive: false
-    }).addTo(map);
-    map.fitBounds(boundary.getBounds());
-
-    function insidePoly(pt, poly) {            // ray casting
-      var x = pt.lng, y = pt.lat, inside = false;
-      for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-        var xi = poly[i][1], yi = poly[i][0], xj = poly[j][1], yj = poly[j][0];
-        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard — GREENPRINT KTM</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
       }
-      return inside;
-    }
-
-    var toastTimer;
-    function showError(msg, ms) {
-      var t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { t.style.display = 'none'; }, ms || 4500);
-    }
-
-    // ================= 2. SMALL HELPERS =================
-    function esc(s) {
-      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
-    }
-    function num(v, dp) { return (typeof v === 'number' && isFinite(v)) ? v.toFixed(dp == null ? 2 : dp) : 'n/a'; }
-
-    function fmtArea(a) {
-      if (typeof a !== 'number' || !isFinite(a)) return 'n/a';
-      return a >= 1e6 ? (a / 1e6).toFixed(2) + ' km²' : Math.round(a).toLocaleString() + ' m²';
-    }
-
-    function fmtLen(m) {
-      return m >= 1000 ? (m / 1000).toFixed(2) + ' km' : Math.round(m) + ' m';
-    }
-
-    function label(id) { return String(id).replace(/_/g, ' '); }
-
-    // ================= 3. BACKEND CALLS =================
-    // The page is served by server.py, so these are same-origin relative URLs.
-    function apiMessage(body, status) {
-      var d = body && body.detail;
-      if (typeof d === 'string') return d;
-      if (Array.isArray(d)) {
-        return d.map(function (e) { return (e.loc || []).slice(1).join('.') + ': ' + e.msg; }).join('; ');
+      #map {
+        position: fixed;
+        inset: 0;
       }
-      return 'Server error (' + status + ')';
-    }
 
-    function api(path, body) {
-      var opts = body === undefined ? {} : {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-      };
-      return fetch(path, opts).then(function (r) {
-        return r.json().catch(function () { return null; }).then(function (j) {
-          if (!r.ok) throw new Error(apiMessage(j, r.status));
-          return j;
-        });
-      }, function () {
-        throw new Error('Cannot reach the GreenPrint server. Start it with "python server.py" and open http://localhost:8000/dashboard.html');
-      });
-    }
-
-    // ---- GET /api/options: site types, goals and the default minimum score all come from the server ----
-    var TOP_N = 15;                  // how many species to ask the server for per selection
-    var optionsReady = false;
-    var optionsLoading = false;
-    var optionsError = null;
-    var minDefault = 0.4;            // fallback for min_score; replaced by a valid min_score_default from the server
-    var serverMinDefault = null;     // min_score_default from /api/options, shown as a hint only
-    var waiting = [];                // layers drawn before the options arrived
-
-    function idOf(x) {
-      if (typeof x === 'string') return x;
-      return x && (x.id != null ? x.id : (x.name != null ? x.name : x.value));
-    }
-
-    function fillSelect(sel, items, keepFirst) {
-      while (sel.options.length > (keepFirst ? 1 : 0)) sel.remove(sel.options.length - 1);
-      items.forEach(function (it) {
-        var id = idOf(it);
-        if (id == null) return;
-        var opt = document.createElement('option');
-        opt.value = id;
-        opt.textContent = label(id);
-        if (it && typeof it === 'object' && it.description) opt.title = it.description;
-        sel.appendChild(opt);
-      });
-    }
-
-    function setStatus(msg) {
-      var el = document.getElementById('ctxStatus');
-      el.textContent = msg || '';
-      el.style.display = msg ? 'block' : 'none';
-    }
-
-    function applyOptions(o) {
-      if (!o || !Array.isArray(o.site_types) || !Array.isArray(o.goals) || !o.goals.length) {
-        throw new Error('The server returned incomplete options (site types or goals are missing).');
+      /* error toast */
+      #toast {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #d63a2f;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font:
+          14px system-ui,
+          sans-serif;
+        z-index: 2000;
+        display: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        max-width: min(560px, 92vw);
       }
-      var site = document.getElementById('ctxSite');
-      var goal = document.getElementById('ctxGoal');
-      site.options[0].textContent = 'Not specified';
-      fillSelect(site, o.site_types, true);
-      fillSelect(goal, o.goals, false);
 
-      var ids = o.goals.map(idOf);
-      goal.value = ids.indexOf('balanced') >= 0 ? 'balanced' : ids[0];
-
-      if (typeof o.min_score_default === 'number' && isFinite(o.min_score_default) &&
-          o.min_score_default >= 0 && o.min_score_default <= 1) {
-        serverMinDefault = o.min_score_default;
-        minDefault = o.min_score_default;       // the server's value becomes the input's default
+      /* marker popup */
+      .info {
+        font:
+          13px/1.45 system-ui,
+          sans-serif;
+        min-width: 270px;
+        max-height: 360px;
+        overflow-y: auto;
       }
-      document.getElementById('ctxMin').value = minDefault;
-      validateMinUi();
-
-      site.disabled = false;
-      goal.disabled = false;
-    }
-
-    function loadOptions() {
-      if (optionsLoading) return;
-      optionsLoading = true;
-      optionsError = null;
-      setStatus('');
-      api('/api/options').then(function (o) {
-        applyOptions(o);
-        optionsReady = true;
-      }).catch(function (e) {
-        optionsError = e.message;
-        setStatus('Could not load options: ' + e.message);
-        showError(e.message, 7000);
-      }).then(function () {
-        optionsLoading = false;
-        var q = waiting; waiting = [];
-        q.forEach(function (l) {
-          if (!l.data || !drawn.hasLayer(l)) return;
-          if (optionsReady) {
-            analyzeLayer(l, false);
-          } else {
-            l.data.waiting = false; l.data.loaded = true;
-            l.data.error = 'Could not load planting options from the server: ' + optionsError;
-            renderPopup(l, false);
-          }
-        });
-      });
-    }
-
-    // ---- minimum score input ----
-    function minScoreValue() {                       // number in [0, 1], or null when the input is invalid
-      var raw = document.getElementById('ctxMin').value.trim();
-      if (raw === '') return null;
-      var v = Number(raw);
-      return (isFinite(v) && v >= 0 && v <= 1) ? v : null;
-    }
-
-    function validateMinUi() {
-      var ok = minScoreValue() !== null;
-      document.getElementById('ctxMin').classList.toggle('bad', !ok);
-      var hint = document.getElementById('ctxMinHint');
-      hint.classList.toggle('bad', !ok);
-      hint.textContent = ok
-        ? 'Species scoring below this are hidden.' +
-          (serverMinDefault != null ? ' Server default: ' + serverMinDefault + '.' : '')
-        : 'Enter a number between 0 and 1.';
-      return ok;
-    }
-
-    // planting context chosen in the control (the "min_score" and "top_n" fields are added by the caller)
-    function settings() {
-      var s = { goal: document.getElementById('ctxGoal').value };
-      var site = document.getElementById('ctxSite').value;
-      if (site) s.site_type = site;
-      [['ctxWater', 'water_available'], ['ctxWires', 'overhead_wires'], ['ctxCanyon', 'street_canyon']]
-        .forEach(function (p) {
-          var v = document.getElementById(p[0]).value;
-          if (v) s[p[1]] = (v === 'true');
-        });
-      return s;
-    }
-
-    // ================= 4. MARKERS + DRAWN SHAPES (shared popup) =================
-    var activeLayer = null;      // layer whose popup is open
-    var drawing = false;         // true while a draw / edit / delete tool is active
-
-    function barHtml(v) {
-      return '<span class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, v || 0)) * 100) + '%"></i></span>';
-    }
-
-    function recItem(d, rec) {                      // register a recommendation for the drawer, return its index
-      d.items.push(rec);
-      return d.items.length - 1;
-    }
-
-    function recLine(d, rec) {
-      var k = recItem(d, rec);
-      return '<li><span class="rk">#' + esc(rec.rank) + '</span><span><a class="plant-link" data-k="' + k + '">' +
-        esc(rec.common_name || rec.scientific_name) + '</a> <small><i>' + esc(rec.scientific_name) + '</i> · ' +
-        esc(rec.growth_form) + '</small></span><span class="sc">' + num(rec.score, 2) + '</span></li>';
-    }
-
-    function partHtml(d, res, multi) {
-      var h = '<div class="part">';
-      if (multi) h += '<b>Part ' + ((res.component || 0) + 1) + '</b>';
-      (res.warnings || []).forEach(function (w) { h += '<div><small>' + esc(w) + '</small></div>'; });
-      if (res.error) return h + '<p class="err">' + esc(res.error) + '</p></div>';
-      if (!res.site) return h + '<p class="err">The server returned no site analysis for this part.</p></div>';
-
-      var site = res.site, sc = site.scores || {}, b = site.boundary || {};
-      if (b.status === 'partial') h += '<div><small>' + esc(b.message) + ' Only that part is scored.</small></div>';
-
-      h += '<h5>Modelled exposure (not measured PM2.5)</h5><table>' +
-        '<tr><td>Industrial</td><td>' + barHtml(sc.industrial) + num(sc.industrial) + '</td></tr>' +
-        '<tr><td>Traffic</td><td>' + barHtml(sc.traffic) + num(sc.traffic) + '</td></tr>' +
-        '<tr><td>Combined load</td><td>' + barHtml(sc.pollution_load) + '<b>' + num(sc.pollution_load) + '</b></td></tr>' +
-        '<tr><td>Sensitive places</td><td>' + (sc.receptor == null
-          ? '<small>no receptor data loaded</small>' : barHtml(sc.receptor) + num(sc.receptor)) + '</td></tr></table>' +
-        '<small>Model scores, not measurements. 0 to 1 against the whole valley: 1 means at or above the valley\'s ' +
-        '95th-percentile modelled exposure. Modelled from industry and road data.</small>';
-
-      h += '<h5>Soil</h5>';
-      if (site.soil) {
-        var sh = site.soil.shares || {};
-        var shares = Object.keys(sh).map(function (k) {
-          return Math.round(sh[k] * 100) + '% ' + esc(k);
-        }).join(', ');
-        h += '<div>Dominant: <b>' + esc(site.soil.dominant) + '</b><br><small>' + shares +
-          (shares ? '<br>' : '') + esc(site.soil.source) + '</small></div>';
-      } else {
-        h += '<div><small>No soil data available.</small></div>';
+      .info h4 {
+        margin: 0 0 6px;
+        font-size: 14px;
       }
-      h += '<div><small>Analysed area ' + fmtArea(site.area_m2) + ', narrowest width about ' + num(site.min_width_m, 0) + ' m' +
-        (site.site_type ? ' · site type ' + esc(label(site.site_type)) : '') + ' · goal ' +
-        esc(label(site.goal)) + '</small></div>';
+      .info h5 {
+        margin: 10px 0 3px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #5a7a62;
+      }
+      .info table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      .info td {
+        padding: 2px 0;
+        vertical-align: top;
+      }
+      .info td:first-child {
+        color: #666;
+        padding-right: 10px;
+        white-space: nowrap;
+      }
+      .pill {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 600;
+      }
+      .plist {
+        margin: 6px 0 8px;
+        padding-left: 0;
+        list-style: none;
+      }
+      .plist li {
+        margin-bottom: 4px;
+        display: flex;
+        gap: 6px;
+        align-items: baseline;
+      }
+      .plist .rk {
+        color: #888;
+        min-width: 22px;
+        font-size: 12px;
+      }
+      .plist .sc {
+        margin-left: auto;
+        font-weight: 600;
+        color: #1f7a3d;
+      }
+      .plant-link {
+        color: #1f7a3d;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .plant-link:hover {
+        text-decoration: underline;
+      }
+      .info small {
+        color: #777;
+      }
+      .info .err {
+        color: #b3261e;
+      }
+      .info details {
+        margin: 4px 0;
+      }
+      .info summary {
+        cursor: pointer;
+        color: #1f7a3d;
+        font-weight: 600;
+      }
+      .info .bar {
+        display: inline-block;
+        width: 60px;
+        height: 6px;
+        background: #e6efe8;
+        border-radius: 3px;
+        margin-right: 6px;
+        vertical-align: middle;
+        overflow: hidden;
+      }
+      .info .bar i {
+        display: block;
+        height: 100%;
+        background: #e67e22;
+      }
+      .info .part {
+        border-top: 1px solid #e3e3e3;
+        margin-top: 8px;
+        padding-top: 4px;
+      }
+      .del-mark {
+        cursor: pointer;
+      }
 
-      var recs = res.recommendations || [], f = res.filter || {};
-      var minShown = f.min_score != null ? f.min_score : d.minScore;
-      h += '<h5>Recommended plants (' + recs.length + ')</h5>';
-      if (!recs.length) {
-        h += '<div><small>No species scored at least ' + num(minShown, 2) + ' for this site' +
-          (f.eligible ? ' (' + esc(f.eligible) + ' passed the engine\'s filters, but none reached that score)'
-                      : ' (no species passed the engine\'s filters for this site)') +
-          '. Try lowering the minimum score or changing the site type or goal.</small></div>';
-      } else {
-        h += '<small>Engine score 0 to 1, best first. Showing species scoring at least ' + num(minShown, 2) +
-          '. These are model scores, not measured outcomes. Tap a plant for details.</small><ul class="plist">' +
-          recs.slice(0, 10).map(function (r) { return recLine(d, r); }).join('') + '</ul>';
-        if (recs.length > 10) {
-          h += '<details><summary>Show ' + (recs.length - 10) + ' more</summary><ul class="plist">' +
-            recs.slice(10).map(function (r) { return recLine(d, r); }).join('') + '</ul></details>';
+      /* planting-context control */
+      #ctx {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 1200;
+        width: 250px;
+        box-sizing: border-box;
+        background: #fff;
+        border-radius: 10px;
+        padding: 8px 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+        color: #222;
+      }
+      #ctx summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: #1f7a3d;
+      }
+      #ctx label {
+        display: block;
+        margin-top: 7px;
+        color: #5a7a62;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      #ctx select {
+        display: block;
+        width: 100%;
+        margin-top: 2px;
+        padding: 4px 6px;
+        font:
+          13px system-ui,
+          sans-serif;
+        border: 1px solid #cfd8d1;
+        border-radius: 6px;
+        background: #fff;
+      }
+      #ctx input[type="number"] {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 2px;
+        padding: 4px 6px;
+        font:
+          13px system-ui,
+          sans-serif;
+        border: 1px solid #cfd8d1;
+        border-radius: 6px;
+      }
+      #ctx input[type="number"].bad {
+        border-color: #b3261e;
+        background: #fdecea;
+      }
+      #ctx .hint {
+        margin-top: 2px;
+        font-size: 11px;
+        color: #777;
+      }
+      #ctx .hint.bad {
+        color: #b3261e;
+      }
+      #ctx select:disabled {
+        background: #f2f2f2;
+        color: #888;
+      }
+      #ctx .more {
+        margin-top: 6px;
+      }
+      #ctx .more summary {
+        font-weight: 600;
+        font-size: 12px;
+      }
+      #ctx .note {
+        margin: 8px 0 0;
+        font-size: 11px;
+        color: #777;
+        line-height: 1.4;
+      }
+      #ctx .status {
+        margin: 8px 0 0;
+        font-size: 12px;
+        color: #b3261e;
+        display: none;
+      }
+
+      .spin {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 6px;
+        vertical-align: -2px;
+        border: 2px solid #cfe3d5;
+        border-top-color: #1f7a3d;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
         }
       }
 
-      if ((res.palette || []).length) {
-        h += '<h5>Suggested mix</h5><ul class="plist">' + res.palette.map(function (p) {
-          var k = recItem(d, p);
-          return '<li><span class="rk">' + esc(p.layer) + '</span><span><a class="plant-link" data-k="' + k + '">' +
-            esc(p.common_name || p.scientific_name) + '</a></span><span class="sc">' + num(p.score, 2) + '</span></li>';
-        }).join('') + '</ul>';
+      /* plant detail drawer */
+      #drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(380px, 100%);
+        background: #fff;
+        z-index: 1500;
+        overflow-y: auto;
+        box-shadow: -4px 0 16px rgba(0, 0, 0, 0.25);
+        transform: translateX(105%);
+        transition: transform 0.25s ease;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        color: #222;
+      }
+      #drawer.open {
+        transform: translateX(0);
+      }
+      #drawer .close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      }
+      #drawer .photo {
+        width: 100%;
+        height: 220px;
+        background: #e6efe8;
+        object-fit: cover;
+        display: block;
+      }
+      #drawer .body {
+        padding: 14px 16px 24px;
+      }
+      #drawer h3 {
+        margin: 0;
+        font-size: 20px;
+      }
+      #drawer .sci {
+        color: #666;
+        font-style: italic;
+        margin-bottom: 4px;
+      }
+      #drawer .meta {
+        color: #777;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      #drawer .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      #drawer .box {
+        background: #f2f7f3;
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+      #drawer .box b {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #5a7a62;
+        letter-spacing: 0.04em;
+      }
+      #drawer h5 {
+        margin: 14px 0 4px;
+        font-size: 14px;
+      }
+      #drawer ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      #drawer .warn {
+        background: #fff4e5;
+        border-radius: 8px;
+        padding: 8px 10px;
+        margin-top: 12px;
+      }
+      #drawer .nophoto {
+        background: #f2f2f2;
+        color: #777;
+        font-size: 12px;
+        border-radius: 8px;
+        padding: 8px 10px;
+        margin: 0 0 10px;
+      }
+      #drawer .credit {
+        font-size: 11px;
+        color: #888;
+        margin-top: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="toast"></div>
+
+    <details id="ctx" open>
+      <summary>Planting context</summary>
+      <label for="ctxSite">Site type</label>
+      <select id="ctxSite" disabled>
+        <option value="">Loading…</option>
+      </select>
+      <label for="ctxGoal">Goal</label>
+      <select id="ctxGoal" disabled>
+        <option value="">Loading…</option>
+      </select>
+      <label for="ctxMin">Minimum score (0 to 1)</label>
+      <input
+        id="ctxMin"
+        type="number"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.4"
+      />
+      <div class="hint" id="ctxMinHint">
+        Species scoring below this are hidden.
+      </div>
+      <details class="more">
+        <summary>More options</summary>
+        <label for="ctxWater">Water available</label>
+        <select id="ctxWater">
+          <option value="">Not specified</option>
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+        <label for="ctxWires">Overhead wires</label>
+        <select id="ctxWires">
+          <option value="">Not specified</option>
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+        <label for="ctxCanyon">Street canyon</label>
+        <select id="ctxCanyon">
+          <option value="">Not specified</option>
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+      </details>
+      <div class="status" id="ctxStatus"></div>
+      <p class="note">
+        Choose before or after marking the map; changes re-run every selection.
+        Anything left as "Not specified" is not used, and is listed in the
+        results.
+      </p>
+      <p class="note">
+        <b>Two boundaries:</b> this map only accepts selections inside the
+        approximate Ring Road outline (red). The server checks them against the
+        Kathmandu Valley boundary, which is a different, larger shape.
+      </p>
+    </details>
+
+    <aside id="drawer">
+      <button class="close" id="drawerClose" aria-label="Close">&times;</button>
+      <img class="photo" id="dPhoto" alt="" />
+      <div class="body" id="dBody"></div>
+    </aside>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    <script>
+      var map = L.map("map").setView([27.7172, 85.324], 13);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(map);
+
+      // ================= 1. STUDY AREA (Ring Road) =================
+      // APPROXIMATE points - replace with your traced polygon [lat, lng].
+      // This is only the boundary this MAP accepts. The server validates against the Kathmandu
+      // Valley boundary (data/Valley Data/valley.txt), which is a different shape.
+      var RING_ROAD = [
+        [27.684673772227953, 85.21796134729661],
+        [27.681101496939668, 85.22362617273606],
+        [27.68239361000052, 85.2286043526677],
+        [27.677909152078158, 85.23057845850266],
+        [27.675476826704436, 85.22766021509446],
+        [27.67068802786403, 85.22517112512864],
+        [27.667799444544126, 85.22414115686692],
+        [27.672208304204037, 85.23083595056809],
+        [27.673044447174572, 85.23529914636887],
+        [27.66764741172796, 85.23650077600755],
+        [27.663922541663904, 85.23770240564622],
+        [27.665518930093544, 85.23967651148118],
+        [27.667191312010374, 85.2436247231511],
+        [27.6674193621071, 85.24860290308274],
+        [27.663801325208333, 85.247346757789],
+        [27.662318942001818, 85.24751841916596],
+        [27.659582181726954, 85.24794757260834],
+        [27.656807340943686, 85.24781882657562],
+        [27.65589504913841, 85.24841964139496],
+        [27.657947694995478, 85.24927794827973],
+        [27.658935992219067, 85.25073706998383],
+        [27.66136868578255, 85.2528399218515],
+        [27.662508992254367, 85.25592982663666],
+        [27.661710778973134, 85.25803267850434],
+        [27.658935992219067, 85.2585476626352],
+        [27.657795648475805, 85.26039302243744],
+        [27.657142736466223, 85.2642725447414],
+        [27.654557897843553, 85.27354225909687],
+        [27.65227710713653, 85.27354225909687],
+        [27.650832581750212, 85.26985153949238],
+        [27.648247593962964, 85.26727661883808],
+        [27.646270797371415, 85.26959404742695],
+        [27.644826192653532, 85.2723406294582],
+        [27.643229502085145, 85.27397141253925],
+        [27.63828721691185, 85.27577385699726],
+        [27.633496789003093, 85.28409943377949],
+        [27.62870615139922, 85.28856262958027],
+        [27.624371584326383, 85.28753266131855],
+        [27.623002738016417, 85.28427109515644],
+        [27.620036845636314, 85.28083786761738],
+        [27.616386406273925, 85.27869210040546],
+        [27.61387665862926, 85.28306946551777],
+        [27.613268226297162, 85.28633103167988],
+        [27.60992178806034, 85.28864846026875],
+        [27.60573859650894, 85.28967842853046],
+        [27.60292435960257, 85.28761849200703],
+        [27.59014529379725, 85.2829836348293],
+        [27.588623877208292, 85.28830513751484],
+        [27.59105813361734, 85.29345497882343],
+        [27.598664836540305, 85.2946566084621],
+        [27.603532849382276, 85.29448494708515],
+        [27.606575247596773, 85.29963478839375],
+        [27.606575247596773, 85.30547127521015],
+        [27.59775206006005, 85.30924782550312],
+        [27.594253013135322, 85.3082178572414],
+        [27.580560016868734, 85.3052996138332],
+        [27.574778016220982, 85.30392632281757],
+        [27.57082173493327, 85.30375466144062],
+        [27.567930516091586, 85.30735955035664],
+        [27.564278341312512, 85.31302437579609],
+        [27.56321310077699, 85.32040581500507],
+        [27.566256617736816, 85.32933220660664],
+        [27.569147880677527, 85.33516869342304],
+        [27.574473691955742, 85.33585533893086],
+        [27.57675610336903, 85.32830223834492],
+        [27.57706042130316, 85.3214357832668],
+        [27.5779733700404, 85.31405434405781],
+        [27.584363798454806, 85.31577095782734],
+        [27.585885274150687, 85.3246973494289],
+        [27.58405950078264, 85.33104882037617],
+        [27.586341712743245, 85.33362374103046],
+        [27.590753854521775, 85.33551201617695],
+        [27.593340199916526, 85.33980355060078],
+        [27.58542883365832, 85.3437517622707],
+        [27.582537999757083, 85.3602312544582],
+        [27.587254584228884, 85.35645470416523],
+        [27.5925795164282, 85.35284981524921],
+        [27.59607861677049, 85.35284981524921],
+        [27.598360578558157, 85.35937294757343],
+        [27.59653501292865, 85.36469445025898],
+        [27.59562221871204, 85.37653908526875],
+        [27.59988186002265, 85.3770540693996],
+        [27.603684971299266, 85.37911400592304],
+        [27.60809641502515, 85.38271889483906],
+        [27.612051351493992, 85.3847788313625],
+        [27.615549830115683, 85.3818605879543],
+        [27.61646245833507, 85.37276253497578],
+        [27.619504497474818, 85.37104592120625],
+        [27.622090164302143, 85.37018761432148],
+        [27.62543623073548, 85.36847100055195],
+        [27.629390541037328, 85.37241921222187],
+        [27.62878219490366, 85.38134560382343],
+        [27.626957136217218, 85.38992867267109],
+        [27.628021757482124, 85.39301857745625],
+        [27.633192627770235, 85.3957651594875],
+        [27.638515327295657, 85.3931902388332],
+        [27.64125261480707, 85.40022835528828],
+        [27.639579836132103, 85.40194496905781],
+        [27.634257188386847, 85.40881142413593],
+        [27.629694712836294, 85.412244651675],
+        [27.61980869674113, 85.42374596393086],
+        [27.631063475471542, 85.42477593219257],
+        [27.6372987330868, 85.4258059004543],
+        [27.643685701768476, 85.42117104327656],
+        [27.64976818241383, 85.42117104327656],
+        [27.655850324793423, 85.41687950885273],
+        [27.648399653759395, 85.43026909625507],
+        [27.637907031882065, 85.45207009112812],
+        [27.641556753636532, 85.45687660968281],
+        [27.63821118001157, 85.46854958331562],
+        [27.64490222495641, 85.47369942462421],
+        [27.65356956104473, 85.46803459918476],
+        [27.66147600528918, 85.47610268390156],
+        [27.6642127181495, 85.48846230304218],
+        [27.672270419191918, 85.48193917071796],
+        [27.678807362688268, 85.4865740278957],
+        [27.683975831773928, 85.49429878985859],
+        [27.689600064324026, 85.48829064166523],
+        [27.692488071162593, 85.49618706500507],
+        [27.69841584583554, 85.49155220782734],
+        [27.703431403718756, 85.47764763629414],
+        [27.710878321948943, 85.48005089557148],
+        [27.714069702718614, 85.48854203538487],
+        [27.719692384487878, 85.48716874436924],
+        [27.725922585119356, 85.4792723210294],
+        [27.731544655666593, 85.47429414109776],
+        [27.735039310114676, 85.47034592942784],
+        [27.740660910372654, 85.47189088182041],
+        [27.74476297614791, 85.46794267015049],
+        [27.74977640231254, 85.46656937913487],
+        [27.75190324066038, 85.45970292405674],
+        [27.755852973097717, 85.44974656419346],
+        [27.758283506457946, 85.44476838426182],
+        [27.75889113131937, 85.43464036302159],
+        [27.761169694343224, 85.42897553758213],
+        [27.76253680926347, 85.4191908390958],
+        [27.761777303094323, 85.4052862675626],
+        [27.766486155908602, 85.39893479661534],
+        [27.775143837408024, 85.39464326219151],
+        [27.77635889546996, 85.39464326219151],
+        [27.77727018010987, 85.38674683885166],
+        [27.771042916255414, 85.37919373826573],
+        [27.77392876577458, 85.37181229905674],
+        [27.783952700853117, 85.37249894456455],
+        [27.786686340991217, 85.36872239427159],
+        [27.790786672338093, 85.36082597093174],
+        [27.787141940999437, 85.35481782273838],
+        [27.781067117265575, 85.35018296556065],
+        [27.776814538744212, 85.35498948411534],
+        [27.774991954196015, 85.35104127244541],
+        [27.77544760319585, 85.34245820359776],
+        [27.77696641941149, 85.33490510301182],
+        [27.786534473897568, 85.32906861619541],
+        [27.791545975987585, 85.33524842576573],
+        [27.796557247059354, 85.33765168504307],
+        [27.803845956165105, 85.32786698655674],
+        [27.80080905344891, 85.31688065843174],
+        [27.80080905344891, 85.30623765306065],
+        [27.791545975987585, 85.29731126145909],
+        [27.786990074542132, 85.28357835130284],
+        [27.79093853349227, 85.27739854173252],
+        [27.786382606591822, 85.27413697557041],
+        [27.780611491805455, 85.27104707078526],
+        [27.775143837408024, 85.27551026658604],
+        [27.769827798821073, 85.27808518724034],
+        [27.76268870986133, 85.27705521897862],
+        [27.766941840530066, 85.26915879563877],
+        [27.758515517681847, 85.27404645348527],
+        [27.755629259426723, 85.27919629479386],
+        [27.749552676156778, 85.289667638788],
+        [27.74560271519682, 85.29584744835832],
+        [27.7384620376407, 85.28657773400285],
+        [27.73800623382062, 85.28142789269425],
+        [27.73344809074952, 85.27971127892472],
+        [27.72934559897189, 85.28211453820207],
+        [27.727674169161233, 85.27816632653214],
+        [27.727674169161233, 85.27164319420793],
+        [27.730561168190363, 85.26700833703019],
+        [27.73223255372958, 85.2622018184755],
+        [27.733600031923725, 85.2453790035341],
+        [27.735575247910358, 85.23919919396378],
+        [27.733751972886086, 85.23387769127824],
+        [27.72873780927893, 85.22941449547746],
+        [27.727218320219286, 85.23370602990128],
+        [27.72220385604669, 85.23713925744035],
+        [27.718860751799646, 85.24160245324113],
+        [27.71156635040984, 85.25138715172746],
+        [27.706703145128504, 85.25190213585832],
+        [27.704879387256106, 85.24761060143449],
+        [27.706095229224953, 85.2428040828798],
+        [27.707615012632644, 85.23422101403214],
+        [27.70867884842125, 85.22477963829972],
+        [27.710198595837557, 85.21997311974503],
+        [27.71156635040984, 85.20967343712785],
+        [27.710198595837557, 85.20606854821183],
+        [27.705487309934135, 85.20212033654191],
+        [27.697432059576375, 85.20212033654191],
+        [27.69378420345686, 85.20306447411515],
+        [27.68876820224656, 85.20641187096574],
+        [27.68648812551328, 85.20787099266984],
+        [27.685652085448467, 85.21044591332414],
+        [27.685576081488783, 85.21284917260148],
+        [27.68496804790715, 85.21550992394425],
+        [27.684673772227953, 85.21796134729661],
+      ];
+
+      var boundary = L.polygon(RING_ROAD, {
+        color: "#d63a2f",
+        weight: 2,
+        fillOpacity: 0.03,
+        interactive: false,
+      }).addTo(map);
+      map.fitBounds(boundary.getBounds());
+
+      function insidePoly(pt, poly) {
+        // ray casting
+        var x = pt.lng,
+          y = pt.lat,
+          inside = false;
+        for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          var xi = poly[i][1],
+            yi = poly[i][0],
+            xj = poly[j][1],
+            yj = poly[j][0];
+          if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi)
+            inside = !inside;
+        }
+        return inside;
       }
 
-      if ((res.inputs_missing || []).length) {
-        h += '<div><small><b>Not provided / not available:</b> ' + res.inputs_missing.map(esc).join(', ') + '</small></div>';
-      }
-      if (res.template) {
-        h += '<details><summary>Planting template: ' + esc(res.template.title) + '</summary><small>' +
-          (res.template.status ? esc(res.template.status) + '<br>' : '') +
-          (res.template.cautions || []).map(function (c) { return '&bull; ' + esc(c); }).join('<br>') + '</small></details>';
-      }
-      if (res.note) h += '<div><small><i>' + esc(res.note) + '</i></small></div>';
-      return h + '</div>';
-    }
-
-    function popupHtml(layer) {
-      var d = layer.data;
-      d.items = [];
-      var html = '<div class="info"><h4>' + esc(d.title) + '</h4><table>' + d.rows + '</table>';
-      if (!d.loaded) {
-        html += '<p><span class="spin"></span>' + (d.waiting
-          ? 'Loading planting options from the server…'
-          : 'Analysing with the GreenPrint engine…') + '</p>';
-      } else if (d.error) {
-        html += '<p class="err">Recommendations unavailable: ' + esc(d.error) + '</p>';
-      } else {
-        d.results.forEach(function (res) { html += partHtml(d, res, d.results.length > 1); });
-      }
-      return html + '<button class="del-mark">Delete</button></div>';
-    }
-
-    function renderPopup(layer, open) {
-      if (!layer.getPopup()) layer.bindPopup('', { maxWidth: 340 });
-      layer.setPopupContent(popupHtml(layer));
-      if (open) { layer.openPopup(); activeLayer = layer; }
-    }
-
-    // POST /api/recommend: send the layer's geometry + the chosen context, then show the answer
-    function analyzeLayer(layer, open) {
-      var d = layer.data, ticket = ++d.ticket;
-      d.loaded = false; d.error = null; d.results = null; d.waiting = false;
-
-      // options (goals, defaults) must have come from the server first
-      if (!optionsReady) {
-        d.waiting = true;
-        if (waiting.indexOf(layer) < 0) waiting.push(layer);
-        renderPopup(layer, open);
-        loadOptions();
-        return;
+      var toastTimer;
+      function showError(msg, ms) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          t.style.display = "none";
+        }, ms || 4500);
       }
 
-      var ms = minScoreValue();
-      if (ms === null) {
-        d.loaded = true;
-        d.error = 'The minimum score must be a number between 0 and 1.';
-        renderPopup(layer, open);
-        return;
+      // ================= 2. SMALL HELPERS =================
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }[c];
+        });
+      }
+      function num(v, dp) {
+        return typeof v === "number" && isFinite(v)
+          ? v.toFixed(dp == null ? 2 : dp)
+          : "n/a";
       }
 
-      renderPopup(layer, open);
-      d.minScore = ms;
-      var body = settings();
-      body.geometry = d.geometry;
-      body.min_score = ms;
-      body.top_n = TOP_N;
-      api('/api/recommend', body).then(function (j) {
-        if (ticket !== d.ticket) return;            // the layer was edited again meanwhile
-        if (!j || !Array.isArray(j.results) || !j.results.length) {
-          d.loaded = true;
-          d.error = 'The server returned no results for this selection.';
-          renderPopup(layer, false);
+      function fmtArea(a) {
+        if (typeof a !== "number" || !isFinite(a)) return "n/a";
+        return a >= 1e6
+          ? (a / 1e6).toFixed(2) + " km²"
+          : Math.round(a).toLocaleString() + " m²";
+      }
+
+      function fmtLen(m) {
+        return m >= 1000 ? (m / 1000).toFixed(2) + " km" : Math.round(m) + " m";
+      }
+
+      function label(id) {
+        return String(id).replace(/_/g, " ");
+      }
+
+      // ================= 3. BACKEND CALLS =================
+      // The page is served by server.py, so these are same-origin relative URLs.
+      function apiMessage(body, status) {
+        var d = body && body.detail;
+        if (typeof d === "string") return d;
+        if (Array.isArray(d)) {
+          return d
+            .map(function (e) {
+              return (e.loc || []).slice(1).join(".") + ": " + e.msg;
+            })
+            .join("; ");
+        }
+        return "Server error (" + status + ")";
+      }
+
+      function api(path, body) {
+        var opts =
+          body === undefined
+            ? {}
+            : {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+              };
+        return fetch(path, opts).then(
+          function (r) {
+            return r
+              .json()
+              .catch(function () {
+                return null;
+              })
+              .then(function (j) {
+                if (!r.ok) throw new Error(apiMessage(j, r.status));
+                return j;
+              });
+          },
+          function () {
+            throw new Error(
+              'Cannot reach the GreenPrint server. Start it with "python server.py" and open http://localhost:8000/dashboard.html',
+            );
+          },
+        );
+      }
+
+      // ---- GET /api/options: site types, goals and the default minimum score all come from the server ----
+      var TOP_N = 15; // how many species to ask the server for per selection
+      var optionsReady = false;
+      var optionsLoading = false;
+      var optionsError = null;
+      var minDefault = 0.4; // fallback for min_score; replaced by a valid min_score_default from the server
+      var serverMinDefault = null; // min_score_default from /api/options, shown as a hint only
+      var waiting = []; // layers drawn before the options arrived
+
+      function idOf(x) {
+        if (typeof x === "string") return x;
+        return x && (x.id != null ? x.id : x.name != null ? x.name : x.value);
+      }
+
+      function fillSelect(sel, items, keepFirst) {
+        while (sel.options.length > (keepFirst ? 1 : 0))
+          sel.remove(sel.options.length - 1);
+        items.forEach(function (it) {
+          var id = idOf(it);
+          if (id == null) return;
+          var opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = label(id);
+          if (it && typeof it === "object" && it.description)
+            opt.title = it.description;
+          sel.appendChild(opt);
+        });
+      }
+
+      function setStatus(msg) {
+        var el = document.getElementById("ctxStatus");
+        el.textContent = msg || "";
+        el.style.display = msg ? "block" : "none";
+      }
+
+      function applyOptions(o) {
+        if (
+          !o ||
+          !Array.isArray(o.site_types) ||
+          !Array.isArray(o.goals) ||
+          !o.goals.length
+        ) {
+          throw new Error(
+            "The server returned incomplete options (site types or goals are missing).",
+          );
+        }
+        var site = document.getElementById("ctxSite");
+        var goal = document.getElementById("ctxGoal");
+        site.options[0].textContent = "Not specified";
+        fillSelect(site, o.site_types, true);
+        fillSelect(goal, o.goals, false);
+
+        var ids = o.goals.map(idOf);
+        goal.value = ids.indexOf("balanced") >= 0 ? "balanced" : ids[0];
+
+        if (
+          typeof o.min_score_default === "number" &&
+          isFinite(o.min_score_default) &&
+          o.min_score_default >= 0 &&
+          o.min_score_default <= 1
+        ) {
+          serverMinDefault = o.min_score_default;
+          minDefault = o.min_score_default; // the server's value becomes the input's default
+        }
+        document.getElementById("ctxMin").value = minDefault;
+        validateMinUi();
+
+        site.disabled = false;
+        goal.disabled = false;
+      }
+
+      function loadOptions() {
+        if (optionsLoading) return;
+        optionsLoading = true;
+        optionsError = null;
+        setStatus("");
+        api("/api/options")
+          .then(function (o) {
+            applyOptions(o);
+            optionsReady = true;
+          })
+          .catch(function (e) {
+            optionsError = e.message;
+            setStatus("Could not load options: " + e.message);
+            showError(e.message, 7000);
+          })
+          .then(function () {
+            optionsLoading = false;
+            var q = waiting;
+            waiting = [];
+            q.forEach(function (l) {
+              if (!l.data || !drawn.hasLayer(l)) return;
+              if (optionsReady) {
+                analyzeLayer(l, false);
+              } else {
+                l.data.waiting = false;
+                l.data.loaded = true;
+                l.data.error =
+                  "Could not load planting options from the server: " +
+                  optionsError;
+                renderPopup(l, false);
+              }
+            });
+          });
+      }
+
+      // ---- minimum score input ----
+      function minScoreValue() {
+        // number in [0, 1], or null when the input is invalid
+        var raw = document.getElementById("ctxMin").value.trim();
+        if (raw === "") return null;
+        var v = Number(raw);
+        return isFinite(v) && v >= 0 && v <= 1 ? v : null;
+      }
+
+      function validateMinUi() {
+        var ok = minScoreValue() !== null;
+        document.getElementById("ctxMin").classList.toggle("bad", !ok);
+        var hint = document.getElementById("ctxMinHint");
+        hint.classList.toggle("bad", !ok);
+        hint.textContent = ok
+          ? "Species scoring below this are hidden." +
+            (serverMinDefault != null
+              ? " Server default: " + serverMinDefault + "."
+              : "")
+          : "Enter a number between 0 and 1.";
+        return ok;
+      }
+
+      // planting context chosen in the control (the "min_score" and "top_n" fields are added by the caller)
+      function settings() {
+        var s = { goal: document.getElementById("ctxGoal").value };
+        var site = document.getElementById("ctxSite").value;
+        if (site) s.site_type = site;
+        [
+          ["ctxWater", "water_available"],
+          ["ctxWires", "overhead_wires"],
+          ["ctxCanyon", "street_canyon"],
+        ].forEach(function (p) {
+          var v = document.getElementById(p[0]).value;
+          if (v) s[p[1]] = v === "true";
+        });
+        return s;
+      }
+
+      // ================= 4. MARKERS + DRAWN SHAPES (shared popup) =================
+      var activeLayer = null; // layer whose popup is open
+      var drawing = false; // true while a draw / edit / delete tool is active
+
+      function barHtml(v) {
+        return (
+          '<span class="bar"><i style="width:' +
+          Math.round(Math.max(0, Math.min(1, v || 0)) * 100) +
+          '%"></i></span>'
+        );
+      }
+
+      function recItem(d, rec) {
+        // register a recommendation for the drawer, return its index
+        d.items.push(rec);
+        return d.items.length - 1;
+      }
+
+      function recLine(d, rec) {
+        var k = recItem(d, rec);
+        return (
+          '<li><span class="rk">#' +
+          esc(rec.rank) +
+          '</span><span><a class="plant-link" data-k="' +
+          k +
+          '">' +
+          esc(rec.common_name || rec.scientific_name) +
+          "</a> <small><i>" +
+          esc(rec.scientific_name) +
+          "</i> · " +
+          esc(rec.growth_form) +
+          '</small></span><span class="sc">' +
+          num(rec.score, 2) +
+          "</span></li>"
+        );
+      }
+
+      function partHtml(d, res, multi) {
+        var h = '<div class="part">';
+        if (multi) h += "<b>Part " + ((res.component || 0) + 1) + "</b>";
+        (res.warnings || []).forEach(function (w) {
+          h += "<div><small>" + esc(w) + "</small></div>";
+        });
+        if (res.error)
+          return h + '<p class="err">' + esc(res.error) + "</p></div>";
+        if (!res.site)
+          return (
+            h +
+            '<p class="err">The server returned no site analysis for this part.</p></div>'
+          );
+
+        var site = res.site,
+          sc = site.scores || {},
+          b = site.boundary || {};
+        if (b.status === "partial")
+          h +=
+            "<div><small>" +
+            esc(b.message) +
+            " Only that part is scored.</small></div>";
+
+        h +=
+          "<h5>Modelled exposure (not measured PM2.5)</h5><table>" +
+          "<tr><td>Industrial</td><td>" +
+          barHtml(sc.industrial) +
+          num(sc.industrial) +
+          "</td></tr>" +
+          "<tr><td>Traffic</td><td>" +
+          barHtml(sc.traffic) +
+          num(sc.traffic) +
+          "</td></tr>" +
+          "<tr><td>Combined load</td><td>" +
+          barHtml(sc.pollution_load) +
+          "<b>" +
+          num(sc.pollution_load) +
+          "</b></td></tr>" +
+          "<tr><td>Sensitive places</td><td>" +
+          (sc.receptor == null
+            ? "<small>no receptor data loaded</small>"
+            : barHtml(sc.receptor) + num(sc.receptor)) +
+          "</td></tr></table>" +
+          "<small>Model scores, not measurements. 0 to 1 against the whole valley: 1 means at or above the valley's " +
+          "95th-percentile modelled exposure. Modelled from industry and road data.</small>";
+
+        h += "<h5>Soil</h5>";
+        if (site.soil) {
+          var sh = site.soil.shares || {};
+          var shares = Object.keys(sh)
+            .map(function (k) {
+              return Math.round(sh[k] * 100) + "% " + esc(k);
+            })
+            .join(", ");
+          h +=
+            "<div>Dominant: <b>" +
+            esc(site.soil.dominant) +
+            "</b><br><small>" +
+            shares +
+            (shares ? "<br>" : "") +
+            esc(site.soil.source) +
+            "</small></div>";
+        } else {
+          h += "<div><small>No soil data available.</small></div>";
+        }
+        h +=
+          "<div><small>Analysed area " +
+          fmtArea(site.area_m2) +
+          ", narrowest width about " +
+          num(site.min_width_m, 0) +
+          " m" +
+          (site.site_type ? " · site type " + esc(label(site.site_type)) : "") +
+          " · goal " +
+          esc(label(site.goal)) +
+          "</small></div>";
+
+        var recs = res.recommendations || [],
+          f = res.filter || {};
+        var minShown = f.min_score != null ? f.min_score : d.minScore;
+        h += "<h5>Recommended plants (" + recs.length + ")</h5>";
+        if (!recs.length) {
+          h +=
+            "<div><small>No species scored at least " +
+            num(minShown, 2) +
+            " for this site" +
+            (f.eligible
+              ? " (" +
+                esc(f.eligible) +
+                " passed the engine's filters, but none reached that score)"
+              : " (no species passed the engine's filters for this site)") +
+            ". Try lowering the minimum score or changing the site type or goal.</small></div>";
+        } else {
+          h +=
+            "<small>Engine score 0 to 1, best first. Showing species scoring at least " +
+            num(minShown, 2) +
+            '. These are model scores, not measured outcomes. Tap a plant for details.</small><ul class="plist">' +
+            recs
+              .slice(0, 10)
+              .map(function (r) {
+                return recLine(d, r);
+              })
+              .join("") +
+            "</ul>";
+          if (recs.length > 10) {
+            h +=
+              "<details><summary>Show " +
+              (recs.length - 10) +
+              ' more</summary><ul class="plist">' +
+              recs
+                .slice(10)
+                .map(function (r) {
+                  return recLine(d, r);
+                })
+                .join("") +
+              "</ul></details>";
+          }
+        }
+
+        if ((res.palette || []).length) {
+          h +=
+            '<h5>Suggested mix</h5><ul class="plist">' +
+            res.palette
+              .map(function (p) {
+                var k = recItem(d, p);
+                return (
+                  '<li><span class="rk">' +
+                  esc(p.layer) +
+                  '</span><span><a class="plant-link" data-k="' +
+                  k +
+                  '">' +
+                  esc(p.common_name || p.scientific_name) +
+                  '</a></span><span class="sc">' +
+                  num(p.score, 2) +
+                  "</span></li>"
+                );
+              })
+              .join("") +
+            "</ul>";
+        }
+
+        if ((res.inputs_missing || []).length) {
+          h +=
+            "<div><small><b>Not provided / not available:</b> " +
+            res.inputs_missing.map(esc).join(", ") +
+            "</small></div>";
+        }
+        if (res.template) {
+          h +=
+            "<details><summary>Planting template: " +
+            esc(res.template.title) +
+            "</summary><small>" +
+            (res.template.status ? esc(res.template.status) + "<br>" : "") +
+            (res.template.cautions || [])
+              .map(function (c) {
+                return "&bull; " + esc(c);
+              })
+              .join("<br>") +
+            "</small></details>";
+        }
+        if (res.note)
+          h += "<div><small><i>" + esc(res.note) + "</i></small></div>";
+        return h + "</div>";
+      }
+
+      function popupHtml(layer) {
+        var d = layer.data;
+        d.items = [];
+        var html =
+          '<div class="info"><h4>' +
+          esc(d.title) +
+          "</h4><table>" +
+          d.rows +
+          "</table>";
+        if (!d.loaded) {
+          html +=
+            '<p><span class="spin"></span>' +
+            (d.waiting
+              ? "Loading planting options from the server…"
+              : "Analysing with the GreenPrint engine…") +
+            "</p>";
+        } else if (d.error) {
+          html +=
+            '<p class="err">Recommendations unavailable: ' +
+            esc(d.error) +
+            "</p>";
+        } else {
+          d.results.forEach(function (res) {
+            html += partHtml(d, res, d.results.length > 1);
+          });
+        }
+        return html + '<button class="del-mark">Delete</button></div>';
+      }
+
+      function renderPopup(layer, open) {
+        if (!layer.getPopup()) layer.bindPopup("", { maxWidth: 340 });
+        layer.setPopupContent(popupHtml(layer));
+        if (open) {
+          layer.openPopup();
+          activeLayer = layer;
+        }
+      }
+
+      // POST /api/recommend: send the layer's geometry + the chosen context, then show the answer
+      function analyzeLayer(layer, open) {
+        var d = layer.data,
+          ticket = ++d.ticket;
+        d.loaded = false;
+        d.error = null;
+        d.results = null;
+        d.waiting = false;
+
+        // options (goals, defaults) must have come from the server first
+        if (!optionsReady) {
+          d.waiting = true;
+          if (waiting.indexOf(layer) < 0) waiting.push(layer);
+          renderPopup(layer, open);
+          loadOptions();
           return;
         }
-        d.results = j.results; d.loaded = true;
-        d.results.forEach(function (r) { if (r.error) showError(r.error, 6000); });
-        renderPopup(layer, false);
-      }).catch(function (e) {
-        if (ticket !== d.ticket) return;
-        d.error = e.message; d.loaded = true;
-        showError(e.message, 7000);
-        renderPopup(layer, false);
-      });
-    }
 
-    // ---- all drawn shapes and markers live in this group ----
-    var drawn = new L.FeatureGroup().addTo(map);
-
-    function kindOf(layer) {                       // order matters (Rectangle extends Polygon, etc.)
-      if (layer instanceof L.Marker)    return 'marker';
-      if (layer instanceof L.Circle)    return 'circle';
-      if (layer instanceof L.Rectangle) return 'rectangle';
-      return 'polygon';
-    }
-
-    // add the midpoint of every edge so the boundary check is stricter
-    function withMidpoints(pts, closed) {
-      var out = pts.slice();
-      for (var i = 0; i < pts.length - (closed ? 0 : 1); i++) {
-        var a = pts[i], b = pts[(i + 1) % pts.length];
-        out.push(L.latLng((a.lat + b.lat) / 2, (a.lng + b.lng) / 2));
-      }
-      return out;
-    }
-
-    function ringCoords(latlngs) {                 // closed GeoJSON ring, [longitude, latitude]
-      var ring = latlngs.map(function (p) { return [p.lng, p.lat]; });
-      ring.push(ring[0].slice());
-      return ring;
-    }
-
-    // title, popup rows, points to check against the Ring Road outline, and the GeoJSON geometry to send
-    function describe(layer) {
-      var k = kindOf(layer), c, rows = '', title, check, geometry;
-
-      if (k === 'marker') {
-        c = layer.getLatLng();
-        title = 'Marked location';
-        rows = '<tr><td>Latitude</td><td>' + c.lat.toFixed(5) + '</td></tr>' +
-               '<tr><td>Longitude</td><td>' + c.lng.toFixed(5) + '</td></tr>';
-        check = [c];
-        geometry = { type: 'Point', coordinates: [c.lng, c.lat] };
-
-      } else if (k === 'circle') {
-        c = layer.getLatLng();
-        var r = layer.getRadius();
-        var dLat = r / 111320, dLng = r / (111320 * Math.cos(c.lat * Math.PI / 180));
-        var verts = [];                              // 24-vertex polygon approximating the circle
-        for (var i = 0; i < 24; i++) {
-          var a = i * 2 * Math.PI / 24;
-          verts.push(L.latLng(c.lat + dLat * Math.sin(a), c.lng + dLng * Math.cos(a)));
+        var ms = minScoreValue();
+        if (ms === null) {
+          d.loaded = true;
+          d.error = "The minimum score must be a number between 0 and 1.";
+          renderPopup(layer, open);
+          return;
         }
-        check = [c].concat(verts);
-        geometry = { type: 'Polygon', coordinates: [ringCoords(verts)] };
-        title = 'Selected circle';
-        rows = '<tr><td>Radius</td><td>' + fmtLen(r) + '</td></tr>' +
-               '<tr><td>Size</td><td>' + fmtArea(Math.PI * r * r) + '</td></tr>' +
-               '<tr><td>Centre</td><td>' + c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + '</td></tr>' +
-               '<tr><td>Analysed as</td><td>24-sided polygon</td></tr>';
 
-      } else {                                       // rectangle or polygon
-        var ring = layer.getLatLngs()[0];
-        c = layer.getBounds().getCenter();
-        check = withMidpoints(ring, true);
-        if (k === 'rectangle') check.push(c);
-        geometry = { type: 'Polygon', coordinates: [ringCoords(ring)] };
-        title = k === 'rectangle' ? 'Selected area' : 'Selected polygon';
-        rows = '<tr><td>Size</td><td>' + fmtArea(L.GeometryUtil.geodesicArea(ring)) + '</td></tr>' +
-               '<tr><td>Centre</td><td>' + c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + '</td></tr>';
+        renderPopup(layer, open);
+        d.minScore = ms;
+        var body = settings();
+        body.geometry = d.geometry;
+        body.min_score = ms;
+        body.top_n = TOP_N;
+        api("/api/recommend", body)
+          .then(function (j) {
+            if (ticket !== d.ticket) return; // the layer was edited again meanwhile
+            if (!j || !Array.isArray(j.results) || !j.results.length) {
+              d.loaded = true;
+              d.error = "The server returned no results for this selection.";
+              renderPopup(layer, false);
+              return;
+            }
+            d.results = j.results;
+            d.loaded = true;
+            d.results.forEach(function (r) {
+              if (r.error) showError(r.error, 6000);
+            });
+            renderPopup(layer, false);
+          })
+          .catch(function (e) {
+            if (ticket !== d.ticket) return;
+            d.error = e.message;
+            d.loaded = true;
+            showError(e.message, 7000);
+            renderPopup(layer, false);
+          });
       }
-      return { title: title, rows: rows, check: check, geometry: geometry, kind: k };
-    }
 
-    // validate + analyse any layer (new or edited)
-    function setupLayer(layer) {
-      var d = describe(layer);
-      var ok = d.check.every(function (p) { return insidePoly(p, RING_ROAD); });
-      if (!ok) {
-        drawn.removeLayer(layer);
-        showError(d.kind === 'marker'
-          ? 'Please choose a location inside the Ring Road outline shown on the map.'
-          : 'Please choose an area inside the Ring Road outline shown on the map.');
-        return;
+      // ---- all drawn shapes and markers live in this group ----
+      var drawn = new L.FeatureGroup().addTo(map);
+
+      function kindOf(layer) {
+        // order matters (Rectangle extends Polygon, etc.)
+        if (layer instanceof L.Marker) return "marker";
+        if (layer instanceof L.Circle) return "circle";
+        if (layer instanceof L.Rectangle) return "rectangle";
+        return "polygon";
       }
-      var prev = layer.data;
-      layer.data = { title: d.title, rows: d.rows, geometry: d.geometry, loaded: false, error: null,
-                     results: null, items: [], waiting: false, minScore: null,
-                     ticket: prev ? prev.ticket : 0 };
-      analyzeLayer(layer, true);
-    }
 
-    // ---- click on the map = quick marker ----
-    map.on('click', function (e) {
-      if (drawing) return;                                   // ignore clicks while drawing / editing
-      var m = L.marker(e.latlng);
-      drawn.addLayer(m);
-      setupLayer(m);
-    });
-
-    // ---- drawing toolbar (polygon, rectangle, circle, marker, edit, delete) ----
-    var shape = { color: '#1f9d55', weight: 2, bubblingMouseEvents: false };
-
-    map.addControl(new L.Control.Draw({
-      draw: {
-        polyline: false,
-        polygon:   { allowIntersection: false, shapeOptions: shape },
-        rectangle: { shapeOptions: shape },
-        circle:    { shapeOptions: shape },
-        marker:    true,
-        circlemarker: false
-      },
-      edit: { featureGroup: drawn }
-    }));
-
-    // pause the "click = marker" behaviour while a tool is active
-    ['DRAWSTART', 'EDITSTART', 'DELETESTART'].forEach(function (n) {
-      map.on(L.Draw.Event[n], function () { drawing = true; });
-    });
-    ['DRAWSTOP', 'EDITSTOP', 'DELETESTOP'].forEach(function (n) {
-      map.on(L.Draw.Event[n], function () { setTimeout(function () { drawing = false; }, 150); });
-    });
-
-    map.on(L.Draw.Event.CREATED, function (e) {
-      drawn.addLayer(e.layer);
-      setupLayer(e.layer);
-    });
-
-    map.on(L.Draw.Event.EDITED, function (e) {               // re-analyse after moving or reshaping
-      e.layers.eachLayer(setupLayer);
-    });
-
-    map.on(L.Draw.Event.DELETED, function () { closeDrawer(); });
-
-    map.on('popupopen', function (e) { activeLayer = e.popup._source; });
-
-    // changing the planting context re-runs every selection with the new settings
-    function rerunAll() {
-      drawn.eachLayer(function (l) { if (l.data) analyzeLayer(l, false); });
-      closeDrawer();
-    }
-
-    ['ctxSite', 'ctxGoal', 'ctxWater', 'ctxWires', 'ctxCanyon'].forEach(function (id) {
-      document.getElementById(id).addEventListener('change', rerunAll);
-    });
-
-    var minInput = document.getElementById('ctxMin');
-    minInput.addEventListener('input', validateMinUi);
-    minInput.addEventListener('change', function () {
-      if (!validateMinUi()) showError('The minimum score must be a number between 0 and 1.', 5000);
-      rerunAll();
-    });
-
-    // clicks inside the popup (delegated, because the popup HTML is rebuilt)
-    document.getElementById('map').addEventListener('click', function (e) {
-      var link = e.target.closest('.plant-link');
-      if (link) {
-        e.preventDefault();
-        var rec = activeLayer && activeLayer.data && activeLayer.data.items[+link.getAttribute('data-k')];
-        if (rec) openPlant(rec);
-        return;
+      // add the midpoint of every edge so the boundary check is stricter
+      function withMidpoints(pts, closed) {
+        var out = pts.slice();
+        for (var i = 0; i < pts.length - (closed ? 0 : 1); i++) {
+          var a = pts[i],
+            b = pts[(i + 1) % pts.length];
+          out.push(L.latLng((a.lat + b.lat) / 2, (a.lng + b.lng) / 2));
+        }
+        return out;
       }
-      if (e.target.closest('.del-mark') && activeLayer) {
-        drawn.removeLayer(activeLayer);
-        activeLayer = null;
+
+      function ringCoords(latlngs) {
+        // closed GeoJSON ring, [longitude, latitude]
+        var ring = latlngs.map(function (p) {
+          return [p.lng, p.lat];
+        });
+        ring.push(ring[0].slice());
+        return ring;
+      }
+
+      // title, popup rows, points to check against the Ring Road outline, and the GeoJSON geometry to send
+      function describe(layer) {
+        var k = kindOf(layer),
+          c,
+          rows = "",
+          title,
+          check,
+          geometry;
+
+        if (k === "marker") {
+          c = layer.getLatLng();
+          title = "Marked location";
+          rows =
+            "<tr><td>Latitude</td><td>" +
+            c.lat.toFixed(5) +
+            "</td></tr>" +
+            "<tr><td>Longitude</td><td>" +
+            c.lng.toFixed(5) +
+            "</td></tr>";
+          check = [c];
+          geometry = { type: "Point", coordinates: [c.lng, c.lat] };
+        } else if (k === "circle") {
+          c = layer.getLatLng();
+          var r = layer.getRadius();
+          var dLat = r / 111320,
+            dLng = r / (111320 * Math.cos((c.lat * Math.PI) / 180));
+          var verts = []; // 24-vertex polygon approximating the circle
+          for (var i = 0; i < 24; i++) {
+            var a = (i * 2 * Math.PI) / 24;
+            verts.push(
+              L.latLng(c.lat + dLat * Math.sin(a), c.lng + dLng * Math.cos(a)),
+            );
+          }
+          check = [c].concat(verts);
+          geometry = { type: "Polygon", coordinates: [ringCoords(verts)] };
+          title = "Selected circle";
+          rows =
+            "<tr><td>Radius</td><td>" +
+            fmtLen(r) +
+            "</td></tr>" +
+            "<tr><td>Size</td><td>" +
+            fmtArea(Math.PI * r * r) +
+            "</td></tr>" +
+            "<tr><td>Centre</td><td>" +
+            c.lat.toFixed(4) +
+            ", " +
+            c.lng.toFixed(4) +
+            "</td></tr>" +
+            "<tr><td>Analysed as</td><td>24-sided polygon</td></tr>";
+        } else {
+          // rectangle or polygon
+          var ring = layer.getLatLngs()[0];
+          c = layer.getBounds().getCenter();
+          check = withMidpoints(ring, true);
+          if (k === "rectangle") check.push(c);
+          geometry = { type: "Polygon", coordinates: [ringCoords(ring)] };
+          title = k === "rectangle" ? "Selected area" : "Selected polygon";
+          rows =
+            "<tr><td>Size</td><td>" +
+            fmtArea(L.GeometryUtil.geodesicArea(ring)) +
+            "</td></tr>" +
+            "<tr><td>Centre</td><td>" +
+            c.lat.toFixed(4) +
+            ", " +
+            c.lng.toFixed(4) +
+            "</td></tr>";
+        }
+        return {
+          title: title,
+          rows: rows,
+          check: check,
+          geometry: geometry,
+          kind: k,
+        };
+      }
+
+      // validate + analyse any layer (new or edited)
+      function setupLayer(layer) {
+        var d = describe(layer);
+        var ok = d.check.every(function (p) {
+          return insidePoly(p, RING_ROAD);
+        });
+        if (!ok) {
+          drawn.removeLayer(layer);
+          showError(
+            d.kind === "marker"
+              ? "Please choose a location inside the Ring Road outline shown on the map."
+              : "Please choose an area inside the Ring Road outline shown on the map.",
+          );
+          return;
+        }
+        var prev = layer.data;
+        layer.data = {
+          title: d.title,
+          rows: d.rows,
+          geometry: d.geometry,
+          loaded: false,
+          error: null,
+          results: null,
+          items: [],
+          waiting: false,
+          minScore: null,
+          ticket: prev ? prev.ticket : 0,
+        };
+        analyzeLayer(layer, true);
+      }
+
+      // ---- click on the map = quick marker ----
+      map.on("click", function (e) {
+        if (drawing) return; // ignore clicks while drawing / editing
+        var m = L.marker(e.latlng);
+        drawn.addLayer(m);
+        setupLayer(m);
+      });
+
+      // ---- drawing toolbar (polygon, rectangle, circle, marker, edit, delete) ----
+      var shape = { color: "#1f9d55", weight: 2, bubblingMouseEvents: false };
+
+      map.addControl(
+        new L.Control.Draw({
+          draw: {
+            polyline: false,
+            polygon: { allowIntersection: false, shapeOptions: shape },
+            rectangle: { shapeOptions: shape },
+            circle: { shapeOptions: shape },
+            marker: true,
+            circlemarker: false,
+          },
+          edit: { featureGroup: drawn },
+        }),
+      );
+
+      // pause the "click = marker" behaviour while a tool is active
+      ["DRAWSTART", "EDITSTART", "DELETESTART"].forEach(function (n) {
+        map.on(L.Draw.Event[n], function () {
+          drawing = true;
+        });
+      });
+      ["DRAWSTOP", "EDITSTOP", "DELETESTOP"].forEach(function (n) {
+        map.on(L.Draw.Event[n], function () {
+          setTimeout(function () {
+            drawing = false;
+          }, 150);
+        });
+      });
+
+      map.on(L.Draw.Event.CREATED, function (e) {
+        drawn.addLayer(e.layer);
+        setupLayer(e.layer);
+      });
+
+      map.on(L.Draw.Event.EDITED, function (e) {
+        // re-analyse after moving or reshaping
+        e.layers.eachLayer(setupLayer);
+      });
+
+      map.on(L.Draw.Event.DELETED, function () {
+        closeDrawer();
+      });
+
+      map.on("popupopen", function (e) {
+        activeLayer = e.popup._source;
+      });
+
+      // changing the planting context re-runs every selection with the new settings
+      function rerunAll() {
+        drawn.eachLayer(function (l) {
+          if (l.data) analyzeLayer(l, false);
+        });
         closeDrawer();
       }
-    });
 
-    // ================= 5. PLANT DETAIL DRAWER =================
-    var drawer = document.getElementById('drawer');
-    var dPhoto = document.getElementById('dPhoto');
-    var dBody  = document.getElementById('dBody');
+      ["ctxSite", "ctxGoal", "ctxWater", "ctxWires", "ctxCanyon"].forEach(
+        function (id) {
+          document.getElementById(id).addEventListener("change", rerunAll);
+        },
+      );
 
-    function closeDrawer() { drawer.classList.remove('open'); }
-    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+      var minInput = document.getElementById("ctxMin");
+      minInput.addEventListener("input", validateMinUi);
+      minInput.addEventListener("change", function () {
+        if (!validateMinUi())
+          showError(
+            "The minimum score must be a number between 0 and 1.",
+            5000,
+          );
+        rerunAll();
+      });
 
-    dPhoto.addEventListener('error', function () { dPhoto.style.display = 'none'; });
+      // clicks inside the popup (delegated, because the popup HTML is rebuilt)
+      document.getElementById("map").addEventListener("click", function (e) {
+        var link = e.target.closest(".plant-link");
+        if (link) {
+          e.preventDefault();
+          var rec =
+            activeLayer &&
+            activeLayer.data &&
+            activeLayer.data.items[+link.getAttribute("data-k")];
+          if (rec) openPlant(rec);
+          return;
+        }
+        if (e.target.closest(".del-mark") && activeLayer) {
+          drawn.removeLayer(activeLayer);
+          activeLayer = null;
+          closeDrawer();
+        }
+      });
 
-    function spacing(s) {
-      if (s == null) return 'n/a';
-      if (typeof s === 'object') return (s.min === s.max ? s.min : s.min + ' to ' + s.max) + ' m';
-      return s + ' m';
-    }
+      // ================= 5. PLANT DETAIL DRAWER =================
+      var drawer = document.getElementById("drawer");
+      var dPhoto = document.getElementById("dPhoto");
+      var dBody = document.getElementById("dBody");
 
-    function openPlant(p) {
-      var hasPhoto = !!p.image_url;                 // image comes from the backend, no external lookup
-      dPhoto.alt = p.common_name || p.scientific_name;
-      dPhoto.style.display = hasPhoto ? 'block' : 'none';
-      if (hasPhoto) dPhoto.src = p.image_url; else dPhoto.removeAttribute('src');
+      function closeDrawer() {
+        drawer.classList.remove("open");
+      }
+      document
+        .getElementById("drawerClose")
+        .addEventListener("click", closeDrawer);
 
-      var pl = p.planting || {}, cost = pl.five_year_labour_cost_npr || {};
-      var factors = Object.keys(p.factors || {}).map(function (k) {
-        return esc(label(k)) + ' ×' + num(p.factors[k], 2);
-      }).join(' · ');
+      dPhoto.addEventListener("error", function () {
+        dPhoto.style.display = "none";
+      });
 
-      dBody.innerHTML =
-        (hasPhoto ? '' : '<div class="nophoto">No image available for this species yet.</div>') +
-        '<h3>' + esc(p.common_name || p.scientific_name) + '</h3>' +
-        '<div class="sci">' + esc(p.scientific_name) + '</div>' +
-        '<div class="meta">' + (p.nepali_name ? esc(p.nepali_name) + ' · ' : '') + esc(p.growth_form) +
-          ' · layer: ' + esc(p.layer) + ' · tier ' + esc(p.tier) + '</div>' +
-        '<div class="grid">' +
-          '<div class="box"><b>Engine score</b>' + num(p.score, 3) + '</div>' +
-          '<div class="box"><b>Rank for this site</b>#' + esc(p.rank) + '</div>' +
-          '<div class="box"><b>Base score</b>' + num(p.base_score, 3) + '</div>' +
-          '<div class="box"><b>Fit multipliers</b>' + (factors || 'none') + '</div>' +
-        '</div>' +
-        '<h5>Why it ranks here</h5><ul>' + (p.reasons || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
-        ((p.cautions || []).length
-          ? '<div class="warn"><b>Cautions</b><ul>' + p.cautions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>'
-          : '') +
-        '<h5>Planting details</h5><div class="grid">' +
-          '<div class="box"><b>Spacing</b>' + esc(spacing(pl.spacing_m)) + '</div>' +
-          '<div class="box"><b>Nursery availability</b>' + esc(pl.nursery || 'n/a') + '</div>' +
-          '<div class="box"><b>Planting season</b>' + esc(pl.season || 'n/a') + '</div>' +
+      function spacing(s) {
+        if (s == null) return "n/a";
+        if (typeof s === "object")
+          return (s.min === s.max ? s.min : s.min + " to " + s.max) + " m";
+        return s + " m";
+      }
+
+      function openPlant(p) {
+        var hasPhoto = !!p.image_url; // image comes from the backend, no external lookup
+        dPhoto.alt = p.common_name || p.scientific_name;
+        dPhoto.style.display = hasPhoto ? "block" : "none";
+        if (hasPhoto) dPhoto.src = p.image_url;
+        else dPhoto.removeAttribute("src");
+
+        var pl = p.planting || {},
+          cost = pl.five_year_labour_cost_npr || {};
+        var factors = Object.keys(p.factors || {})
+          .map(function (k) {
+            return esc(label(k)) + " ×" + num(p.factors[k], 2);
+          })
+          .join(" · ");
+
+        dBody.innerHTML =
+          (hasPhoto
+            ? ""
+            : '<div class="nophoto">No image available for this species yet.</div>') +
+          "<h3>" +
+          esc(p.common_name || p.scientific_name) +
+          "</h3>" +
+          '<div class="sci">' +
+          esc(p.scientific_name) +
+          "</div>" +
+          '<div class="meta">' +
+          (p.nepali_name ? esc(p.nepali_name) + " · " : "") +
+          esc(p.growth_form) +
+          " · layer: " +
+          esc(p.layer) +
+          " · tier " +
+          esc(p.tier) +
+          "</div>" +
+          '<div class="grid">' +
+          '<div class="box"><b>Engine score</b>' +
+          num(p.score, 3) +
+          "</div>" +
+          '<div class="box"><b>Rank for this site</b>#' +
+          esc(p.rank) +
+          "</div>" +
+          '<div class="box"><b>Base score</b>' +
+          num(p.base_score, 3) +
+          "</div>" +
+          '<div class="box"><b>Fit multipliers</b>' +
+          (factors || "none") +
+          "</div>" +
+          "</div>" +
+          "<h5>Why it ranks here</h5><ul>" +
+          (p.reasons || [])
+            .map(function (r) {
+              return "<li>" + esc(r) + "</li>";
+            })
+            .join("") +
+          "</ul>" +
+          ((p.cautions || []).length
+            ? '<div class="warn"><b>Cautions</b><ul>' +
+              p.cautions
+                .map(function (c) {
+                  return "<li>" + esc(c) + "</li>";
+                })
+                .join("") +
+              "</ul></div>"
+            : "") +
+          '<h5>Planting details</h5><div class="grid">' +
+          '<div class="box"><b>Spacing</b>' +
+          esc(spacing(pl.spacing_m)) +
+          "</div>" +
+          '<div class="box"><b>Nursery availability</b>' +
+          esc(pl.nursery || "n/a") +
+          "</div>" +
+          '<div class="box"><b>Planting season</b>' +
+          esc(pl.season || "n/a") +
+          "</div>" +
           '<div class="box"><b>Labour, 5 years / unit</b>' +
-            (cost.private_min_wage != null ? 'NPR ' + esc(cost.private_min_wage) + ' (private wage)' : 'n/a') +
-            (cost.public_procurement != null ? '<br>NPR ' + esc(cost.public_procurement) + ' (public procurement)' : '') + '</div>' +
-        '</div>' +
-        '<div class="box" style="margin-top:8px"><b>Planting unit</b>' + esc(pl.unit || 'n/a') + '</div>' +
-        (hasPhoto ? '<div class="credit">Image: GreenPrint plant image library</div>' : '');
-      drawer.classList.add('open');
-      drawer.scrollTop = 0;
-    }
+          (cost.private_min_wage != null
+            ? "NPR " + esc(cost.private_min_wage) + " (private wage)"
+            : "n/a") +
+          (cost.public_procurement != null
+            ? "<br>NPR " +
+              esc(cost.public_procurement) +
+              " (public procurement)"
+            : "") +
+          "</div>" +
+          "</div>" +
+          '<div class="box" style="margin-top:8px"><b>Planting unit</b>' +
+          esc(pl.unit || "n/a") +
+          "</div>" +
+          (hasPhoto
+            ? '<div class="credit">Image: GreenPrint plant image library</div>'
+            : "");
+        drawer.classList.add("open");
+        drawer.scrollTop = 0;
+      }
 
-    // ================= 6. START =================
-    loadOptions();
-  </script>
-</body>
+      // ================= 6. START =================
+      loadOptions();
+    </script>
+  </body>
 </html>
