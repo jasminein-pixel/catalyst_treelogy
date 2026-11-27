@@ -1,0 +1,14 @@
+# GreenPrint KTM: where the data files are.
+# One per line:  name = path      Lines starting with # are ignored.
+# A relative path is read from the folder that holds this paths.txt.
+# Windows paths are fine, with or without quotes:  industrial = D:\Hackathon\data\Valley_points.json
+
+boundary   = ..\data\Valley Data\valley.txt
+industrial = ..\data\Valley Data\Valley_points.json
+traffic    = ..\data\Valley Data\Valley_roads.json
+soil       = ..\data\Valley Data\valleysoil.json
+receptor   = ..\data\Valley Data\Valley_receptors.json
+species    = ..\data\SpeciesData.json
+
+# the engine writes this file itself (valley-wide baseline); delete it any time to rebuild
+cache      = reference_cache.json
