@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GREENPRINT KTM — Plant where it matters</title>
+  <meta name="description" content="GREENPRINT KTM is a GIS-based decision-support platform that shows where trees help Kathmandu most, and which species to plant there.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* small additions for the new Problem / Impact blocks (existing design untouched) */
+    .gp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+    .gp-card { background: #f2f7f3; border: 1px solid #dbe8de; border-radius: 14px; padding: 20px 20px 22px; color: #1d2b22; }
+    .gp-card .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1f7a3d; margin-bottom: 8px; }
+    .gp-card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; }
+    .gp-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #3d4f43; }
+    .gp-quote { margin: 32px 0 0; padding: 18px 22px; border-left: 4px solid #1f7a3d; background: #eef6f0; border-radius: 0 12px 12px 0; font-size: 18px; font-weight: 600; line-height: 1.5; color: #1d2b22; }
+    .gp-list { margin: 14px 0 0; padding-left: 20px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <nav class="topbar" id="topbar">
+    <a class="brand" href="index.html"><img src="logo.png" alt="GREENPRINT KTM" class="logo-img"><span>GREENPRINT <b>KTM</b></span></a>
+    <div class="links">
+      <a href="#problem">The problem</a>
+      <a href="#vegetation">Why it matters</a>
+      <a href="#project-type">Our solution</a>
+      <a href="#how">How it works</a>
+      <a href="#about">Who it's for</a>
+      <a href="dashboard.html" class="cta">Open dashboard</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <span class="eyebrow" data-aos="fade-down">Data-driven urban greening for Kathmandu</span>
+      <h1 data-aos="fade-up" data-aos-delay="100">Kathmandu is choking.<br>Plant where it <em>matters</em>.</h1>
+      <p class="lead" data-aos="fade-up" data-aos-delay="200">Trees are planted every year, but rarely where pollution is worst or for the species that suit the spot. GREENPRINT KTM turns air quality, satellite greenery, population and free space into one clear answer: where to plant, and what to plant.</p>
+      <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
+        <a href="dashboard.html" class="btn primary">Try the dashboard</a>
+        <a href="#problem" class="btn ghost">See the problem</a>
+      </div>
+      <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+        <div><b>100</b><small>100 m cells analysed</small></div>
+        <div><b>4</b><small>data layers combined</small></div>
+        <div><b>1 km²</b><small>pilot area, central Kathmandu</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- The problem -->
+  <section class="section" id="problem">
+    <div class="wrap">
+      <span class="eyebrow dark">The problem</span>
+      <h2>Kathmandu's air is unhealthy, and planting is guesswork</h2>
+      <p class="sub">Dust, traffic and industry keep PM2.5 in the Kathmandu Valley regularly above the WHO guideline, while the city keeps losing its green cover. Greening could help, but today it is done without data.</p>
+
+      <div class="gp-grid">
+        <article class="gp-card" data-aos="fade-up">
+          <span class="tag">Problem 1</span>
+          <h3>Pollution is worst where nobody is looking</h3>
+          <p>Air-quality stations are few, so planners cannot see which streets and neighbourhoods carry the heaviest load from roads and industry.</p>
+        </article>
+        <article class="gp-card" data-aos="fade-up" data-aos-delay="100">
+          <span class="tag">Problem 2</span>
+          <h3>Trees go where it's easy, not where it helps</h3>
+          <p>Planting drives pick convenient spots. High-pollution, crowded areas with little greenery are often left out.</p>
+        </article>
+        <article class="gp-card" data-aos="fade-up" data-aos-delay="200">
+          <span class="tag">Problem 3</span>
+          <h3>The wrong species wastes the effort</h3>
+          <p>A giant tree beside a narrow road, or a fragile one on a dusty site, fails. Few people know which species fit which space and pollution level.</p>
+        </article>
+      </div>
+
+      <p class="gp-quote" data-aos="fade-up">Without data, planting is hope. With data, it becomes a plan.</p>
+    </div>
+  </section>
+
+  <!-- Vegetation timelapse -->
+  <section class="section timelapse" id="vegetation">
+    <div class="wrap">
+      <span class="eyebrow dark">Kathmandu over time</span>
+      <h2>Our green cover is shrinking while the city grows</h2>
+      <p class="sub">Satellite vegetation (NDVI) over the years. Dark green means more vegetation. Watch the valley's green fade as buildings and roads spread.</p>
+      <div class="video-box" data-aos="zoom-in">
+        <video id="ndviVideo" src="ktm.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+      <p class="caption">Source: Sentinel-2 / Landsat NDVI via Google Earth Engine</p>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section class="section how-dark" id="project-type">
+    <div class="wrap">
+      <span class="eyebrow">Our solution</span>
+      <h2>A decision-support platform that tells you where and what to plant</h2>
+      <p class="sub">GREENPRINT KTM is not just a map. It is a planning tool that answers three questions: where is greening needed most, what should we plant there, and is there room for it? Drag or use the arrows.</p>
+
+      <div class="carousel" id="carousel2">
+        <div class="ring" id="ring2">
+          <article class="ccard"><i>🛰️</i><h3>See the whole city</h3><p>Satellite greenery, population and air quality are combined on a 100 m grid, so every block gets its own picture.</p></article>
+          <article class="ccard"><i>📊</i><h3>Know where it matters</h3><p>A priority score ranks places by pollution, people affected, missing greenery and free space.</p></article>
+          <article class="ccard"><i>🌳</i><h3>Plant the right species</h3><p>For any spot you mark, it suggests trees and shrubs that suit the space, the pollution and the site.</p></article>
+        </div>
+      </div>
+      <div class="car-nav">
+        <button id="prev2" aria-label="Previous">←</button>
+        <button id="next2" aria-label="Next">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works: 3D circular carousel -->
+  <section class="section how-dark" id="how">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>From raw data to a planting plan in four steps</h2>
+      <p class="sub">Mark a point or draw an area on the dashboard and get the answer in seconds. Drag, click a card, or use the arrows.</p>
+
+      <div class="carousel" id="carousel">
+        <div class="ring" id="ring">
+          <article class="ccard"><i>1</i><h3>Measure</h3><p>We collect PM2.5 readings, Sentinel-2 greenery (NDVI), WorldPop population and OpenStreetMap roads, industry and open space.</p></article>
+          <article class="ccard"><i>2</i><h3>Grid</h3><p>All of it is placed on 100 m × 100 m cells, each tied to an exact spot on the ground.</p></article>
+          <article class="ccard"><i>3</i><h3>Score</h3><p>An adjustable formula ranks every cell by pollution, people exposed, missing greenery and free space.</p></article>
+          <article class="ccard"><i>4</i><h3>Recommend</h3><p>The plant engine picks species that trap dust, survive polluted sites and fit the available space, with care tips for each.</p></article>
+        </div>
+      </div>
+      <div class="car-nav">
+        <button id="prevBtn" aria-label="Previous">←</button>
+        <button id="nextBtn" aria-label="Next">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap two">
+      <div data-aos="fade-up">
+        <span class="eyebrow dark">Who it's for</span>
+        <h2>Built for the people who decide where Kathmandu grows green</h2>
+        <p>Municipal authorities can target limited budgets at the places that need greenery most. Planners get a clear, adjustable, evidence-based ranking. Communities and schools get a practical guide to what to plant on their own streets and plots.</p>
+        <ul class="gp-list">
+          <li>Target the most polluted, least green, most populated areas first.</li>
+          <li>Choose species that actually fit the space, with care instructions.</li>
+          <li>Back every planting decision with open, verifiable data.</li>
+        </ul>
+      </div>
+      <ul class="sources" data-aos="fade-up" data-aos-delay="150">
+        <li><b>Air quality</b> OpenAQ / embassy / DHM stations</li>
+        <li><b>Greenery</b> Sentinel-2 NDVI via Earth Engine</li>
+        <li><b>Population</b> WorldPop</li>
+        <li><b>Space and roads</b> OpenStreetMap</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>GREENPRINT KTM · Hackathon 2026 · Map data &copy; OpenStreetMap contributors, Esri</footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true, offset: 80 });
+
+    // video: scroll ma aayepachi play
+    const v = document.getElementById('ndviVideo');
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.3 }).observe(v);
+
+    // hero stats count-up
+    document.querySelectorAll('.hero-stats b').forEach(el => {
+      const target = parseFloat(el.textContent);
+      if (isNaN(target)) return;
+      const suffix = el.textContent.replace(/[0-9.]/g, '');
+      let t0 = null;
+      const run = ts => {
+        t0 ??= ts;
+        const p = Math.min((ts - t0) / 1500, 1);
+        el.textContent = Math.round(target * p) + suffix;
+        if (p < 1) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+    });
+
+    // navbar scroll
+    const nav = document.getElementById('topbar');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+    // ---------- 3D circular carousel (reusable) ----------
+function initCarousel(stageId, ringId, prevId, nextId) {
+  const stage = document.getElementById(stageId);
+  const ring = document.getElementById(ringId);
+  const cards = [...ring.children];
+  const n = cards.length, step = 360 / n;
+  let rot = 0, R = 260, dragging = false, startX = 0, startRot = 0, moved = 0, auto = true;
+
+  function layout() {
+    const w = cards[0].offsetWidth;
+    R = w / 2 / Math.tan(Math.PI / n) + 90;
+    cards.forEach((c, i) => c.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`);
+    render();
+  }
+  function render() {
+    ring.style.transform = `translateZ(${-R}px) rotateY(${rot}deg)`;
+    cards.forEach((c, i) => {
+      let d = ((i * step + rot) % 360 + 540) % 360 - 180;
+      const a = Math.abs(d) / 180;
+      c.style.opacity = (1 - a * 0.85).toFixed(2);
+      c.classList.toggle('front', Math.abs(d) < step / 2);
+    });
+  }
+  function snap(to) {
+    rot = to !== undefined ? to : Math.round(rot / step) * step;
+    ring.style.transition = 'transform .7s cubic-bezier(.2,.8,.2,1)';
+    render();
+  }
+  const go = dir => { auto = false; snap(Math.round(rot / step) * step - dir * step); };
+
+  stage.addEventListener('pointerdown', e => {
+    dragging = true; moved = 0; startX = e.clientX; startRot = rot; auto = false;
+    ring.style.transition = 'none'; stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+    rot = startRot + dx * 0.35; render();
+  });
+  const end = e => {
+    if (!dragging) return; dragging = false;
+    if (moved < 6) {
+      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.ccard');
+      if (el && ring.contains(el)) { const i = cards.indexOf(el); snap(-i * step + Math.round((rot + i * step) / 360) * 360); return; }
+    }
+    snap();
+  };
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+
+  document.getElementById(prevId).onclick = () => go(-1);
+  document.getElementById(nextId).onclick = () => go(1);
+
+  setInterval(() => { if (auto && !document.hidden) { rot -= step; snap(rot); } }, 3500);
+
+  addEventListener('resize', layout);
+  layout();
+}
+
+initCarousel('carousel',  'ring',  'prevBtn', 'nextBtn');   // How it works
+initCarousel('carousel2', 'ring2', 'prev2',   'next2');     // What we built
+  </script>
+</body>
+</html>
