@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — GREENPRINT KTM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; }
+    #map { position: fixed; inset: 0; }
+
+    /* error toast */
+    #toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: #d63a2f; color: #fff; padding: 10px 16px; border-radius: 8px;
+      font: 14px system-ui, sans-serif; z-index: 2000; display: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
+    /* marker popup */
+    .info { font: 13px/1.45 system-ui, sans-serif; min-width: 230px; max-height: 340px; overflow-y: auto; }
+    .info h4 { margin: 0 0 6px; font-size: 14px; }
+    .info table { border-collapse: collapse; width: 100%; }
+    .info td { padding: 2px 0; vertical-align: top; }
+    .info td:first-child { color: #666; padding-right: 10px; white-space: nowrap; }
+    .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-weight: 600; }
+    .plist { margin: 6px 0 8px; padding-left: 18px; }
+    .plist li { margin-bottom: 3px; }
+    .plant-link { color: #1f7a3d; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .plant-link:hover { text-decoration: underline; }
+    .info small { color: #777; }
+    .del-mark { cursor: pointer; }
+
+    /* plant detail drawer */
+    #drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100%);
+      background: #fff; z-index: 1500; overflow-y: auto;
+      box-shadow: -4px 0 16px rgba(0,0,0,.25);
+      transform: translateX(105%); transition: transform .25s ease;
+      font: 14px/1.5 system-ui, sans-serif; color: #222;
+    }
+    #drawer.open { transform: translateX(0); }
+    #drawer .close {
+      position: absolute; top: 8px; right: 8px; width: 34px; height: 34px;
+      border: 0; border-radius: 50%; background: rgba(255,255,255,.9);
+      font-size: 22px; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.3);
+    }
+    #drawer .photo { width: 100%; height: 220px; background: #e6efe8; object-fit: cover; display: block; }
+    #drawer .body { padding: 14px 16px 24px; }
+    #drawer h3 { margin: 0; font-size: 20px; }
+    #drawer .sci { color: #666; font-style: italic; margin-bottom: 10px; }
+    #drawer .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    #drawer .box { background: #f2f7f3; border-radius: 8px; padding: 8px 10px; }
+    #drawer .box b { display: block; font-size: 11px; text-transform: uppercase; color: #5a7a62; letter-spacing: .04em; }
+    #drawer h5 { margin: 14px 0 4px; font-size: 14px; }
+    #drawer ul { margin: 0; padding-left: 18px; }
+    #drawer .warn { background: #fff4e5; border-radius: 8px; padding: 8px 10px; margin-top: 12px; }
+    #drawer .credit { font-size: 11px; color: #888; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="toast"></div>
+
+  <aside id="drawer">
+    <button class="close" id="drawerClose" aria-label="Close">&times;</button>
+    <img class="photo" id="dPhoto" alt="">
+    <div class="body" id="dBody"></div>
+  </aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+  <script>
+    var map = L.map('map').setView([27.7172, 85.3240], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // ================= 1. STUDY AREA (Ring Road) =================
+    // APPROXIMATE points - replace with your traced polygon [lat, lng]
+    var RING_ROAD = [
+      [27.6935, 85.2815], [27.7080, 85.2800], [27.7355, 85.3035], [27.7350, 85.3135],
+      [27.7425, 85.3290], [27.7300, 85.3420], [27.7180, 85.3470], [27.6860, 85.3500],
+      [27.6700, 85.3500], [27.6620, 85.3400], [27.6660, 85.3330], [27.6580, 85.3230],
+      [27.6540, 85.3200], [27.6700, 85.3050], [27.6840, 85.2950]
+    ];
+
+    var boundary = L.polygon(RING_ROAD, {
+      color: '#d63a2f', weight: 2, fillOpacity: 0.03, interactive: false
+    }).addTo(map);
+    map.fitBounds(boundary.getBounds());
+
+    function insidePoly(pt, poly) {            // ray casting
+      var x = pt.lng, y = pt.lat, inside = false;
+      for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        var xi = poly[i][1], yi = poly[i][0], xj = poly[j][1], yj = poly[j][0];
+        if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+
+    var toastTimer;
+    function showError(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.style.display = 'none'; }, 3500);
+    }
+
+    // ================= 2. PLANT DATABASE =================
+    // dust = how well it traps dust (1-5, rough), hardy = tolerance of polluted/urban sites (1-5)
+    // space: where it fits -> small / medium / large. VERIFY these details with your research.
+    var PLANTS = [
+      { id: 'utis', name: 'Utis', sci: 'Alnus nepalensis', type: 'Large tree',
+        dust: 4, hardy: 4, space: ['large'],
+        height: '20-30 m', growth: 'Fast', sun: 'Full sun', water: 'Moderate to high', soil: 'Moist, well-drained; tolerates poor soil',
+        care: ['Plant in the monsoon (June-July).', 'Water regularly for the first 1-2 years.', 'Needs little pruning; give it room to grow.'],
+        benefits: 'Fast-growing native tree. Fixes nitrogen in the soil and gives dense shade.',
+        caution: 'Too large for narrow roadsides or near buildings.' },
+      { id: 'peepal', name: 'Peepal', sci: 'Ficus religiosa', type: 'Large tree',
+        dust: 5, hardy: 5, space: ['large'],
+        height: '20-30 m', growth: 'Medium', sun: 'Full sun to partial shade', water: 'Low to moderate', soil: 'Most well-drained soils',
+        care: ['Plant a sapling in the monsoon.', 'Water weekly until established.', 'Keep away from walls and drains: roots are strong.'],
+        benefits: 'Broad leaves trap a lot of dust. Long-lived, culturally important shade tree.',
+        caution: 'Needs lots of space. Roots can damage buildings and pavements.' },
+      { id: 'kapur', name: 'Kapur (Camphor)', sci: 'Cinnamomum camphora', type: 'Large tree',
+        dust: 4, hardy: 4, space: ['large'],
+        height: '15-25 m', growth: 'Medium', sun: 'Full sun', water: 'Moderate', soil: 'Deep, well-drained loam',
+        care: ['Plant in spring or the early monsoon.', 'Water deeply in dry months while young.', 'Prune only dead branches.'],
+        benefits: 'Evergreen canopy keeps trapping dust all year.',
+        caution: 'Young plants can be damaged by hard frost.' },
+      { id: 'koiralo', name: 'Koiralo', sci: 'Bauhinia variegata', type: 'Small tree',
+        dust: 3, hardy: 4, space: ['small', 'medium', 'large'],
+        height: '8-12 m', growth: 'Medium', sun: 'Full sun', water: 'Low to moderate', soil: 'Well-drained, tolerates poor soil',
+        care: ['Plant in the monsoon.', 'Water only in long dry spells once established.', 'Light pruning after flowering.'],
+        benefits: 'Beautiful spring flowers; a good fit for roadsides and small plots.',
+        caution: 'Sheds leaves in winter.' },
+      { id: 'jacaranda', name: 'Jacaranda', sci: 'Jacaranda mimosifolia', type: 'Medium tree',
+        dust: 3, hardy: 3, space: ['medium', 'large'],
+        height: '10-15 m', growth: 'Fast', sun: 'Full sun', water: 'Moderate', soil: 'Well-drained sandy loam',
+        care: ['Protect young plants from frost.', 'Water regularly in the first 2 years.', 'Prune in winter to shape the canopy.'],
+        benefits: 'Purple blossom and light shade.',
+        caution: 'Flowers and leaves drop and make a mess.' },
+      { id: 'crape', name: 'Crape myrtle', sci: 'Lagerstroemia indica', type: 'Small tree / shrub',
+        dust: 3, hardy: 4, space: ['small', 'medium'],
+        height: '3-8 m', growth: 'Medium', sun: 'Full sun', water: 'Low to moderate', soil: 'Well-drained, slightly acidic',
+        care: ['Needs 6+ hours of sun to flower well.', 'Prune in late winter.', 'Mulch around the base.'],
+        benefits: 'Long summer flowering, compact size, suits narrow streets.',
+        caution: 'Gives less shade than big trees.' },
+      { id: 'bakaino', name: 'Bakaino', sci: 'Melia azedarach', type: 'Medium tree',
+        dust: 3, hardy: 5, space: ['medium', 'large'],
+        height: '10-20 m', growth: 'Fast', sun: 'Full sun', water: 'Low', soil: 'Adaptable, even poor soil',
+        care: ['Very easy: plant and water until established.', 'Prune to keep the shape.'],
+        benefits: 'Very tough, fast shade tree for harsh sites.',
+        caution: 'Fruits are poisonous. Avoid near playgrounds.' },
+      { id: 'champ', name: 'Chanp', sci: 'Magnolia champaca', type: 'Large tree',
+        dust: 3, hardy: 3, space: ['large'],
+        height: '15-30 m', growth: 'Medium', sun: 'Full sun to partial shade', water: 'Moderate', soil: 'Rich, well-drained',
+        care: ['Plant in the monsoon in rich soil.', 'Keep moist while young.', 'Mulch each year.'],
+        benefits: 'Fragrant flowers and evergreen shade.',
+        caution: 'Slow to start; needs good soil.' },
+      { id: 'bottlebrush', name: 'Bottlebrush', sci: 'Callistemon viminalis', type: 'Small tree / shrub',
+        dust: 2, hardy: 4, space: ['small', 'medium'],
+        height: '3-6 m', growth: 'Medium', sun: 'Full sun', water: 'Low to moderate', soil: 'Well-drained, tolerates poor soil',
+        care: ['Plant in spring or monsoon.', 'Prune lightly after flowering.'],
+        benefits: 'Red flowers attract birds and bees. Good for narrow strips.',
+        caution: 'Not for deep shade.' },
+      { id: 'bougainvillea', name: 'Bougainvillea', sci: 'Bougainvillea spectabilis', type: 'Climber / shrub',
+        dust: 2, hardy: 5, space: ['small'],
+        height: '3-6 m (climber)', growth: 'Fast', sun: 'Full sun', water: 'Low', soil: 'Well-drained, even poor soil',
+        care: ['Needs support or a fence to climb.', 'Water lightly; too much water reduces flowers.', 'Prune after each flowering.'],
+        benefits: 'Green screen for fences and walls; flowers most of the year.',
+        caution: 'Thorny.' },
+      { id: 'oleander', name: 'Karbir (Oleander)', sci: 'Nerium oleander', type: 'Shrub',
+        dust: 3, hardy: 5, space: ['small', 'medium'],
+        height: '2-5 m', growth: 'Medium', sun: 'Full sun', water: 'Low', soil: 'Well-drained, any soil',
+        care: ['Plant in full sun.', 'Water only occasionally once established.', 'Wear gloves when pruning.'],
+        benefits: 'Extremely tough roadside hedge in pollution and heat.',
+        caution: 'All parts are poisonous.' },
+      { id: 'hibiscus', name: 'Gudhal (Hibiscus)', sci: 'Hibiscus rosa-sinensis', type: 'Shrub',
+        dust: 2, hardy: 3, space: ['small'],
+        height: '2-3 m', growth: 'Medium', sun: 'Full sun to partial shade', water: 'Moderate', soil: 'Rich, well-drained',
+        care: ['Water regularly.', 'Feed monthly in the growing season.', 'Prune in spring.'],
+        benefits: 'Colourful flowers; good for small gardens and hedges.',
+        caution: 'Sensitive to frost.' }
+    ];
+
+    function plantById(id) {
+      for (var i = 0; i < PLANTS.length; i++) if (PLANTS[i].id === id) return PLANTS[i];
+    }
+
+    // ================= 3. SUGGESTION LOGIC =================
+    function suggestPlants(pm25) {
+      var w = pm25 > 35.4 ? 2 : pm25 > 12 ? 1 : 0.5;     // dust matters more when pollution is high
+      function score(p) { return p.dust * w + p.hardy; }
+      return PLANTS.slice().sort(function (a, b) { return score(b) - score(a); }).slice(0, 8);
+    }
+
+    // ================= 4. AIR QUALITY (Open-Meteo, free) =================
+    // points = array of L.LatLng; returns the average PM over them
+    function getPM(points) {
+      var url = 'https://air-quality-api.open-meteo.com/v1/air-quality' +
+        '?latitude=' + points.map(function (p) { return p.lat.toFixed(4); }).join(',') +
+        '&longitude=' + points.map(function (p) { return p.lng.toFixed(4); }).join(',') +
+        '&current=pm2_5,pm10';
+      return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+        if (!Array.isArray(d)) d = [d];
+        var pm25 = 0, pm10 = 0, n = 0;
+        d.forEach(function (x) {
+          if (x.current && x.current.pm2_5 != null) { pm25 += x.current.pm2_5; pm10 += x.current.pm10; n++; }
+        });
+        if (!n) throw new Error('no data');
+        return { pm25: pm25 / n, pm10: pm10 / n };
+      });
+    }
+
+    function level(pm) {
+      if (pm <= 12)    return { t: 'Good',                  color: '#2e9e4f' };
+      if (pm <= 35.4)  return { t: 'Moderate',              color: '#d4a20a' };
+      if (pm <= 55.4)  return { t: 'Unhealthy (sensitive)', color: '#e67e22' };
+      if (pm <= 150.4) return { t: 'Unhealthy',             color: '#d63a2f' };
+      return                  { t: 'Very unhealthy',        color: '#8e2a8e' };
+    }
+
+    function fmtArea(a) {
+      return a >= 1e6 ? (a / 1e6).toFixed(2) + ' km²' : Math.round(a).toLocaleString() + ' m²';
+    }
+
+    function fmtLen(m) {
+      return m >= 1000 ? (m / 1000).toFixed(2) + ' km' : Math.round(m) + ' m';
+    }
+
+    // ================= 5. MARKERS + DRAWN SHAPES (shared popup) =================
+    var activeLayer = null;      // layer whose popup is open
+    var drawing = false;         // true while a draw / edit / delete tool is active
+
+    function popupHtml(layer) {
+      var d = layer.data;
+      if (!d.loaded) return '<div class="info">Loading data…</div>';
+
+      var html = '<div class="info"><h4>' + d.title + '</h4><table>' + d.rows;
+      if (d.error) {
+        html += '</table><p>Could not load air-quality data. Showing general suggestions.</p>';
+      } else {
+        var lv = level(d.pm25);
+        html += '<tr><td>PM2.5</td><td>' + d.pm25.toFixed(1) + ' µg/m³ ' +
+          '<span class="pill" style="background:' + lv.color + '">' + lv.t + '</span></td></tr>' +
+          '<tr><td>PM10</td><td>' + d.pm10.toFixed(1) + ' µg/m³</td></tr></table>';
+      }
+
+      var list = suggestPlants(d.error ? 20 : d.pm25);
+      html += '<div style="margin-top:8px"><b>Suggested plants (' + list.length + ')</b><br><small>Tap a plant for details</small></div>' +
+        '<ul class="plist">' + list.map(function (p) {
+          return '<li><a class="plant-link" data-id="' + p.id + '">' + p.name + '</a> <small>· ' + p.type + '</small></li>';
+        }).join('') + '</ul>' +
+        '<button class="del-mark">Delete</button></div>';
+      return html;
+    }
+
+    // fetch air data for a layer and fill its popup
+    function analyzeLayer(layer, points) {
+      layer.bindPopup(popupHtml(layer), { maxWidth: 300 }).openPopup();
+      activeLayer = layer;
+      getPM(points).then(function (aq) {
+        layer.data.pm25 = aq.pm25; layer.data.pm10 = aq.pm10; layer.data.loaded = true;
+        layer.setPopupContent(popupHtml(layer));
+      }).catch(function () {
+        layer.data.error = true; layer.data.loaded = true;
+        layer.setPopupContent(popupHtml(layer));
+      });
+    }
+
+    // ---- all drawn shapes and markers live in this group ----
+    var drawn = new L.FeatureGroup().addTo(map);
+
+    function kindOf(layer) {                       // order matters (Rectangle extends Polygon, etc.)
+      if (layer instanceof L.Marker)    return 'marker';
+      if (layer instanceof L.Circle)    return 'circle';
+      if (layer instanceof L.Rectangle) return 'rectangle';
+      if (layer instanceof L.Polygon)   return 'polygon';
+      return 'line';
+    }
+
+    // add the midpoint of every edge so the boundary check is stricter
+    function withMidpoints(pts, closed) {
+      var out = pts.slice();
+      for (var i = 0; i < pts.length - (closed ? 0 : 1); i++) {
+        var a = pts[i], b = pts[(i + 1) % pts.length];
+        out.push(L.latLng((a.lat + b.lat) / 2, (a.lng + b.lng) / 2));
+      }
+      return out;
+    }
+
+    // returns title, popup rows, points to check against the boundary, points for air data
+    function describe(layer) {
+      var k = kindOf(layer), c, rows = '', title, check, air;
+
+      if (k === 'marker') {
+        c = layer.getLatLng();
+        title = 'Marked location';
+        rows = '<tr><td>Latitude</td><td>' + c.lat.toFixed(5) + '</td></tr>' +
+               '<tr><td>Longitude</td><td>' + c.lng.toFixed(5) + '</td></tr>';
+        check = [c]; air = [c];
+
+      } else if (k === 'circle') {
+        c = layer.getLatLng();
+        var r = layer.getRadius();
+        var dLat = r / 111320, dLng = r / (111320 * Math.cos(c.lat * Math.PI / 180));
+        check = [c];
+        for (var i = 0; i < 8; i++) {
+          var a = i * Math.PI / 4;
+          check.push(L.latLng(c.lat + dLat * Math.sin(a), c.lng + dLng * Math.cos(a)));
+        }
+        air = [c, check[1], check[3], check[5], check[7]];
+        title = 'Selected circle';
+        rows = '<tr><td>Radius</td><td>' + fmtLen(r) + '</td></tr>' +
+               '<tr><td>Size</td><td>' + fmtArea(Math.PI * r * r) + '</td></tr>' +
+               '<tr><td>Centre</td><td>' + c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + '</td></tr>';
+
+      } else if (k === 'rectangle' || k === 'polygon') {
+        var ring = layer.getLatLngs()[0];
+        c = layer.getBounds().getCenter();
+        check = withMidpoints(ring, true);
+        if (k === 'rectangle') check.push(c);
+        air = [c].concat(ring.slice(0, 4));
+        title = k === 'rectangle' ? 'Selected area' : 'Selected polygon';
+        rows = '<tr><td>Size</td><td>' + fmtArea(L.GeometryUtil.geodesicArea(ring)) + '</td></tr>' +
+               '<tr><td>Centre</td><td>' + c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + '</td></tr>';
+
+      } else {                                      // line
+        var pts = layer.getLatLngs(), len = 0;
+        for (var j = 1; j < pts.length; j++) len += pts[j - 1].distanceTo(pts[j]);
+        check = withMidpoints(pts, false);
+        air = [pts[0], pts[Math.floor(pts.length / 2)], pts[pts.length - 1]];
+        title = 'Selected path';
+        rows = '<tr><td>Length</td><td>' + fmtLen(len) + '</td></tr>' +
+               '<tr><td>Start</td><td>' + pts[0].lat.toFixed(4) + ', ' + pts[0].lng.toFixed(4) + '</td></tr>';
+      }
+      return { title: title, rows: rows, check: check, air: air, kind: k };
+    }
+
+    // validate + analyse any layer (new or edited)
+    function setupLayer(layer) {
+      var d = describe(layer);
+      var ok = d.check.every(function (p) { return insidePoly(p, RING_ROAD); });
+      if (!ok) {
+        drawn.removeLayer(layer);
+        showError(d.kind === 'marker'
+          ? 'Please choose a location inside the Ring Road boundary.'
+          : 'Please choose an area inside the Ring Road boundary.');
+        return;
+      }
+      layer.data = { title: d.title, rows: d.rows, loaded: false, error: false, pm25: 0, pm10: 0 };
+      analyzeLayer(layer, d.air);
+    }
+
+    // ---- click on the map = quick marker ----
+    map.on('click', function (e) {
+      if (drawing) return;                                   // ignore clicks while drawing / editing
+      var m = L.marker(e.latlng);
+      drawn.addLayer(m);
+      setupLayer(m);
+    });
+
+    // ---- drawing toolbar (polyline, polygon, rectangle, circle, marker, edit, delete) ----
+    var shape = { color: '#1f9d55', weight: 2, bubblingMouseEvents: false };
+
+    map.addControl(new L.Control.Draw({
+      draw: {
+        polyline: false,
+        polygon:   { allowIntersection: false, shapeOptions: shape },
+        rectangle: { shapeOptions: shape },
+        circle:    { shapeOptions: shape },
+        marker:    true,
+        circlemarker: false
+      },
+      edit: { featureGroup: drawn }
+    }));
+
+    // pause the "click = marker" behaviour while a tool is active
+    ['DRAWSTART', 'EDITSTART', 'DELETESTART'].forEach(function (n) {
+      map.on(L.Draw.Event[n], function () { drawing = true; });
+    });
+    ['DRAWSTOP', 'EDITSTOP', 'DELETESTOP'].forEach(function (n) {
+      map.on(L.Draw.Event[n], function () { setTimeout(function () { drawing = false; }, 150); });
+    });
+
+    map.on(L.Draw.Event.CREATED, function (e) {
+      drawn.addLayer(e.layer);
+      setupLayer(e.layer);
+    });
+
+    map.on(L.Draw.Event.EDITED, function (e) {               // re-analyse after moving or reshaping
+      e.layers.eachLayer(setupLayer);
+    });
+
+    map.on(L.Draw.Event.DELETED, function () { closeDrawer(); });
+
+    map.on('popupopen', function (e) { activeLayer = e.popup._source; });
+
+    // clicks inside the popup (delegated, because the popup HTML is rebuilt)
+    document.getElementById('map').addEventListener('click', function (e) {
+      var link = e.target.closest('.plant-link');
+      if (link) { e.preventDefault(); openPlant(link.getAttribute('data-id')); return; }
+      if (e.target.closest('.del-mark') && activeLayer) {
+        drawn.removeLayer(activeLayer);
+        activeLayer = null;
+        closeDrawer();
+      }
+    });
+
+    // ================= 6. PLANT DETAIL DRAWER =================
+    var drawer = document.getElementById('drawer');
+    var dPhoto = document.getElementById('dPhoto');
+    var dBody  = document.getElementById('dBody');
+    var imgCache = {};
+
+    function closeDrawer() { drawer.classList.remove('open'); }
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+
+    // photo from Wikipedia (by scientific name); no image files to host
+    function loadPhoto(p) {
+      if (imgCache[p.id] !== undefined) { dPhoto.src = imgCache[p.id] || ''; return; }
+      dPhoto.removeAttribute('src');
+      fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(p.sci.replace(/ /g, '_')))
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var src = (j.originalimage && j.originalimage.source) || (j.thumbnail && j.thumbnail.source) || '';
+          imgCache[p.id] = src;
+          dPhoto.src = src;
+        })
+        .catch(function () { imgCache[p.id] = ''; });
+    }
+
+    function openPlant(id) {
+      var p = plantById(id);
+      if (!p) return;
+      dPhoto.alt = p.name;
+      loadPhoto(p);
+      dBody.innerHTML =
+        '<h3>' + p.name + '</h3><div class="sci">' + p.sci + '</div>' +
+        '<div class="grid">' +
+          '<div class="box"><b>Sunlight</b>' + p.sun + '</div>' +
+          '<div class="box"><b>Water</b>' + p.water + '</div>' +
+          '<div class="box"><b>Soil</b>' + p.soil + '</div>' +
+          '<div class="box"><b>Size / growth</b>' + p.height + ' · ' + p.growth + '</div>' +
+        '</div>' +
+        '<h5>Why plant it</h5><div>' + p.benefits + '</div>' +
+        '<h5>How to care</h5><ul>' + p.care.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>' +
+        '<div class="warn"><b>Note:</b> ' + p.caution + '</div>' +
+        '<div class="credit">Photo: Wikipedia / Wikimedia Commons</div>';
+      drawer.classList.add('open');
+      drawer.scrollTop = 0;
+    }
+  </script>
+</body>
+</html>
