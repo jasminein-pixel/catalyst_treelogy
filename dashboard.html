@@ -15,22 +15,53 @@
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
       background: #d63a2f; color: #fff; padding: 10px 16px; border-radius: 8px;
       font: 14px system-ui, sans-serif; z-index: 2000; display: none;
-      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+      box-shadow: 0 2px 8px rgba(0,0,0,.3); max-width: min(560px, 92vw);
     }
 
     /* marker popup */
-    .info { font: 13px/1.45 system-ui, sans-serif; min-width: 230px; max-height: 340px; overflow-y: auto; }
+    .info { font: 13px/1.45 system-ui, sans-serif; min-width: 270px; max-height: 360px; overflow-y: auto; }
     .info h4 { margin: 0 0 6px; font-size: 14px; }
+    .info h5 { margin: 10px 0 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5a7a62; }
     .info table { border-collapse: collapse; width: 100%; }
     .info td { padding: 2px 0; vertical-align: top; }
     .info td:first-child { color: #666; padding-right: 10px; white-space: nowrap; }
     .pill { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-weight: 600; }
-    .plist { margin: 6px 0 8px; padding-left: 18px; }
-    .plist li { margin-bottom: 3px; }
+    .plist { margin: 6px 0 8px; padding-left: 0; list-style: none; }
+    .plist li { margin-bottom: 4px; display: flex; gap: 6px; align-items: baseline; }
+    .plist .rk { color: #888; min-width: 22px; font-size: 12px; }
+    .plist .sc { margin-left: auto; font-weight: 600; color: #1f7a3d; }
     .plant-link { color: #1f7a3d; font-weight: 600; text-decoration: none; cursor: pointer; }
     .plant-link:hover { text-decoration: underline; }
     .info small { color: #777; }
+    .info .err { color: #b3261e; }
+    .info details { margin: 4px 0; }
+    .info summary { cursor: pointer; color: #1f7a3d; font-weight: 600; }
+    .info .bar { display: inline-block; width: 60px; height: 6px; background: #e6efe8; border-radius: 3px; margin-right: 6px; vertical-align: middle; overflow: hidden; }
+    .info .bar i { display: block; height: 100%; background: #e67e22; }
+    .info .part { border-top: 1px solid #e3e3e3; margin-top: 8px; padding-top: 4px; }
     .del-mark { cursor: pointer; }
+
+    /* planting-context control */
+    #ctx {
+      position: fixed; top: 12px; right: 12px; z-index: 1200; width: 250px; box-sizing: border-box;
+      background: #fff; border-radius: 10px; padding: 8px 12px; box-shadow: 0 2px 10px rgba(0,0,0,.25);
+      font: 13px/1.4 system-ui, sans-serif; color: #222;
+    }
+    #ctx summary { cursor: pointer; font-weight: 700; color: #1f7a3d; }
+    #ctx label { display: block; margin-top: 7px; color: #5a7a62; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    #ctx select { display: block; width: 100%; margin-top: 2px; padding: 4px 6px; font: 13px system-ui, sans-serif; border: 1px solid #cfd8d1; border-radius: 6px; background: #fff; }
+    #ctx input[type=number] { display: block; width: 100%; box-sizing: border-box; margin-top: 2px; padding: 4px 6px; font: 13px system-ui, sans-serif; border: 1px solid #cfd8d1; border-radius: 6px; }
+    #ctx input[type=number].bad { border-color: #b3261e; background: #fdecea; }
+    #ctx .hint { margin-top: 2px; font-size: 11px; color: #777; }
+    #ctx .hint.bad { color: #b3261e; }
+    #ctx select:disabled { background: #f2f2f2; color: #888; }
+    #ctx .more { margin-top: 6px; }
+    #ctx .more summary { font-weight: 600; font-size: 12px; }
+    #ctx .note { margin: 8px 0 0; font-size: 11px; color: #777; line-height: 1.4; }
+    #ctx .status { margin: 8px 0 0; font-size: 12px; color: #b3261e; display: none; }
+
+    .spin { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 2px solid #cfe3d5; border-top-color: #1f7a3d; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* plant detail drawer */
     #drawer {
@@ -49,19 +80,44 @@
     #drawer .photo { width: 100%; height: 220px; background: #e6efe8; object-fit: cover; display: block; }
     #drawer .body { padding: 14px 16px 24px; }
     #drawer h3 { margin: 0; font-size: 20px; }
-    #drawer .sci { color: #666; font-style: italic; margin-bottom: 10px; }
+    #drawer .sci { color: #666; font-style: italic; margin-bottom: 4px; }
+    #drawer .meta { color: #777; font-size: 12px; margin-bottom: 6px; }
     #drawer .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
     #drawer .box { background: #f2f7f3; border-radius: 8px; padding: 8px 10px; }
     #drawer .box b { display: block; font-size: 11px; text-transform: uppercase; color: #5a7a62; letter-spacing: .04em; }
     #drawer h5 { margin: 14px 0 4px; font-size: 14px; }
     #drawer ul { margin: 0; padding-left: 18px; }
     #drawer .warn { background: #fff4e5; border-radius: 8px; padding: 8px 10px; margin-top: 12px; }
+    #drawer .nophoto { background: #f2f2f2; color: #777; font-size: 12px; border-radius: 8px; padding: 8px 10px; margin: 0 0 10px; }
     #drawer .credit { font-size: 11px; color: #888; margin-top: 14px; }
   </style>
 </head>
 <body>
   <div id="map"></div>
   <div id="toast"></div>
+
+  <details id="ctx" open>
+    <summary>Planting context</summary>
+    <label for="ctxSite">Site type</label>
+    <select id="ctxSite" disabled><option value="">Loading…</option></select>
+    <label for="ctxGoal">Goal</label>
+    <select id="ctxGoal" disabled><option value="">Loading…</option></select>
+    <label for="ctxMin">Minimum score (0 to 1)</label>
+    <input id="ctxMin" type="number" min="0" max="1" step="0.05" value="0.4">
+    <div class="hint" id="ctxMinHint">Species scoring below this are hidden.</div>
+    <details class="more">
+      <summary>More options</summary>
+      <label for="ctxWater">Water available</label>
+      <select id="ctxWater"><option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option></select>
+      <label for="ctxWires">Overhead wires</label>
+      <select id="ctxWires"><option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option></select>
+      <label for="ctxCanyon">Street canyon</label>
+      <select id="ctxCanyon"><option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option></select>
+    </details>
+    <div class="status" id="ctxStatus"></div>
+    <p class="note">Choose before or after marking the map; changes re-run every selection. Anything left as "Not specified" is not used, and is listed in the results.</p>
+    <p class="note"><b>Two boundaries:</b> this map only accepts selections inside the approximate Ring Road outline (red). The server checks them against the Kathmandu Valley boundary, which is a different, larger shape.</p>
+  </details>
 
   <aside id="drawer">
     <button class="close" id="drawerClose" aria-label="Close">&times;</button>
@@ -80,7 +136,9 @@
     }).addTo(map);
 
     // ================= 1. STUDY AREA (Ring Road) =================
-    // APPROXIMATE points - replace with your traced polygon [lat, lng]
+    // APPROXIMATE points - replace with your traced polygon [lat, lng].
+    // This is only the boundary this MAP accepts. The server validates against the Kathmandu
+    // Valley boundary (data/Valley Data/valley.txt), which is a different shape.
     var RING_ROAD = [
       [27.6935, 85.2815], [27.7080, 85.2800], [27.7355, 85.3035], [27.7350, 85.3135],
       [27.7425, 85.3290], [27.7300, 85.3420], [27.7180, 85.3470], [27.6860, 85.3500],
@@ -103,130 +161,24 @@
     }
 
     var toastTimer;
-    function showError(msg) {
+    function showError(msg, ms) {
       var t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { t.style.display = 'none'; }, 3500);
+      toastTimer = setTimeout(function () { t.style.display = 'none'; }, ms || 4500);
     }
 
-    // ================= 2. PLANT DATABASE =================
-    // dust = how well it traps dust (1-5, rough), hardy = tolerance of polluted/urban sites (1-5)
-    // space: where it fits -> small / medium / large. VERIFY these details with your research.
-    var PLANTS = [
-      { id: 'utis', name: 'Utis', sci: 'Alnus nepalensis', type: 'Large tree',
-        dust: 4, hardy: 4, space: ['large'],
-        height: '20-30 m', growth: 'Fast', sun: 'Full sun', water: 'Moderate to high', soil: 'Moist, well-drained; tolerates poor soil',
-        care: ['Plant in the monsoon (June-July).', 'Water regularly for the first 1-2 years.', 'Needs little pruning; give it room to grow.'],
-        benefits: 'Fast-growing native tree. Fixes nitrogen in the soil and gives dense shade.',
-        caution: 'Too large for narrow roadsides or near buildings.' },
-      { id: 'peepal', name: 'Peepal', sci: 'Ficus religiosa', type: 'Large tree',
-        dust: 5, hardy: 5, space: ['large'],
-        height: '20-30 m', growth: 'Medium', sun: 'Full sun to partial shade', water: 'Low to moderate', soil: 'Most well-drained soils',
-        care: ['Plant a sapling in the monsoon.', 'Water weekly until established.', 'Keep away from walls and drains: roots are strong.'],
-        benefits: 'Broad leaves trap a lot of dust. Long-lived, culturally important shade tree.',
-        caution: 'Needs lots of space. Roots can damage buildings and pavements.' },
-      { id: 'kapur', name: 'Kapur (Camphor)', sci: 'Cinnamomum camphora', type: 'Large tree',
-        dust: 4, hardy: 4, space: ['large'],
-        height: '15-25 m', growth: 'Medium', sun: 'Full sun', water: 'Moderate', soil: 'Deep, well-drained loam',
-        care: ['Plant in spring or the early monsoon.', 'Water deeply in dry months while young.', 'Prune only dead branches.'],
-        benefits: 'Evergreen canopy keeps trapping dust all year.',
-        caution: 'Young plants can be damaged by hard frost.' },
-      { id: 'koiralo', name: 'Koiralo', sci: 'Bauhinia variegata', type: 'Small tree',
-        dust: 3, hardy: 4, space: ['small', 'medium', 'large'],
-        height: '8-12 m', growth: 'Medium', sun: 'Full sun', water: 'Low to moderate', soil: 'Well-drained, tolerates poor soil',
-        care: ['Plant in the monsoon.', 'Water only in long dry spells once established.', 'Light pruning after flowering.'],
-        benefits: 'Beautiful spring flowers; a good fit for roadsides and small plots.',
-        caution: 'Sheds leaves in winter.' },
-      { id: 'jacaranda', name: 'Jacaranda', sci: 'Jacaranda mimosifolia', type: 'Medium tree',
-        dust: 3, hardy: 3, space: ['medium', 'large'],
-        height: '10-15 m', growth: 'Fast', sun: 'Full sun', water: 'Moderate', soil: 'Well-drained sandy loam',
-        care: ['Protect young plants from frost.', 'Water regularly in the first 2 years.', 'Prune in winter to shape the canopy.'],
-        benefits: 'Purple blossom and light shade.',
-        caution: 'Flowers and leaves drop and make a mess.' },
-      { id: 'crape', name: 'Crape myrtle', sci: 'Lagerstroemia indica', type: 'Small tree / shrub',
-        dust: 3, hardy: 4, space: ['small', 'medium'],
-        height: '3-8 m', growth: 'Medium', sun: 'Full sun', water: 'Low to moderate', soil: 'Well-drained, slightly acidic',
-        care: ['Needs 6+ hours of sun to flower well.', 'Prune in late winter.', 'Mulch around the base.'],
-        benefits: 'Long summer flowering, compact size, suits narrow streets.',
-        caution: 'Gives less shade than big trees.' },
-      { id: 'bakaino', name: 'Bakaino', sci: 'Melia azedarach', type: 'Medium tree',
-        dust: 3, hardy: 5, space: ['medium', 'large'],
-        height: '10-20 m', growth: 'Fast', sun: 'Full sun', water: 'Low', soil: 'Adaptable, even poor soil',
-        care: ['Very easy: plant and water until established.', 'Prune to keep the shape.'],
-        benefits: 'Very tough, fast shade tree for harsh sites.',
-        caution: 'Fruits are poisonous. Avoid near playgrounds.' },
-      { id: 'champ', name: 'Chanp', sci: 'Magnolia champaca', type: 'Large tree',
-        dust: 3, hardy: 3, space: ['large'],
-        height: '15-30 m', growth: 'Medium', sun: 'Full sun to partial shade', water: 'Moderate', soil: 'Rich, well-drained',
-        care: ['Plant in the monsoon in rich soil.', 'Keep moist while young.', 'Mulch each year.'],
-        benefits: 'Fragrant flowers and evergreen shade.',
-        caution: 'Slow to start; needs good soil.' },
-      { id: 'bottlebrush', name: 'Bottlebrush', sci: 'Callistemon viminalis', type: 'Small tree / shrub',
-        dust: 2, hardy: 4, space: ['small', 'medium'],
-        height: '3-6 m', growth: 'Medium', sun: 'Full sun', water: 'Low to moderate', soil: 'Well-drained, tolerates poor soil',
-        care: ['Plant in spring or monsoon.', 'Prune lightly after flowering.'],
-        benefits: 'Red flowers attract birds and bees. Good for narrow strips.',
-        caution: 'Not for deep shade.' },
-      { id: 'bougainvillea', name: 'Bougainvillea', sci: 'Bougainvillea spectabilis', type: 'Climber / shrub',
-        dust: 2, hardy: 5, space: ['small'],
-        height: '3-6 m (climber)', growth: 'Fast', sun: 'Full sun', water: 'Low', soil: 'Well-drained, even poor soil',
-        care: ['Needs support or a fence to climb.', 'Water lightly; too much water reduces flowers.', 'Prune after each flowering.'],
-        benefits: 'Green screen for fences and walls; flowers most of the year.',
-        caution: 'Thorny.' },
-      { id: 'oleander', name: 'Karbir (Oleander)', sci: 'Nerium oleander', type: 'Shrub',
-        dust: 3, hardy: 5, space: ['small', 'medium'],
-        height: '2-5 m', growth: 'Medium', sun: 'Full sun', water: 'Low', soil: 'Well-drained, any soil',
-        care: ['Plant in full sun.', 'Water only occasionally once established.', 'Wear gloves when pruning.'],
-        benefits: 'Extremely tough roadside hedge in pollution and heat.',
-        caution: 'All parts are poisonous.' },
-      { id: 'hibiscus', name: 'Gudhal (Hibiscus)', sci: 'Hibiscus rosa-sinensis', type: 'Shrub',
-        dust: 2, hardy: 3, space: ['small'],
-        height: '2-3 m', growth: 'Medium', sun: 'Full sun to partial shade', water: 'Moderate', soil: 'Rich, well-drained',
-        care: ['Water regularly.', 'Feed monthly in the growing season.', 'Prune in spring.'],
-        benefits: 'Colourful flowers; good for small gardens and hedges.',
-        caution: 'Sensitive to frost.' }
-    ];
-
-    function plantById(id) {
-      for (var i = 0; i < PLANTS.length; i++) if (PLANTS[i].id === id) return PLANTS[i];
-    }
-
-    // ================= 3. SUGGESTION LOGIC =================
-    function suggestPlants(pm25) {
-      var w = pm25 > 35.4 ? 2 : pm25 > 12 ? 1 : 0.5;     // dust matters more when pollution is high
-      function score(p) { return p.dust * w + p.hardy; }
-      return PLANTS.slice().sort(function (a, b) { return score(b) - score(a); }).slice(0, 8);
-    }
-
-    // ================= 4. AIR QUALITY (Open-Meteo, free) =================
-    // points = array of L.LatLng; returns the average PM over them
-    function getPM(points) {
-      var url = 'https://air-quality-api.open-meteo.com/v1/air-quality' +
-        '?latitude=' + points.map(function (p) { return p.lat.toFixed(4); }).join(',') +
-        '&longitude=' + points.map(function (p) { return p.lng.toFixed(4); }).join(',') +
-        '&current=pm2_5,pm10';
-      return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-        if (!Array.isArray(d)) d = [d];
-        var pm25 = 0, pm10 = 0, n = 0;
-        d.forEach(function (x) {
-          if (x.current && x.current.pm2_5 != null) { pm25 += x.current.pm2_5; pm10 += x.current.pm10; n++; }
-        });
-        if (!n) throw new Error('no data');
-        return { pm25: pm25 / n, pm10: pm10 / n };
+    // ================= 2. SMALL HELPERS =================
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
     }
-
-    function level(pm) {
-      if (pm <= 12)    return { t: 'Good',                  color: '#2e9e4f' };
-      if (pm <= 35.4)  return { t: 'Moderate',              color: '#d4a20a' };
-      if (pm <= 55.4)  return { t: 'Unhealthy (sensitive)', color: '#e67e22' };
-      if (pm <= 150.4) return { t: 'Unhealthy',             color: '#d63a2f' };
-      return                  { t: 'Very unhealthy',        color: '#8e2a8e' };
-    }
+    function num(v, dp) { return (typeof v === 'number' && isFinite(v)) ? v.toFixed(dp == null ? 2 : dp) : 'n/a'; }
 
     function fmtArea(a) {
+      if (typeof a !== 'number' || !isFinite(a)) return 'n/a';
       return a >= 1e6 ? (a / 1e6).toFixed(2) + ' km²' : Math.round(a).toLocaleString() + ' m²';
     }
 
@@ -234,43 +186,310 @@
       return m >= 1000 ? (m / 1000).toFixed(2) + ' km' : Math.round(m) + ' m';
     }
 
-    // ================= 5. MARKERS + DRAWN SHAPES (shared popup) =================
+    function label(id) { return String(id).replace(/_/g, ' '); }
+
+    // ================= 3. BACKEND CALLS =================
+    // The page is served by server.py, so these are same-origin relative URLs.
+    function apiMessage(body, status) {
+      var d = body && body.detail;
+      if (typeof d === 'string') return d;
+      if (Array.isArray(d)) {
+        return d.map(function (e) { return (e.loc || []).slice(1).join('.') + ': ' + e.msg; }).join('; ');
+      }
+      return 'Server error (' + status + ')';
+    }
+
+    function api(path, body) {
+      var opts = body === undefined ? {} : {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      };
+      return fetch(path, opts).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (j) {
+          if (!r.ok) throw new Error(apiMessage(j, r.status));
+          return j;
+        });
+      }, function () {
+        throw new Error('Cannot reach the GreenPrint server. Start it with "python server.py" and open http://localhost:8000/dashboard.html');
+      });
+    }
+
+    // ---- GET /api/options: site types, goals and the default minimum score all come from the server ----
+    var TOP_N = 15;                  // how many species to ask the server for per selection
+    var optionsReady = false;
+    var optionsLoading = false;
+    var optionsError = null;
+    var minDefault = 0.4;            // fallback for min_score; replaced by a valid min_score_default from the server
+    var serverMinDefault = null;     // min_score_default from /api/options, shown as a hint only
+    var waiting = [];                // layers drawn before the options arrived
+
+    function idOf(x) {
+      if (typeof x === 'string') return x;
+      return x && (x.id != null ? x.id : (x.name != null ? x.name : x.value));
+    }
+
+    function fillSelect(sel, items, keepFirst) {
+      while (sel.options.length > (keepFirst ? 1 : 0)) sel.remove(sel.options.length - 1);
+      items.forEach(function (it) {
+        var id = idOf(it);
+        if (id == null) return;
+        var opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = label(id);
+        if (it && typeof it === 'object' && it.description) opt.title = it.description;
+        sel.appendChild(opt);
+      });
+    }
+
+    function setStatus(msg) {
+      var el = document.getElementById('ctxStatus');
+      el.textContent = msg || '';
+      el.style.display = msg ? 'block' : 'none';
+    }
+
+    function applyOptions(o) {
+      if (!o || !Array.isArray(o.site_types) || !Array.isArray(o.goals) || !o.goals.length) {
+        throw new Error('The server returned incomplete options (site types or goals are missing).');
+      }
+      var site = document.getElementById('ctxSite');
+      var goal = document.getElementById('ctxGoal');
+      site.options[0].textContent = 'Not specified';
+      fillSelect(site, o.site_types, true);
+      fillSelect(goal, o.goals, false);
+
+      var ids = o.goals.map(idOf);
+      goal.value = ids.indexOf('balanced') >= 0 ? 'balanced' : ids[0];
+
+      if (typeof o.min_score_default === 'number' && isFinite(o.min_score_default) &&
+          o.min_score_default >= 0 && o.min_score_default <= 1) {
+        serverMinDefault = o.min_score_default;
+        minDefault = o.min_score_default;       // the server's value becomes the input's default
+      }
+      document.getElementById('ctxMin').value = minDefault;
+      validateMinUi();
+
+      site.disabled = false;
+      goal.disabled = false;
+    }
+
+    function loadOptions() {
+      if (optionsLoading) return;
+      optionsLoading = true;
+      optionsError = null;
+      setStatus('');
+      api('/api/options').then(function (o) {
+        applyOptions(o);
+        optionsReady = true;
+      }).catch(function (e) {
+        optionsError = e.message;
+        setStatus('Could not load options: ' + e.message);
+        showError(e.message, 7000);
+      }).then(function () {
+        optionsLoading = false;
+        var q = waiting; waiting = [];
+        q.forEach(function (l) {
+          if (!l.data || !drawn.hasLayer(l)) return;
+          if (optionsReady) {
+            analyzeLayer(l, false);
+          } else {
+            l.data.waiting = false; l.data.loaded = true;
+            l.data.error = 'Could not load planting options from the server: ' + optionsError;
+            renderPopup(l, false);
+          }
+        });
+      });
+    }
+
+    // ---- minimum score input ----
+    function minScoreValue() {                       // number in [0, 1], or null when the input is invalid
+      var raw = document.getElementById('ctxMin').value.trim();
+      if (raw === '') return null;
+      var v = Number(raw);
+      return (isFinite(v) && v >= 0 && v <= 1) ? v : null;
+    }
+
+    function validateMinUi() {
+      var ok = minScoreValue() !== null;
+      document.getElementById('ctxMin').classList.toggle('bad', !ok);
+      var hint = document.getElementById('ctxMinHint');
+      hint.classList.toggle('bad', !ok);
+      hint.textContent = ok
+        ? 'Species scoring below this are hidden.' +
+          (serverMinDefault != null ? ' Server default: ' + serverMinDefault + '.' : '')
+        : 'Enter a number between 0 and 1.';
+      return ok;
+    }
+
+    // planting context chosen in the control (the "min_score" and "top_n" fields are added by the caller)
+    function settings() {
+      var s = { goal: document.getElementById('ctxGoal').value };
+      var site = document.getElementById('ctxSite').value;
+      if (site) s.site_type = site;
+      [['ctxWater', 'water_available'], ['ctxWires', 'overhead_wires'], ['ctxCanyon', 'street_canyon']]
+        .forEach(function (p) {
+          var v = document.getElementById(p[0]).value;
+          if (v) s[p[1]] = (v === 'true');
+        });
+      return s;
+    }
+
+    // ================= 4. MARKERS + DRAWN SHAPES (shared popup) =================
     var activeLayer = null;      // layer whose popup is open
     var drawing = false;         // true while a draw / edit / delete tool is active
 
-    function popupHtml(layer) {
-      var d = layer.data;
-      if (!d.loaded) return '<div class="info">Loading data…</div>';
-
-      var html = '<div class="info"><h4>' + d.title + '</h4><table>' + d.rows;
-      if (d.error) {
-        html += '</table><p>Could not load air-quality data. Showing general suggestions.</p>';
-      } else {
-        var lv = level(d.pm25);
-        html += '<tr><td>PM2.5</td><td>' + d.pm25.toFixed(1) + ' µg/m³ ' +
-          '<span class="pill" style="background:' + lv.color + '">' + lv.t + '</span></td></tr>' +
-          '<tr><td>PM10</td><td>' + d.pm10.toFixed(1) + ' µg/m³</td></tr></table>';
-      }
-
-      var list = suggestPlants(d.error ? 20 : d.pm25);
-      html += '<div style="margin-top:8px"><b>Suggested plants (' + list.length + ')</b><br><small>Tap a plant for details</small></div>' +
-        '<ul class="plist">' + list.map(function (p) {
-          return '<li><a class="plant-link" data-id="' + p.id + '">' + p.name + '</a> <small>· ' + p.type + '</small></li>';
-        }).join('') + '</ul>' +
-        '<button class="del-mark">Delete</button></div>';
-      return html;
+    function barHtml(v) {
+      return '<span class="bar"><i style="width:' + Math.round(Math.max(0, Math.min(1, v || 0)) * 100) + '%"></i></span>';
     }
 
-    // fetch air data for a layer and fill its popup
-    function analyzeLayer(layer, points) {
-      layer.bindPopup(popupHtml(layer), { maxWidth: 300 }).openPopup();
-      activeLayer = layer;
-      getPM(points).then(function (aq) {
-        layer.data.pm25 = aq.pm25; layer.data.pm10 = aq.pm10; layer.data.loaded = true;
-        layer.setPopupContent(popupHtml(layer));
-      }).catch(function () {
-        layer.data.error = true; layer.data.loaded = true;
-        layer.setPopupContent(popupHtml(layer));
+    function recItem(d, rec) {                      // register a recommendation for the drawer, return its index
+      d.items.push(rec);
+      return d.items.length - 1;
+    }
+
+    function recLine(d, rec) {
+      var k = recItem(d, rec);
+      return '<li><span class="rk">#' + esc(rec.rank) + '</span><span><a class="plant-link" data-k="' + k + '">' +
+        esc(rec.common_name || rec.scientific_name) + '</a> <small><i>' + esc(rec.scientific_name) + '</i> · ' +
+        esc(rec.growth_form) + '</small></span><span class="sc">' + num(rec.score, 2) + '</span></li>';
+    }
+
+    function partHtml(d, res, multi) {
+      var h = '<div class="part">';
+      if (multi) h += '<b>Part ' + ((res.component || 0) + 1) + '</b>';
+      (res.warnings || []).forEach(function (w) { h += '<div><small>' + esc(w) + '</small></div>'; });
+      if (res.error) return h + '<p class="err">' + esc(res.error) + '</p></div>';
+      if (!res.site) return h + '<p class="err">The server returned no site analysis for this part.</p></div>';
+
+      var site = res.site, sc = site.scores || {}, b = site.boundary || {};
+      if (b.status === 'partial') h += '<div><small>' + esc(b.message) + ' Only that part is scored.</small></div>';
+
+      h += '<h5>Modelled exposure (not measured PM2.5)</h5><table>' +
+        '<tr><td>Industrial</td><td>' + barHtml(sc.industrial) + num(sc.industrial) + '</td></tr>' +
+        '<tr><td>Traffic</td><td>' + barHtml(sc.traffic) + num(sc.traffic) + '</td></tr>' +
+        '<tr><td>Combined load</td><td>' + barHtml(sc.pollution_load) + '<b>' + num(sc.pollution_load) + '</b></td></tr>' +
+        '<tr><td>Sensitive places</td><td>' + (sc.receptor == null
+          ? '<small>no receptor data loaded</small>' : barHtml(sc.receptor) + num(sc.receptor)) + '</td></tr></table>' +
+        '<small>Model scores, not measurements. 0 to 1 against the whole valley: 1 means at or above the valley\'s ' +
+        '95th-percentile modelled exposure. Modelled from industry and road data.</small>';
+
+      h += '<h5>Soil</h5>';
+      if (site.soil) {
+        var sh = site.soil.shares || {};
+        var shares = Object.keys(sh).map(function (k) {
+          return Math.round(sh[k] * 100) + '% ' + esc(k);
+        }).join(', ');
+        h += '<div>Dominant: <b>' + esc(site.soil.dominant) + '</b><br><small>' + shares +
+          (shares ? '<br>' : '') + esc(site.soil.source) + '</small></div>';
+      } else {
+        h += '<div><small>No soil data available.</small></div>';
+      }
+      h += '<div><small>Analysed area ' + fmtArea(site.area_m2) + ', narrowest width about ' + num(site.min_width_m, 0) + ' m' +
+        (site.site_type ? ' · site type ' + esc(label(site.site_type)) : '') + ' · goal ' +
+        esc(label(site.goal)) + '</small></div>';
+
+      var recs = res.recommendations || [], f = res.filter || {};
+      var minShown = f.min_score != null ? f.min_score : d.minScore;
+      h += '<h5>Recommended plants (' + recs.length + ')</h5>';
+      if (!recs.length) {
+        h += '<div><small>No species scored at least ' + num(minShown, 2) + ' for this site' +
+          (f.eligible ? ' (' + esc(f.eligible) + ' passed the engine\'s filters, but none reached that score)'
+                      : ' (no species passed the engine\'s filters for this site)') +
+          '. Try lowering the minimum score or changing the site type or goal.</small></div>';
+      } else {
+        h += '<small>Engine score 0 to 1, best first. Showing species scoring at least ' + num(minShown, 2) +
+          '. These are model scores, not measured outcomes. Tap a plant for details.</small><ul class="plist">' +
+          recs.slice(0, 10).map(function (r) { return recLine(d, r); }).join('') + '</ul>';
+        if (recs.length > 10) {
+          h += '<details><summary>Show ' + (recs.length - 10) + ' more</summary><ul class="plist">' +
+            recs.slice(10).map(function (r) { return recLine(d, r); }).join('') + '</ul></details>';
+        }
+      }
+
+      if ((res.palette || []).length) {
+        h += '<h5>Suggested mix</h5><ul class="plist">' + res.palette.map(function (p) {
+          var k = recItem(d, p);
+          return '<li><span class="rk">' + esc(p.layer) + '</span><span><a class="plant-link" data-k="' + k + '">' +
+            esc(p.common_name || p.scientific_name) + '</a></span><span class="sc">' + num(p.score, 2) + '</span></li>';
+        }).join('') + '</ul>';
+      }
+
+      if ((res.inputs_missing || []).length) {
+        h += '<div><small><b>Not provided / not available:</b> ' + res.inputs_missing.map(esc).join(', ') + '</small></div>';
+      }
+      if (res.template) {
+        h += '<details><summary>Planting template: ' + esc(res.template.title) + '</summary><small>' +
+          (res.template.status ? esc(res.template.status) + '<br>' : '') +
+          (res.template.cautions || []).map(function (c) { return '&bull; ' + esc(c); }).join('<br>') + '</small></details>';
+      }
+      if (res.note) h += '<div><small><i>' + esc(res.note) + '</i></small></div>';
+      return h + '</div>';
+    }
+
+    function popupHtml(layer) {
+      var d = layer.data;
+      d.items = [];
+      var html = '<div class="info"><h4>' + esc(d.title) + '</h4><table>' + d.rows + '</table>';
+      if (!d.loaded) {
+        html += '<p><span class="spin"></span>' + (d.waiting
+          ? 'Loading planting options from the server…'
+          : 'Analysing with the GreenPrint engine…') + '</p>';
+      } else if (d.error) {
+        html += '<p class="err">Recommendations unavailable: ' + esc(d.error) + '</p>';
+      } else {
+        d.results.forEach(function (res) { html += partHtml(d, res, d.results.length > 1); });
+      }
+      return html + '<button class="del-mark">Delete</button></div>';
+    }
+
+    function renderPopup(layer, open) {
+      if (!layer.getPopup()) layer.bindPopup('', { maxWidth: 340 });
+      layer.setPopupContent(popupHtml(layer));
+      if (open) { layer.openPopup(); activeLayer = layer; }
+    }
+
+    // POST /api/recommend: send the layer's geometry + the chosen context, then show the answer
+    function analyzeLayer(layer, open) {
+      var d = layer.data, ticket = ++d.ticket;
+      d.loaded = false; d.error = null; d.results = null; d.waiting = false;
+
+      // options (goals, defaults) must have come from the server first
+      if (!optionsReady) {
+        d.waiting = true;
+        if (waiting.indexOf(layer) < 0) waiting.push(layer);
+        renderPopup(layer, open);
+        loadOptions();
+        return;
+      }
+
+      var ms = minScoreValue();
+      if (ms === null) {
+        d.loaded = true;
+        d.error = 'The minimum score must be a number between 0 and 1.';
+        renderPopup(layer, open);
+        return;
+      }
+
+      renderPopup(layer, open);
+      d.minScore = ms;
+      var body = settings();
+      body.geometry = d.geometry;
+      body.min_score = ms;
+      body.top_n = TOP_N;
+      api('/api/recommend', body).then(function (j) {
+        if (ticket !== d.ticket) return;            // the layer was edited again meanwhile
+        if (!j || !Array.isArray(j.results) || !j.results.length) {
+          d.loaded = true;
+          d.error = 'The server returned no results for this selection.';
+          renderPopup(layer, false);
+          return;
+        }
+        d.results = j.results; d.loaded = true;
+        d.results.forEach(function (r) { if (r.error) showError(r.error, 6000); });
+        renderPopup(layer, false);
+      }).catch(function (e) {
+        if (ticket !== d.ticket) return;
+        d.error = e.message; d.loaded = true;
+        showError(e.message, 7000);
+        renderPopup(layer, false);
       });
     }
 
@@ -281,8 +500,7 @@
       if (layer instanceof L.Marker)    return 'marker';
       if (layer instanceof L.Circle)    return 'circle';
       if (layer instanceof L.Rectangle) return 'rectangle';
-      if (layer instanceof L.Polygon)   return 'polygon';
-      return 'line';
+      return 'polygon';
     }
 
     // add the midpoint of every edge so the boundary check is stricter
@@ -295,52 +513,52 @@
       return out;
     }
 
-    // returns title, popup rows, points to check against the boundary, points for air data
+    function ringCoords(latlngs) {                 // closed GeoJSON ring, [longitude, latitude]
+      var ring = latlngs.map(function (p) { return [p.lng, p.lat]; });
+      ring.push(ring[0].slice());
+      return ring;
+    }
+
+    // title, popup rows, points to check against the Ring Road outline, and the GeoJSON geometry to send
     function describe(layer) {
-      var k = kindOf(layer), c, rows = '', title, check, air;
+      var k = kindOf(layer), c, rows = '', title, check, geometry;
 
       if (k === 'marker') {
         c = layer.getLatLng();
         title = 'Marked location';
         rows = '<tr><td>Latitude</td><td>' + c.lat.toFixed(5) + '</td></tr>' +
                '<tr><td>Longitude</td><td>' + c.lng.toFixed(5) + '</td></tr>';
-        check = [c]; air = [c];
+        check = [c];
+        geometry = { type: 'Point', coordinates: [c.lng, c.lat] };
 
       } else if (k === 'circle') {
         c = layer.getLatLng();
         var r = layer.getRadius();
         var dLat = r / 111320, dLng = r / (111320 * Math.cos(c.lat * Math.PI / 180));
-        check = [c];
-        for (var i = 0; i < 8; i++) {
-          var a = i * Math.PI / 4;
-          check.push(L.latLng(c.lat + dLat * Math.sin(a), c.lng + dLng * Math.cos(a)));
+        var verts = [];                              // 24-vertex polygon approximating the circle
+        for (var i = 0; i < 24; i++) {
+          var a = i * 2 * Math.PI / 24;
+          verts.push(L.latLng(c.lat + dLat * Math.sin(a), c.lng + dLng * Math.cos(a)));
         }
-        air = [c, check[1], check[3], check[5], check[7]];
+        check = [c].concat(verts);
+        geometry = { type: 'Polygon', coordinates: [ringCoords(verts)] };
         title = 'Selected circle';
         rows = '<tr><td>Radius</td><td>' + fmtLen(r) + '</td></tr>' +
                '<tr><td>Size</td><td>' + fmtArea(Math.PI * r * r) + '</td></tr>' +
-               '<tr><td>Centre</td><td>' + c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + '</td></tr>';
+               '<tr><td>Centre</td><td>' + c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + '</td></tr>' +
+               '<tr><td>Analysed as</td><td>24-sided polygon</td></tr>';
 
-      } else if (k === 'rectangle' || k === 'polygon') {
+      } else {                                       // rectangle or polygon
         var ring = layer.getLatLngs()[0];
         c = layer.getBounds().getCenter();
         check = withMidpoints(ring, true);
         if (k === 'rectangle') check.push(c);
-        air = [c].concat(ring.slice(0, 4));
+        geometry = { type: 'Polygon', coordinates: [ringCoords(ring)] };
         title = k === 'rectangle' ? 'Selected area' : 'Selected polygon';
         rows = '<tr><td>Size</td><td>' + fmtArea(L.GeometryUtil.geodesicArea(ring)) + '</td></tr>' +
                '<tr><td>Centre</td><td>' + c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + '</td></tr>';
-
-      } else {                                      // line
-        var pts = layer.getLatLngs(), len = 0;
-        for (var j = 1; j < pts.length; j++) len += pts[j - 1].distanceTo(pts[j]);
-        check = withMidpoints(pts, false);
-        air = [pts[0], pts[Math.floor(pts.length / 2)], pts[pts.length - 1]];
-        title = 'Selected path';
-        rows = '<tr><td>Length</td><td>' + fmtLen(len) + '</td></tr>' +
-               '<tr><td>Start</td><td>' + pts[0].lat.toFixed(4) + ', ' + pts[0].lng.toFixed(4) + '</td></tr>';
       }
-      return { title: title, rows: rows, check: check, air: air, kind: k };
+      return { title: title, rows: rows, check: check, geometry: geometry, kind: k };
     }
 
     // validate + analyse any layer (new or edited)
@@ -350,12 +568,15 @@
       if (!ok) {
         drawn.removeLayer(layer);
         showError(d.kind === 'marker'
-          ? 'Please choose a location inside the Ring Road boundary.'
-          : 'Please choose an area inside the Ring Road boundary.');
+          ? 'Please choose a location inside the Ring Road outline shown on the map.'
+          : 'Please choose an area inside the Ring Road outline shown on the map.');
         return;
       }
-      layer.data = { title: d.title, rows: d.rows, loaded: false, error: false, pm25: 0, pm10: 0 };
-      analyzeLayer(layer, d.air);
+      var prev = layer.data;
+      layer.data = { title: d.title, rows: d.rows, geometry: d.geometry, loaded: false, error: null,
+                     results: null, items: [], waiting: false, minScore: null,
+                     ticket: prev ? prev.ticket : 0 };
+      analyzeLayer(layer, true);
     }
 
     // ---- click on the map = quick marker ----
@@ -366,7 +587,7 @@
       setupLayer(m);
     });
 
-    // ---- drawing toolbar (polyline, polygon, rectangle, circle, marker, edit, delete) ----
+    // ---- drawing toolbar (polygon, rectangle, circle, marker, edit, delete) ----
     var shape = { color: '#1f9d55', weight: 2, bubblingMouseEvents: false };
 
     map.addControl(new L.Control.Draw({
@@ -402,10 +623,32 @@
 
     map.on('popupopen', function (e) { activeLayer = e.popup._source; });
 
+    // changing the planting context re-runs every selection with the new settings
+    function rerunAll() {
+      drawn.eachLayer(function (l) { if (l.data) analyzeLayer(l, false); });
+      closeDrawer();
+    }
+
+    ['ctxSite', 'ctxGoal', 'ctxWater', 'ctxWires', 'ctxCanyon'].forEach(function (id) {
+      document.getElementById(id).addEventListener('change', rerunAll);
+    });
+
+    var minInput = document.getElementById('ctxMin');
+    minInput.addEventListener('input', validateMinUi);
+    minInput.addEventListener('change', function () {
+      if (!validateMinUi()) showError('The minimum score must be a number between 0 and 1.', 5000);
+      rerunAll();
+    });
+
     // clicks inside the popup (delegated, because the popup HTML is rebuilt)
     document.getElementById('map').addEventListener('click', function (e) {
       var link = e.target.closest('.plant-link');
-      if (link) { e.preventDefault(); openPlant(link.getAttribute('data-id')); return; }
+      if (link) {
+        e.preventDefault();
+        var rec = activeLayer && activeLayer.data && activeLayer.data.items[+link.getAttribute('data-k')];
+        if (rec) openPlant(rec);
+        return;
+      }
       if (e.target.closest('.del-mark') && activeLayer) {
         drawn.removeLayer(activeLayer);
         activeLayer = null;
@@ -413,49 +656,65 @@
       }
     });
 
-    // ================= 6. PLANT DETAIL DRAWER =================
+    // ================= 5. PLANT DETAIL DRAWER =================
     var drawer = document.getElementById('drawer');
     var dPhoto = document.getElementById('dPhoto');
     var dBody  = document.getElementById('dBody');
-    var imgCache = {};
 
     function closeDrawer() { drawer.classList.remove('open'); }
     document.getElementById('drawerClose').addEventListener('click', closeDrawer);
 
-    // photo from Wikipedia (by scientific name); no image files to host
-    function loadPhoto(p) {
-      if (imgCache[p.id] !== undefined) { dPhoto.src = imgCache[p.id] || ''; return; }
-      dPhoto.removeAttribute('src');
-      fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(p.sci.replace(/ /g, '_')))
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          var src = (j.originalimage && j.originalimage.source) || (j.thumbnail && j.thumbnail.source) || '';
-          imgCache[p.id] = src;
-          dPhoto.src = src;
-        })
-        .catch(function () { imgCache[p.id] = ''; });
+    dPhoto.addEventListener('error', function () { dPhoto.style.display = 'none'; });
+
+    function spacing(s) {
+      if (s == null) return 'n/a';
+      if (typeof s === 'object') return (s.min === s.max ? s.min : s.min + ' to ' + s.max) + ' m';
+      return s + ' m';
     }
 
-    function openPlant(id) {
-      var p = plantById(id);
-      if (!p) return;
-      dPhoto.alt = p.name;
-      loadPhoto(p);
+    function openPlant(p) {
+      var hasPhoto = !!p.image_url;                 // image comes from the backend, no external lookup
+      dPhoto.alt = p.common_name || p.scientific_name;
+      dPhoto.style.display = hasPhoto ? 'block' : 'none';
+      if (hasPhoto) dPhoto.src = p.image_url; else dPhoto.removeAttribute('src');
+
+      var pl = p.planting || {}, cost = pl.five_year_labour_cost_npr || {};
+      var factors = Object.keys(p.factors || {}).map(function (k) {
+        return esc(label(k)) + ' ×' + num(p.factors[k], 2);
+      }).join(' · ');
+
       dBody.innerHTML =
-        '<h3>' + p.name + '</h3><div class="sci">' + p.sci + '</div>' +
+        (hasPhoto ? '' : '<div class="nophoto">No image available for this species yet.</div>') +
+        '<h3>' + esc(p.common_name || p.scientific_name) + '</h3>' +
+        '<div class="sci">' + esc(p.scientific_name) + '</div>' +
+        '<div class="meta">' + (p.nepali_name ? esc(p.nepali_name) + ' · ' : '') + esc(p.growth_form) +
+          ' · layer: ' + esc(p.layer) + ' · tier ' + esc(p.tier) + '</div>' +
         '<div class="grid">' +
-          '<div class="box"><b>Sunlight</b>' + p.sun + '</div>' +
-          '<div class="box"><b>Water</b>' + p.water + '</div>' +
-          '<div class="box"><b>Soil</b>' + p.soil + '</div>' +
-          '<div class="box"><b>Size / growth</b>' + p.height + ' · ' + p.growth + '</div>' +
+          '<div class="box"><b>Engine score</b>' + num(p.score, 3) + '</div>' +
+          '<div class="box"><b>Rank for this site</b>#' + esc(p.rank) + '</div>' +
+          '<div class="box"><b>Base score</b>' + num(p.base_score, 3) + '</div>' +
+          '<div class="box"><b>Fit multipliers</b>' + (factors || 'none') + '</div>' +
         '</div>' +
-        '<h5>Why plant it</h5><div>' + p.benefits + '</div>' +
-        '<h5>How to care</h5><ul>' + p.care.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>' +
-        '<div class="warn"><b>Note:</b> ' + p.caution + '</div>' +
-        '<div class="credit">Photo: Wikipedia / Wikimedia Commons</div>';
+        '<h5>Why it ranks here</h5><ul>' + (p.reasons || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+        ((p.cautions || []).length
+          ? '<div class="warn"><b>Cautions</b><ul>' + p.cautions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>'
+          : '') +
+        '<h5>Planting details</h5><div class="grid">' +
+          '<div class="box"><b>Spacing</b>' + esc(spacing(pl.spacing_m)) + '</div>' +
+          '<div class="box"><b>Nursery availability</b>' + esc(pl.nursery || 'n/a') + '</div>' +
+          '<div class="box"><b>Planting season</b>' + esc(pl.season || 'n/a') + '</div>' +
+          '<div class="box"><b>Labour, 5 years / unit</b>' +
+            (cost.private_min_wage != null ? 'NPR ' + esc(cost.private_min_wage) + ' (private wage)' : 'n/a') +
+            (cost.public_procurement != null ? '<br>NPR ' + esc(cost.public_procurement) + ' (public procurement)' : '') + '</div>' +
+        '</div>' +
+        '<div class="box" style="margin-top:8px"><b>Planting unit</b>' + esc(pl.unit || 'n/a') + '</div>' +
+        (hasPhoto ? '<div class="credit">Image: GreenPrint plant image library</div>' : '');
       drawer.classList.add('open');
       drawer.scrollTop = 0;
     }
+
+    // ================= 6. START =================
+    loadOptions();
   </script>
 </body>
 </html>
