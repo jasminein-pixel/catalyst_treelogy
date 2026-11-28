@@ -43,7 +43,7 @@ ENGINE_DIR = ROOT / "engine"
 PATHS_FILE = ENGINE_DIR / "Paths.txt"          # capital P, exactly as in the repository
 IMAGES_DIR = ROOT / "data" / "Plant Images"
 IMAGES_URL = "/plant-images"
-FRONTEND_FILES = ("index.html", "dashboard.html", "style.css", "logo.png", "ktm.mp4")
+FRONTEND_FILES = ("index.html", "dashboard.html", "style.css", "logo.png","logo1.png", "ktm.mp4")
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".jfif", ".png", ".webp", ".gif", ".avif", ".bmp", ".svg"}
 
 POINT_SQUARE_M = 30.0        # a Point is analysed as a 30 m x 30 m square centred on it
