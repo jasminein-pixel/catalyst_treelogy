@@ -11,7 +11,11 @@ Endpoints
     GET  /dashboard.html        the map dashboard (also /style.css, /logo.png, /ktm.mp4 if present)
     GET  /plant-images/<file>   images from data/Plant Images
     GET  /api/options           site types, goals and defaults (used to fill the dashboard controls)
-    POST /api/recommend         recommendations for a GeoJSON Point, Polygon or MultiPolygon
+    GET  /api/debug/sources     quick check: ?lon=85.3674&lat=27.7197&size_m=1500 lists the industrial,
+                                traffic and receptor points found around that spot (and the engine's own counts)
+    POST /api/recommend         recommendations for a GeoJSON Point, Polygon or MultiPolygon.
+                                Each result also carries "sources": the industrial, traffic and receptor
+                                points behind the scores (lat/lon), which the dashboard draws as red dots.
 
 Nothing in engine/ is modified: the server imports engine/recommend.py and calls
 Recommender.recommend() unchanged. Only these files are public: the five frontend files
@@ -23,6 +27,7 @@ from __future__ import annotations
 import math
 import re
 import sys
+import traceback
 import unicodedata
 from pathlib import Path
 from urllib.parse import quote
@@ -45,6 +50,7 @@ POINT_SQUARE_M = 30.0        # a Point is analysed as a 30 m x 30 m square centr
 MIN_SCORE_DEFAULT = 0.4      # only species scoring at least this are returned (0 returns all)
 MAX_PARTS = 50               # MultiPolygon components per request
 MAX_VERTICES = 5000          # vertices per polygon ring
+SOURCE_LIMIT = 300           # most points returned per layer (industrial / traffic / receptor) per part
 # Same metre-per-degree constants the engine uses (exposureScore.Engine).
 M_PER_DEG_LAT = 110540.0
 M_PER_DEG_LON_AT_EQUATOR = 111320.0
@@ -52,12 +58,69 @@ M_PER_DEG_LON_AT_EQUATOR = 111320.0
 # The engine modules import each other by bare name, so engine/ must be on the path.
 sys.path.insert(0, str(ENGINE_DIR))
 from recommend import Recommender  # noqa: E402  (import after the path change on purpose)
+import exposureScore  # noqa: E402  (only its _dist_to_polygon helper is reused; nothing is modified)
 
 if not PATHS_FILE.is_file():
     raise SystemExit(f"Cannot find {PATHS_FILE}. Run server.py from a checkout that contains engine/Paths.txt.")
 recommender = Recommender(paths_file=str(PATHS_FILE))   # absolute path; data paths resolve from engine/
 SITE_TYPES = list(recommender.site_types)
 GOALS = list(recommender.cfg["goals"])
+
+
+# ------------------------------------------------- sources behind each score (map highlights)
+def build_source_names(engine) -> dict:
+    """{layer: {(x, y): name}} so a highlighted dot can show the name of the place, when one exists."""
+    files = {"industrial": "places", "traffic": "points", "receptor": "places"}
+    out: dict = {}
+    for layer, key in files.items():
+        if layer not in engine.layers:
+            continue
+        names: dict = {}
+        try:
+            data = engine._read(layer) or {}
+            for p in data.get(key, []):
+                label = p.get("name") or p.get("name:en") or p.get("road_name")
+                if label:
+                    names[engine.to_m(p["longitude"], p["latitude"])] = str(label)
+        except Exception:        # names are a nicety; the dots still work without them
+            names = {}
+        out[layer] = names
+    return out
+
+
+def nearby_sources(engine, ring, names, limit: int = SOURCE_LIMIT) -> dict:
+    """The points that feed the industrial / traffic / receptor scores for one polygon.
+
+    Uses the same rule as the engine's own 'sources_in_range' count (a source counts when it lies
+    within the layer's cutoff of the polygon), so the dots match the numbers shown in the popup.
+    Strongest contributors come first; at most `limit` points are returned per layer.
+    """
+    poly_m = [engine.to_m(lon, lat) for lon, lat in ring]
+    xs, ys = [p[0] for p in poly_m], [p[1] for p in poly_m]
+    out: dict = {}
+    for layer_name, layer in engine.layers.items():
+        found = []
+        for sx, sy, weight, category in layer._near(min(xs), min(ys), max(xs), max(ys)):
+            dist = exposureScore._dist_to_polygon((sx, sy), poly_m)
+            if dist < layer.cutoff:
+                contribution = weight * (1 - dist / layer.cutoff) ** layer.power
+                found.append((contribution, sx, sy, category, dist, weight))
+        found.sort(key=lambda t: -t[0])
+        lookup = names.get(layer_name, {})
+        points = [{
+            "lat": round(engine._lat0 + sy / engine._ky, 6),
+            "lon": round(engine._lon0 + sx / engine._kx, 6),
+            "category": category,
+            "name": lookup.get((sx, sy)),
+            "distance_m": round(dist),
+            "weight": weight,
+        } for _, sx, sy, category, dist, weight in found[:limit]]
+        out[layer_name] = {"cutoff_m": layer.cutoff, "total_in_range": len(found),
+                           "shown": len(points), "points": points}
+    return out
+
+
+SOURCE_NAMES = build_source_names(recommender.engine)
 
 
 # ---------------------------------------------------------------- plant images
@@ -133,8 +196,8 @@ def _ring(raw, where: str) -> list[list[float]]:
     return [[lon, lat] for lon, lat in points]
 
 
-def _square_around(lon: float, lat: float) -> list[list[float]]:
-    half = POINT_SQUARE_M / 2
+def _square_around(lon: float, lat: float, side: float = POINT_SQUARE_M) -> list[list[float]]:
+    half = side / 2
     d_lat = half / M_PER_DEG_LAT
     d_lon = half / (M_PER_DEG_LON_AT_EQUATOR * max(math.cos(math.radians(lat)), 1e-6))
     return [[lon - d_lon, lat - d_lat], [lon + d_lon, lat - d_lat],
@@ -200,6 +263,29 @@ def options():
     }
 
 
+@app.get("/api/debug/sources", include_in_schema=False)
+def debug_sources(lon: float, lat: float, size_m: float = 1500.0):
+    """Open in the browser to see what the engine data holds around a spot, without the dashboard."""
+    if not 50 <= size_m <= 5000:
+        raise HTTPException(422, "size_m must be between 50 and 5000")
+    try:
+        ring = _square_around(lon, lat, size_m)
+        found = nearby_sources(recommender.engine, ring, SOURCE_NAMES)
+        scored = recommender.engine.score_polygon(ring)
+    except Exception as exc:
+        traceback.print_exc()
+        raise HTTPException(500, f"{type(exc).__name__}: {exc}") from exc
+    details = scored.get("details") if isinstance(scored.get("details"), dict) else {}
+    layers = {}
+    for name, info in found.items():
+        det = details.get(name)
+        layers[name] = {
+            "engine_sources_in_range": det.get("sources_in_range") if isinstance(det, dict) else None,
+            "points_found": info["total_in_range"], "points_returned": info["shown"],
+            "cutoff_m": info["cutoff_m"], "sample": info["points"][:3]}
+    return {"centre": [lon, lat], "size_m": size_m, "boundary": scored.get("boundary"), "layers": layers}
+
+
 @app.post("/api/recommend")
 def recommend(req: RecommendRequest):
     if req.site_type is not None and req.site_type not in SITE_TYPES:
@@ -237,6 +323,12 @@ def recommend(req: RecommendRequest):
         out["recommendations"] = [with_image(r) for r in shown]   # scores and ranks untouched
         out["palette"] = [with_image(r) for r in out["palette"]]
         entry.update(out)
+        try:
+            entry["sources"] = nearby_sources(recommender.engine, part["ring"], SOURCE_NAMES)
+        except Exception as exc:   # the dots are optional: never fail a recommendation because of them,
+            traceback.print_exc()  # but say what went wrong (in this console and in the response)
+            entry["sources"] = None
+            entry["sources_error"] = f"{type(exc).__name__}: {exc}"
         entry["filter"] = {"min_score": req.min_score, "top_n": req.top_n,
                            "eligible": len(eligible), "at_or_above_min_score": len(kept),
                            "returned": len(shown)}

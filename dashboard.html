@@ -48,7 +48,7 @@
         font:
           13px/1.45 system-ui,
           sans-serif;
-        min-width: 270px;
+        min-width: 300px;
         max-height: 360px;
         overflow-y: auto;
       }
@@ -146,6 +146,252 @@
         border-top: 1px solid #e3e3e3;
         margin-top: 8px;
         padding-top: 4px;
+      }
+      /* ---- exposure rows (hoverable) ---- */
+      .info table.exp {
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 2px 0 4px;
+      }
+      .info table.exp td {
+        padding: 7px 0;
+        vertical-align: middle;
+        border-bottom: 1px solid #eef1ee;
+      }
+      .info table.exp tr:last-child td {
+        border-bottom: 0;
+      }
+      .info table.exp td:first-child {
+        color: #222;
+        padding-right: 8px;
+        white-space: normal;
+      }
+      .exp-name {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 1.2;
+      }
+      .exp-chip {
+        display: inline-block;
+        margin-top: 3px;
+        padding: 0 7px;
+        border-radius: 9px;
+        background: #f1f5f2;
+        color: #5a6b60;
+        font-size: 11px;
+        line-height: 17px;
+      }
+      .exp-meter {
+        width: 74px;
+      }
+      .meter {
+        display: block;
+        height: 7px;
+        border-radius: 4px;
+        background: #e9eeea;
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        border-radius: 4px;
+      }
+      .meter .low {
+        background: linear-gradient(90deg, #6cc790, #3fae6e);
+      }
+      .meter .mid {
+        background: linear-gradient(90deg, #f6c05a, #f0a030);
+      }
+      .meter .high {
+        background: linear-gradient(90deg, #f08a5d, #e5484d);
+      }
+      .exp-val {
+        width: 38px;
+        text-align: right;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #1c2b21;
+      }
+      .exp-go {
+        width: 26px;
+        text-align: right;
+        color: #c9d2cc;
+      }
+      .exp-go svg {
+        width: 15px;
+        height: 15px;
+        display: block;
+        margin-left: auto;
+      }
+      .info tr.hl-row {
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .info tr.hl-row td:first-child {
+        transition: box-shadow 0.15s;
+      }
+      .info tr.hl-row:hover td,
+      .info tr.hl-row.pinned td {
+        background: #fff4f3;
+      }
+      .info tr.hl-row:hover td:first-child,
+      .info tr.hl-row.pinned td:first-child {
+        box-shadow: inset 3px 0 0 #ef4444;
+      }
+      .info tr.hl-row:hover .exp-go,
+      .info tr.hl-row.pinned .exp-go {
+        color: #ef4444;
+      }
+      .exp-hint {
+        display: flex;
+        gap: 7px;
+        align-items: flex-start;
+        margin: 6px 0 2px;
+        padding: 7px 9px;
+        border-radius: 8px;
+        background: #f6f8f6;
+        color: #5f6f65;
+        font-size: 11.5px;
+        line-height: 1.4;
+      }
+      .exp-hint i {
+        flex: none;
+        width: 9px;
+        height: 9px;
+        margin-top: 4px;
+        border-radius: 50%;
+        background: #ef4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+      }
+
+      /* ---- red source dots on the map ---- */
+      .src-halo,
+      .src-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: srcPop 0.3s ease-out both;
+      }
+      .src-halo {
+        pointer-events: none;
+        animation-name: srcHalo;
+        animation-duration: 0.7s;
+      }
+      .src-dot {
+        cursor: pointer;
+      }
+      .src-big {
+        filter: drop-shadow(0 1px 2px rgba(120, 20, 20, 0.45));
+      }
+      .exp-total {
+        font-weight: 800;
+      }
+      @keyframes srcPop {
+        from { opacity: 0; transform: scale(0.3); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @keyframes srcHalo {
+        from { opacity: 0; transform: scale(0.2); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .src-halo, .src-dot { animation: none; }
+      }
+      .leaflet-tooltip.src-tip {
+        background: #1f2a24;
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font: 12px/1.35 system-ui, sans-serif;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      }
+      .leaflet-tooltip.src-tip::before {
+        display: none;
+      }
+      .src-tip b {
+        display: block;
+        font-size: 12.5px;
+      }
+      .src-tip span {
+        color: #b9c7be;
+      }
+
+      /* ---- info card (bottom right) ---- */
+      .src-box {
+        min-width: 230px;
+        max-width: 290px;
+        background: rgba(255, 255, 255, 0.97);
+        border: 1px solid #e4e9e5;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font: 12px/1.4 system-ui, sans-serif;
+        color: #26332b;
+        box-shadow: 0 8px 24px rgba(20, 40, 28, 0.2);
+        animation: srcCard 0.2s ease-out both;
+      }
+      @keyframes srcCard {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .sb-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #5a7a62;
+      }
+      .sb-head i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ef4444;
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 1.5px #ef4444, 0 0 0 5px rgba(239, 68, 68, 0.18);
+      }
+      .sb-main {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        margin: 6px 0 2px;
+      }
+      .sb-num {
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1;
+        color: #1c2b21;
+        font-variant-numeric: tabular-nums;
+      }
+      .sb-sub {
+        color: #66766c;
+      }
+      .sb-cats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 9px;
+      }
+      .sb-cats span {
+        padding: 2px 8px;
+        border-radius: 10px;
+        background: #f3f6f4;
+        color: #44554a;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .sb-cats b {
+        color: #ef4444;
+        margin-left: 3px;
+      }
+      .sb-foot {
+        margin-top: 9px;
+        padding-top: 7px;
+        border-top: 1px solid #eef1ee;
+        color: #8a998f;
+        font-size: 11px;
       }
       .del-mark {
         cursor: pointer;
@@ -1044,6 +1290,51 @@
         );
       }
 
+      // one row of the "Modelled exposure" table; rows that have source points can be hovered or clicked
+      var PIN_SVG =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+      function level(v) {
+        return v < 0.34 ? "low" : v < 0.67 ? "mid" : "high";
+      }
+      function meterHtml(v) {
+        var pct = Math.round(Math.max(0, Math.min(1, v || 0)) * 100);
+        return (
+          '<span class="meter"><i class="' + level(v || 0) + '" style="width:' + pct + '%"></i></span>'
+        );
+      }
+      function srcRow(res, kind, name, value) {
+        var s = res.sources && res.sources[kind];
+        var can = s && s.points && s.points.length;
+        var attrs = can
+          ? ' class="hl-row" data-src="' + kind + '" data-part="' + (res.component || 0) + '"'
+          : "";
+        var chip = s ? '<span class="exp-chip">' + esc(s.total_in_range) + " in range</span>" : "";
+        var cells =
+          value == null
+            ? '<td colspan="3"><small>no receptor data loaded</small></td>'
+            : '<td class="exp-meter">' + meterHtml(value) + '</td><td class="exp-val">' + num(value) + "</td>";
+        return (
+          "<tr" + attrs + '><td><span class="exp-name">' + name + "</span>" + chip + "</td>" +
+          cells + '<td class="exp-go">' + (can ? PIN_SVG : "") + "</td></tr>"
+        );
+      }
+
+      // tells the user when the source points did not arrive, instead of failing silently
+      function sourceNote(res) {
+        if (res.sources_error)
+          return (
+            '<div class="err"><small>Source points failed on the server: ' +
+            esc(res.sources_error) +
+            " (details in the server console)</small></div>"
+          );
+        if (!res.sources)
+          return (
+            '<div class="err"><small>The server did not send source points. ' +
+            "Stop and restart python server.py using the updated server.py, then hard-refresh this page (Ctrl+F5).</small></div>"
+          );
+        return "";
+      }
+
       function partHtml(d, res, multi) {
         var h = '<div class="part">';
         if (multi) h += "<b>Part " + ((res.component || 0) + 1) + "</b>";
@@ -1068,27 +1359,17 @@
             " Only that part is scored.</small></div>";
 
         h +=
-          "<h5>Modelled exposure (not measured PM2.5)</h5><table>" +
-          "<tr><td>Industrial</td><td>" +
-          barHtml(sc.industrial) +
-          num(sc.industrial) +
-          "</td></tr>" +
-          "<tr><td>Traffic</td><td>" +
-          barHtml(sc.traffic) +
-          num(sc.traffic) +
-          "</td></tr>" +
-          "<tr><td>Combined load</td><td>" +
-          barHtml(sc.pollution_load) +
-          "<b>" +
-          num(sc.pollution_load) +
-          "</b></td></tr>" +
-          "<tr><td>Sensitive places</td><td>" +
-          (sc.receptor == null
-            ? "<small>no receptor data loaded</small>"
-            : barHtml(sc.receptor) + num(sc.receptor)) +
-          "</td></tr></table>" +
+          "<h5>Modelled exposure (not measured PM2.5)</h5>" +
+          '<table class="exp">' +
+          srcRow(res, "industrial", "Industrial", sc.industrial) +
+          srcRow(res, "traffic", "Traffic", sc.traffic) +
+          srcRow(res, "combined", "Combined load", sc.pollution_load).replace("exp-name", "exp-name exp-total") +
+          srcRow(res, "receptor", "Sensitive places", sc.receptor == null ? null : sc.receptor) +
+          "</table>" +
+          '<div class="exp-hint"><i></i><span>Hover a row to see those places on the map as red dots. Click to keep them showing.</span></div>' +
           "<small>Model scores, not measurements. 0 to 1 against the whole valley: 1 means at or above the valley's " +
           "95th-percentile modelled exposure. Modelled from industry and road data.</small>";
+        h += sourceNote(res);
 
         h += "<h5>Soil</h5>";
         if (site.soil) {
@@ -1239,6 +1520,7 @@
       }
 
       function renderPopup(layer, open) {
+        clearSources();
         if (!layer.getPopup()) layer.bindPopup("", { maxWidth: 340 });
         layer.setPopupContent(popupHtml(layer));
         if (open) {
@@ -1506,6 +1788,163 @@
 
       map.on("popupopen", function (e) {
         activeLayer = e.popup._source;
+      });
+
+      // ================= SOURCE HIGHLIGHTS (red dots) =================
+      // Hover the Industrial / Traffic / Sensitive places row in the popup and the places that feed
+      // that score light up as red dots. Click the row to keep them showing. The points come from
+      // "sources" in the /api/recommend answer.
+      var srcLayer = L.layerGroup().addTo(map);
+      var srcPinned = null; // {comp, kind} while the user has clicked a row
+      var SRC_TEXT = {
+        industrial: "Industrial sources",
+        traffic: "Busy-road points",
+        receptor: "Schools, hospitals and similar places",
+      };
+      var srcBox = L.control({ position: "bottomright" });
+      srcBox.onAdd = function () {
+        this._div = L.DomUtil.create("div", "src-box");
+        this._div.style.display = "none";
+        L.DomEvent.disableClickPropagation(this._div);
+        return this._div;
+      };
+      srcBox.addTo(map);
+
+      function cap(t) {
+        t = label(t || "");
+        return t.charAt(0).toUpperCase() + t.slice(1);
+      }
+
+      function clearSources() {
+        if (srcLayer) srcLayer.clearLayers();
+        if (srcBox && srcBox._div) srcBox._div.style.display = "none";
+      }
+
+      function sourceCard(s, kind) {
+        var counts = {};
+        s.points.forEach(function (p) {
+          counts[p.category] = (counts[p.category] || 0) + 1;
+        });
+        var chips = Object.keys(counts)
+          .sort(function (a, b) {
+            return counts[b] - counts[a];
+          })
+          .slice(0, 5)
+          .map(function (c) {
+            return "<span>" + esc(cap(c)) + "<b>" + counts[c] + "</b></span>";
+          })
+          .join("");
+        return (
+          '<div class="sb-head"><i></i>' + SRC_TEXT[kind] + "</div>" +
+          '<div class="sb-main"><span class="sb-num">' + esc(s.total_in_range) + "</span>" +
+          '<span class="sb-sub">within ' + Math.round(s.cutoff_m).toLocaleString() + " m of this site</span></div>" +
+          (chips ? '<div class="sb-cats">' + chips + "</div>" : "") +
+          '<div class="sb-foot">' +
+          (s.shown < s.total_in_range
+            ? "Showing the strongest " + esc(s.shown) + ". "
+            : "") +
+          "Hover a dot for details.</div>"
+        );
+      }
+
+      function showSources(comp, kind) {
+        clearSources();
+        var d = activeLayer && activeLayer.data;
+        var res =
+          d &&
+          d.results &&
+          d.results.filter(function (r) {
+            return (r.component || 0) === comp;
+          })[0];
+        var s = res && res.sources && res.sources[kind];
+        if (!s || !s.points || !s.points.length) return;
+        var road = kind === "traffic";
+        var r = road ? 4.5 : 8;
+
+        // soft glow under every dot first, so no glow ever covers a neighbouring dot
+        if (!road)
+          s.points.forEach(function (p) {
+            L.circleMarker([p.lat, p.lon], {
+              radius: r + 7,
+              stroke: false,
+              fillColor: "#ef4444",
+              fillOpacity: 0.16,
+              interactive: false,
+              className: "src-halo",
+            }).addTo(srcLayer);
+          });
+
+        s.points.forEach(function (p) {
+          var base = {
+            radius: r,
+            color: "#ffffff",
+            weight: road ? 1.5 : 2.5,
+            fillColor: "#ef4444",
+            fillOpacity: road ? 0.88 : 1,
+            className: road ? "src-dot" : "src-dot src-big",
+          };
+          var dot = L.circleMarker([p.lat, p.lon], base);
+          dot.bindTooltip(
+            "<b>" + esc(p.name || cap(p.category)) + "</b><span>" +
+              (p.name ? esc(cap(p.category)) + " · " : "") +
+              (p.distance_m > 0 ? esc(p.distance_m) + " m from the site" : "inside the site") +
+              "</span>",
+            { className: "src-tip", direction: "top", offset: [0, -6], opacity: 1 },
+          );
+          dot.on("mouseover", function () {
+            dot.setStyle({ radius: r + 3, weight: base.weight + 1 });
+            dot.bringToFront();
+          });
+          dot.on("mouseout", function () {
+            dot.setStyle({ radius: r, weight: base.weight });
+          });
+          dot.addTo(srcLayer);
+        });
+
+        srcBox._div.innerHTML = sourceCard(s, kind);
+        srcBox._div.style.display = "block";
+      }
+
+      function rowOf(e) {
+        return e.target && e.target.closest
+          ? e.target.closest("tr[data-src]")
+          : null;
+      }
+      var mapEl = document.getElementById("map");
+      mapEl.addEventListener("mouseover", function (e) {
+        var row = rowOf(e);
+        if (row)
+          showSources(+row.getAttribute("data-part"), row.getAttribute("data-src"));
+      });
+      mapEl.addEventListener("mouseout", function (e) {
+        var row = rowOf(e);
+        if (!row || row.contains(e.relatedTarget)) return;
+        if (srcPinned) showSources(srcPinned.comp, srcPinned.kind);
+        else clearSources();
+      });
+      mapEl.addEventListener("click", function (e) {
+        var row = rowOf(e);
+        if (!row) return;
+        var comp = +row.getAttribute("data-part"),
+          kind = row.getAttribute("data-src");
+        var table = row.closest("table");
+        Array.prototype.forEach.call(
+          table.querySelectorAll("tr.pinned"),
+          function (r) {
+            r.classList.remove("pinned");
+          },
+        );
+        if (srcPinned && srcPinned.comp === comp && srcPinned.kind === kind) {
+          srcPinned = null; // second click on the same row: let go
+        } else {
+          srcPinned = { comp: comp, kind: kind };
+          row.classList.add("pinned");
+          showSources(comp, kind);
+        }
+      });
+      map.on("popupclose", function () {
+        srcPinned = null;
+        clearSources();
       });
 
       // changing the planting context re-runs every selection with the new settings
