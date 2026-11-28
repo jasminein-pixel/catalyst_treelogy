@@ -280,10 +280,41 @@
       }
       var map = L.map("map", { zoomSnap: 0.5 }).setView([27.7172, 85.324], 13);
 
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors",
-      }).addTo(map);
+      // normal street map (shown by default)
+var streetLayer = L.tileLayer(
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors",
+  },
+).addTo(map);
+
+// satellite imagery
+var satelliteImages = L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  {
+    maxZoom: 19,
+    maxNativeZoom: 18, // enlarge level 18 tiles when zoomed further in
+    attribution:
+      "Powered by Esri | Imagery &copy; Esri, Maxar, Earthstar Geographics",
+  },
+);
+
+// place names on top of the satellite imagery
+var placeLabels = L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 19, maxNativeZoom: 18 },
+);
+
+var satelliteLayer = L.layerGroup([satelliteImages, placeLabels]);
+
+// Map / Satellite switch
+L.control
+  .layers({ Map: streetLayer, Satellite: satelliteLayer }, null, {
+    position: "bottomleft",
+    collapsed: false,
+  })
+  .addTo(map);
 
       // ================= 1. STUDY AREA (Ring Road) =================
       // APPROXIMATE points - replace with your traced polygon [lat, lng].
@@ -889,13 +920,13 @@
       // one row of the "Modelled exposure" table; rows that have source points can be hovered or clicked
       var PIN_SVG =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-      function level(v) {
+      function meterLevel(v) {
         return v < 0.34 ? "low" : v < 0.67 ? "mid" : "high";
       }
       function meterHtml(v) {
         var pct = Math.round(Math.max(0, Math.min(1, v || 0)) * 100);
         return (
-          '<span class="meter"><i class="' + level(v || 0) + '" style="width:' + pct + '%"></i></span>'
+          '<span class="meter"><i class="' + meterLevel(v || 0) + '" style="width:' + pct + '%"></i></span>'
         );
       }
       function srcRow(res, kind, name, value) {
@@ -1371,18 +1402,6 @@
       });
       map.addControl(drawControl);
 
-      var styleControl = L.control({ position: "bottomleft" });
-      styleControl.onAdd = function () {
-        var btn = L.DomUtil.create("button", "map-style");
-        btn.textContent = "Simple map";
-        L.DomEvent.disableClickPropagation(btn);
-        btn.onclick = function () {
-          var quiet = map.getContainer().classList.toggle("quiet");
-          btn.textContent = quiet ? "Detailed map" : "Simple map";
-        };
-        return btn;
-      };
-      styleControl.addTo(map);
 
       // pause the "click = marker" behaviour while a tool is active
       var drawingPolygon = false;
