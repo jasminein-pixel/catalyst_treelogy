@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dashboard — GREENPRINT KTM</title>
+    <title>GreenPrint KTM dashboard</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400&display=swap" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
@@ -13,662 +15,256 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"
     />
     <style>
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        height: 100%;
+      /* Hallmark floor applied by hand to an app screen (sloplint not run). Floating panels kept at the owner's request. */
+      /* critique: one typeface, one deep green, ruled sections instead of boxes. waived: 12, 13 (map tool, not a landing page) */
+      :root {
+        --font: Archivo, "Segoe UI", system-ui, sans-serif;
+        --paper: #fcfbf7; --ink: #15211a; --muted: #55645a; --rule: #dcded3; --tint: #eef1e6;
+        --pine: #153f2a; --on-pine: #fcfbf7; --on-pine-soft: #bcd3c2; --leaf: #2f7d46;
+        --red: #c4362c; --red-tint: #fbeae5; --amber: #c98512; --amber-tint: #fdf1d8; --danger: #a52a22;
+        --aq-1: #25703d; --aq-2: #8a6500; --aq-3: #a8500b; --aq-4: #a52a22; --aq-5: #742474;
+        --selected: #0d5a2c; --white: #ffffff;
+        --shadow: 0 10px 28px rgb(12 34 22 / 0.24);
+        --r: 8px; --r-in: 4px; --gap: 16px; --panel: 384px; --inputs: 308px;
       }
-      #map {
-        position: fixed;
-        inset: 0;
-      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; height: 100%; overflow-x: clip; overflow-y: clip; }
+      body, .leaflet-container, button, input, select { font-family: var(--font); }
+      body { color: var(--ink); font-size: 14px; line-height: 1.45; }
+      h1, h2, h3, h4, h5 { margin: 0; min-width: 0; overflow-wrap: break-word; }
+      :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+      summary { cursor: pointer; color: var(--leaf); font-weight: 600; }
+      #map { position: fixed; inset: 0; }
+      #map.quiet .leaflet-tile-pane { filter: grayscale(0.92) contrast(0.86) brightness(1.08); }
+      noscript { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 24px; background: var(--paper); }
 
-      /* error toast */
-      #toast {
-        position: fixed;
-        top: 16px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: #d63a2f;
-        color: #fff;
-        padding: 10px 16px;
-        border-radius: 8px;
-        font:
-          14px system-ui,
-          sans-serif;
-        z-index: 2000;
-        display: none;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-        max-width: min(560px, 92vw);
-      }
+      /* ---- floating panels ---- */
+      .card { position: fixed; z-index: 1100; display: flex; flex-direction: column; overflow: hidden; background: var(--paper); border: 1px solid var(--pine); border-radius: var(--r); box-shadow: var(--shadow); }
+      .card-head { flex: none; padding: 14px 18px; background: var(--pine); color: var(--on-pine); }
+      #inputs { top: var(--gap); left: var(--gap); width: var(--inputs); max-height: calc(100% - 32px); }
+      .brand h1 { font-size: 22px; font-weight: 800; line-height: 1.15; }
+      .brand p { margin: 3px 0 0; color: var(--on-pine-soft); font-size: 13px; }
+      #panel { top: var(--gap); right: var(--gap); width: var(--panel); max-height: calc(100% - 44px); }
+      .results-title h2 { font-size: 22px; font-weight: 800; }
 
-      /* marker popup */
-      .info {
-        font:
-          13px/1.45 system-ui,
-          sans-serif;
-        min-width: 300px;
-        max-height: 360px;
-        overflow-y: auto;
-      }
-      .info h4 {
-        margin: 0 0 6px;
-        font-size: 14px;
-      }
-      .info h5 {
-        margin: 10px 0 3px;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #5a7a62;
-      }
-      .info table {
-        border-collapse: collapse;
-        width: 100%;
-      }
-      .info td {
-        padding: 2px 0;
-        vertical-align: top;
-      }
-      .info td:first-child {
-        color: #666;
-        padding-right: 10px;
-        white-space: nowrap;
-      }
-      .pill {
-        display: inline-block;
-        padding: 1px 8px;
-        border-radius: 10px;
-        color: #fff;
-        font-weight: 600;
-      }
-      .plist {
-        margin: 6px 0 8px;
-        padding-left: 0;
-        list-style: none;
-      }
-      .plist li {
-        margin-bottom: 4px;
-        display: flex;
-        gap: 6px;
-        align-items: baseline;
-      }
-      .plist .rk {
-        color: #888;
-        min-width: 22px;
-        font-size: 12px;
-      }
-      .plist .sc {
-        margin-left: auto;
-        font-weight: 600;
-        color: #1f7a3d;
-      }
-      .plant-link {
-        color: #1f7a3d;
-        font-weight: 600;
-        text-decoration: none;
-        cursor: pointer;
-      }
-      .plant-link:hover {
-        text-decoration: underline;
-      }
-      .info small {
-        color: #777;
-      }
-      .info .err {
-        color: #b3261e;
-      }
-      .info details {
-        margin: 4px 0;
-      }
-      .info summary {
-        cursor: pointer;
-        color: #1f7a3d;
-        font-weight: 600;
-      }
-      .info .bar {
-        display: inline-block;
-        width: 60px;
-        height: 6px;
-        background: #e6efe8;
-        border-radius: 3px;
-        margin-right: 6px;
-        vertical-align: middle;
-        overflow: hidden;
-      }
-      .info .bar i {
-        display: block;
-        height: 100%;
-        background: #e67e22;
-      }
-      .info .part {
-        border-top: 1px solid #e3e3e3;
-        margin-top: 8px;
-        padding-top: 4px;
-      }
-      /* ---- exposure rows (hoverable) ---- */
-      .info table.exp {
-        border-collapse: separate;
-        border-spacing: 0;
-        margin: 2px 0 4px;
-      }
-      .info table.exp td {
-        padding: 7px 0;
-        vertical-align: middle;
-        border-bottom: 1px solid #eef1ee;
-      }
-      .info table.exp tr:last-child td {
-        border-bottom: 0;
-      }
-      .info table.exp td:first-child {
-        color: #222;
-        padding-right: 8px;
-        white-space: normal;
-      }
-      .exp-name {
-        display: block;
-        font-weight: 600;
-        font-size: 13px;
-        line-height: 1.2;
-      }
-      .exp-chip {
-        display: inline-block;
-        margin-top: 3px;
-        padding: 0 7px;
-        border-radius: 9px;
-        background: #f1f5f2;
-        color: #5a6b60;
-        font-size: 11px;
-        line-height: 17px;
-      }
-      .exp-meter {
-        width: 74px;
-      }
-      .meter {
-        display: block;
-        height: 7px;
-        border-radius: 4px;
-        background: #e9eeea;
-        overflow: hidden;
-      }
-      .meter i {
-        display: block;
-        height: 100%;
-        border-radius: 4px;
-      }
-      .meter .low {
-        background: linear-gradient(90deg, #6cc790, #3fae6e);
-      }
-      .meter .mid {
-        background: linear-gradient(90deg, #f6c05a, #f0a030);
-      }
-      .meter .high {
-        background: linear-gradient(90deg, #f08a5d, #e5484d);
-      }
-      .exp-val {
-        width: 38px;
-        text-align: right;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-        color: #1c2b21;
-      }
-      .exp-go {
-        width: 26px;
-        text-align: right;
-        color: #c9d2cc;
-      }
-      .exp-go svg {
-        width: 15px;
-        height: 15px;
-        display: block;
-        margin-left: auto;
-      }
-      .info tr.hl-row {
-        cursor: pointer;
-        transition: background 0.15s;
-      }
-      .info tr.hl-row td:first-child {
-        transition: box-shadow 0.15s;
-      }
-      .info tr.hl-row:hover td,
-      .info tr.hl-row.pinned td {
-        background: #fff4f3;
-      }
-      .info tr.hl-row:hover td:first-child,
-      .info tr.hl-row.pinned td:first-child {
-        box-shadow: inset 3px 0 0 #ef4444;
-      }
-      .info tr.hl-row:hover .exp-go,
-      .info tr.hl-row.pinned .exp-go {
-        color: #ef4444;
-      }
-      .exp-hint {
-        display: flex;
-        gap: 7px;
-        align-items: flex-start;
-        margin: 6px 0 2px;
-        padding: 7px 9px;
-        border-radius: 8px;
-        background: #f6f8f6;
-        color: #5f6f65;
-        font-size: 11.5px;
-        line-height: 1.4;
-      }
-      .exp-hint i {
-        flex: none;
-        width: 9px;
-        height: 9px;
-        margin-top: 4px;
-        border-radius: 50%;
-        background: #ef4444;
-        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
-      }
+      /* ---- inputs ---- */
+      #ctx { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 14px 18px 18px; }
+      #ctx h2 { margin-bottom: 10px; font-size: 17px; font-weight: 800; }
+      .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; }
+      #ctx label { display: block; color: var(--muted); font-size: 13px; }
+      #ctx select, #ctx input { display: block; width: 100%; height: 38px; margin-top: 4px; padding: 0 8px; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--white); border: 1px solid var(--muted); border-radius: var(--r-in); }
+      #ctx select:hover:enabled, #ctx input:hover { border-color: var(--pine); }
+      #ctx select:active:enabled { background: var(--tint); }
+      #ctx select:disabled { color: var(--muted); background: var(--tint); }
+      #ctx input.bad { border-color: var(--danger); background: var(--red-tint); }
+      #ctx details { margin-top: 13px; }
+      #ctx details .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; margin-top: 11px; }
+      #ctx .hint { display: none; margin-top: 6px; color: var(--danger); font-size: 13px; }
+      #ctx .hint.bad { display: block; }
+      #ctx .status { display: none; margin: 8px 0 0; color: var(--danger); }
 
-      /* ---- red source dots on the map ---- */
-      .src-halo,
-      .src-dot {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: srcPop 0.3s ease-out both;
-      }
-      .src-halo {
-        pointer-events: none;
-        animation-name: srcHalo;
-        animation-duration: 0.7s;
-      }
-      .src-dot {
-        cursor: pointer;
-      }
-      .src-big {
-        filter: drop-shadow(0 1px 2px rgba(120, 20, 20, 0.45));
-      }
-      .exp-total {
-        font-weight: 800;
-      }
-      @keyframes srcPop {
-        from { opacity: 0; transform: scale(0.3); }
-        to { opacity: 1; transform: scale(1); }
-      }
-      @keyframes srcHalo {
-        from { opacity: 0; transform: scale(0.2); }
-        to { opacity: 1; transform: scale(1); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .src-halo, .src-dot { animation: none; }
-      }
-      .leaflet-tooltip.src-tip {
-        background: #1f2a24;
-        color: #fff;
-        border: 0;
-        border-radius: 8px;
-        padding: 6px 10px;
-        font: 12px/1.35 system-ui, sans-serif;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-      }
-      .leaflet-tooltip.src-tip::before {
-        display: none;
-      }
-      .src-tip b {
-        display: block;
-        font-size: 12.5px;
-      }
-      .src-tip span {
-        color: #b9c7be;
-      }
+      /* ---- results ---- */
+      #view { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+      .empty { padding: 22px 18px; }
+      .empty h4 { font-size: 17px; }
+      .empty p { margin: 6px 0 18px; color: var(--muted); }
+      .keys { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; font-size: 13px; }
+      kbd { display: inline-block; padding: 0 6px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: var(--r-in); background: var(--white); color: var(--ink); font: 600 12px/18px var(--font); }
+      .info { padding: 0 18px 20px; }
+      .head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 -18px; padding: 11px 18px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+      .head h4 { font-size: 18px; font-weight: 800; }
+      .del-mark { padding: 5px 11px; border: 1px solid var(--danger); border-radius: var(--r-in); background: var(--paper); color: var(--danger); font-weight: 600; cursor: pointer; }
+      .del-mark:hover { background: var(--red-tint); }
+      .del-mark:active { background: var(--danger); color: var(--white); }
+      .del-mark kbd { margin-left: 6px; }
+      .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 14px; }
+      .stat > span:first-child { display: block; color: var(--muted); font-size: 13px; }
+      .stat > b { display: block; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .lvl { display: inline-block; margin-top: 2px; font-size: 13px; font-weight: 700; }
+      .lv-1 { color: var(--aq-1); } .lv-2 { color: var(--aq-2); } .lv-3 { color: var(--aq-3); } .lv-4 { color: var(--aq-4); } .lv-5 { color: var(--aq-5); }
+      .info h5 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 20px; padding-top: 12px; border-top: 2px solid var(--pine); margin-bottom: 8px; font-size: 16px; font-weight: 800; }
+      .info h5 em { color: var(--muted); font-size: 13px; font-style: normal; font-weight: 400; }
+      .tip { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+      .info .err { color: var(--danger); }
+      .info p { margin: 12px 0 0; }
+      .part-title { display: block; margin-top: 20px; font-size: 18px; }
+      .notice { margin-top: 12px; padding: 8px 11px; border-radius: var(--r-in); background: var(--amber-tint); }
 
-      /* ---- info card (bottom right) ---- */
-      .src-box {
-        min-width: 230px;
-        max-width: 290px;
-        background: rgba(255, 255, 255, 0.97);
-        border: 1px solid #e4e9e5;
-        border-radius: 14px;
-        padding: 12px 14px;
-        font: 12px/1.4 system-ui, sans-serif;
-        color: #26332b;
-        box-shadow: 0 8px 24px rgba(20, 40, 28, 0.2);
-        animation: srcCard 0.2s ease-out both;
-      }
-      @keyframes srcCard {
-        from { opacity: 0; transform: translateY(6px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .sb-head {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: #5a7a62;
-      }
-      .sb-head i {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: #ef4444;
-        border: 2px solid #fff;
-        box-shadow: 0 0 0 1.5px #ef4444, 0 0 0 5px rgba(239, 68, 68, 0.18);
-      }
-      .sb-main {
-        display: flex;
-        align-items: baseline;
-        gap: 7px;
-        margin: 6px 0 2px;
-      }
-      .sb-num {
-        font-size: 28px;
-        font-weight: 800;
-        line-height: 1;
-        color: #1c2b21;
-        font-variant-numeric: tabular-nums;
-      }
-      .sb-sub {
-        color: #66766c;
-      }
-      .sb-cats {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-        margin-top: 9px;
-      }
-      .sb-cats span {
-        padding: 2px 8px;
-        border-radius: 10px;
-        background: #f3f6f4;
-        color: #44554a;
-        font-size: 11px;
-        white-space: nowrap;
-      }
-      .sb-cats b {
-        color: #ef4444;
-        margin-left: 3px;
-      }
-      .sb-foot {
-        margin-top: 9px;
-        padding-top: 7px;
-        border-top: 1px solid #eef1ee;
-        color: #8a998f;
-        font-size: 11px;
-      }
-      .del-mark {
-        cursor: pointer;
-      }
+      table.exp { width: 100%; border-collapse: collapse; }
+      table.exp td { padding: 9px 0; vertical-align: middle; border-bottom: 1px solid var(--rule); }
+      table.exp tr:last-child td { border-bottom: 0; }
+      table.exp td:first-child { padding-left: 8px; padding-right: 8px; }
+      .exp-name { display: block; font-weight: 600; line-height: 1.25; }
+      .exp-total { font-weight: 800; }
+      .exp-chip { display: block; color: var(--muted); font-size: 12px; }
+      .exp-meter { width: 96px; }
+      .meter { display: block; height: 8px; background: var(--tint); overflow: hidden; }
+      .meter i { display: block; height: 100%; }
+      .meter .low { background: var(--leaf); }
+      .meter .mid { background: var(--amber); }
+      .meter .high { background: var(--red); }
+      .exp-val { width: 48px; text-align: right; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .exp-go { width: 34px; padding-right: 8px !important; color: var(--muted); }
+      .exp-go svg { display: block; width: 16px; height: 16px; margin-left: auto; }
+      tr.hl-row { cursor: pointer; }
+      tr.hl-row:hover td, tr.hl-row.pinned td { background: var(--red-tint); }
+      tr.hl-row:active td { background: var(--tint); }
+      tr.hl-row.pinned td:first-child { box-shadow: inset 4px 0 0 var(--red); }
+      tr.hl-row:hover .exp-go, tr.hl-row.pinned .exp-go { color: var(--red); }
+      .soil b { text-transform: capitalize; }
+      .soil span { color: var(--muted); }
 
-      /* planting-context control */
-      #ctx {
-        position: fixed;
-        top: 12px;
-        right: 12px;
-        z-index: 1200;
-        width: 250px;
-        box-sizing: border-box;
-        background: #fff;
-        border-radius: 10px;
-        padding: 8px 12px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-        font:
-          13px/1.4 system-ui,
-          sans-serif;
-        color: #222;
-      }
-      #ctx summary {
-        cursor: pointer;
-        font-weight: 700;
-        color: #1f7a3d;
-      }
-      #ctx label {
-        display: block;
-        margin-top: 7px;
-        color: #5a7a62;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-      #ctx select {
-        display: block;
-        width: 100%;
-        margin-top: 2px;
-        padding: 4px 6px;
-        font:
-          13px system-ui,
-          sans-serif;
-        border: 1px solid #cfd8d1;
-        border-radius: 6px;
-        background: #fff;
-      }
-      #ctx input[type="number"] {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        margin-top: 2px;
-        padding: 4px 6px;
-        font:
-          13px system-ui,
-          sans-serif;
-        border: 1px solid #cfd8d1;
-        border-radius: 6px;
-      }
-      #ctx input[type="number"].bad {
-        border-color: #b3261e;
-        background: #fdecea;
-      }
-      #ctx .hint {
-        margin-top: 2px;
-        font-size: 11px;
-        color: #777;
-      }
-      #ctx .hint.bad {
-        color: #b3261e;
-      }
-      #ctx select:disabled {
-        background: #f2f2f2;
-        color: #888;
-      }
-      #ctx .more {
-        margin-top: 6px;
-      }
-      #ctx .more summary {
-        font-weight: 600;
-        font-size: 12px;
-      }
-      #ctx .note {
-        margin: 8px 0 0;
-        font-size: 11px;
-        color: #777;
-        line-height: 1.4;
-      }
-      #ctx .status {
-        margin: 8px 0 0;
-        font-size: 12px;
-        color: #b3261e;
-        display: none;
-      }
+      .plist { margin: 0; padding: 0; list-style: none; }
+      .plist li { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-bottom: 1px solid var(--rule); cursor: pointer; }
+      .plist li:last-child { border-bottom: 0; }
+      .plist li:hover, .plist li.active { background: var(--tint); }
+      .plist li:active { background: var(--rule); }
+      .plist li.active { box-shadow: inset 4px 0 0 var(--pine); }
+      .plist .rk { flex: none; min-width: 20px; color: var(--muted); font-weight: 700; text-transform: capitalize; }
+      .plist.mix .rk { min-width: 76px; font-weight: 400; }
+      .plist .nm { min-width: 0; }
+      .plist .nm small { display: block; color: var(--muted); font-size: 12.5px; }
+      .plist .sc { margin-left: auto; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .plist li.top { padding-top: 14px; padding-bottom: 14px; }
+      .plist li.top .plant-link { font-size: 19px; font-weight: 800; }
+      .plist li.top .sc { color: var(--leaf); font-size: 24px; }
+      .plist .best { display: block; color: var(--leaf); font-size: 13px; font-weight: 700; }
+      .plant-link { color: var(--ink); font-weight: 600; cursor: pointer; text-decoration: none; }
+      .plant-link:hover { text-decoration: underline; }
+      .info details { margin-top: 13px; }
+      .fine { margin-top: 8px; color: var(--muted); font-size: 13px; }
+      .fine > div { margin-top: 8px; }
+      .fine ul { margin: 4px 0 0; padding-left: 18px; }
 
-      .spin {
-        display: inline-block;
-        width: 12px;
-        height: 12px;
-        margin-right: 6px;
-        vertical-align: -2px;
-        border: 2px solid #cfe3d5;
-        border-top-color: #1f7a3d;
-        border-radius: 50%;
-        animation: spin 0.8s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
+      .spin { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -2px; border: 2px solid var(--rule); border-top-color: var(--leaf); border-radius: 50%; animation: spin 0.8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
 
-      /* plant detail drawer */
-      #drawer {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: min(380px, 100%);
-        background: #fff;
-        z-index: 1500;
-        overflow-y: auto;
-        box-shadow: -4px 0 16px rgba(0, 0, 0, 0.25);
-        transform: translateX(105%);
-        transition: transform 0.25s ease;
-        font:
-          14px/1.5 system-ui,
-          sans-serif;
-        color: #222;
+      #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 2000; display: none; width: max-content; max-width: min(520px, 90%); padding: 11px 16px; border-radius: var(--r-in); background: var(--ink); color: var(--paper); box-shadow: var(--shadow); }
+      #toast.error { background: var(--danger); }
+      #toast button { margin-left: 14px; border: 0; background: none; color: var(--on-pine-soft); font-weight: 800; text-decoration: underline; cursor: pointer; }
+
+      /* ---- map controls ---- */
+      .leaflet-bar, .leaflet-touch .leaflet-bar, .leaflet-touch .leaflet-draw-toolbar.leaflet-bar { border: 1px solid var(--pine); border-radius: var(--r-in); box-shadow: var(--shadow); }
+      .leaflet-top.leaflet-left { left: calc(var(--inputs) + var(--gap) + 2px); top: 6px; }
+      .leaflet-bottom.leaflet-left { left: 6px; }
+      .map-style { padding: 8px 12px; border: 1px solid var(--pine); border-radius: var(--r-in); background: var(--paper); color: var(--ink); font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+      .map-style:hover { background: var(--tint); }
+      .map-style:active { background: var(--pine); color: var(--on-pine); }
+      img.leaflet-marker-icon.is-selected { filter: hue-rotate(-75deg) saturate(1.3) drop-shadow(0 0 5px var(--selected)); }
+
+      /* ---- source highlights ---- */
+      .src-halo, .src-dot { transform-box: fill-box; transform-origin: center; animation: srcPop 0.3s ease-out both; }
+      .src-halo { pointer-events: none; }
+      .src-dot { cursor: pointer; }
+      .src-big { filter: drop-shadow(0 1px 2px rgb(90 15 10 / 0.5)); }
+      @keyframes srcPop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: scale(1); } }
+      .leaflet-tooltip.src-tip { background: var(--ink); color: var(--paper); border: 0; border-radius: var(--r-in); padding: 6px 10px; box-shadow: var(--shadow); }
+      .leaflet-tooltip.src-tip::before { display: none; }
+      .src-tip b { display: block; }
+      .src-tip span { color: var(--on-pine-soft); }
+      .src-box { width: 250px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--pine); border-top: 5px solid var(--red); border-radius: var(--r-in); box-shadow: var(--shadow); }
+      .sb-head { font-size: 14px; font-weight: 700; }
+      .sb-num { margin-right: 6px; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .sb-sub, .sb-foot { color: var(--muted); font-size: 12.5px; }
+      .sb-cats { margin-top: 6px; }
+      .sb-cats div { display: flex; justify-content: space-between; padding: 3px 0; border-top: 1px solid var(--rule); font-size: 13px; }
+      .sb-foot { margin-top: 6px; }
+
+      /* ---- plant details, beside the results ---- */
+      #drawer { position: fixed; z-index: 1500; top: var(--gap); right: calc(var(--panel) + var(--gap) * 2); width: 360px; max-height: calc(100% - 44px); overflow-y: auto; background: var(--paper); border: 1px solid var(--pine); border-radius: var(--r); box-shadow: var(--shadow); visibility: hidden; opacity: 0; transform: translateX(14px); transition: opacity 0.2s, transform 0.2s, visibility 0.2s; }
+      #drawer.open { visibility: visible; opacity: 1; transform: none; }
+      #drawer .close { position: absolute; top: 10px; right: 10px; z-index: 1; width: 34px; height: 34px; border: 1px solid var(--pine); border-radius: var(--r-in); background: var(--paper); color: var(--ink); font-size: 22px; cursor: pointer; }
+      #drawer .close:hover { background: var(--tint); }
+      #drawer .close:active { background: var(--pine); color: var(--on-pine); }
+      #drawer .photo { display: block; width: 100%; height: 200px; object-fit: cover; background: var(--tint); }
+      #drawer .body { padding: 0 20px 22px; }
+      #drawer .hero { margin: 0 -20px; padding: 16px 56px 16px 20px; background: var(--pine); color: var(--on-pine); }
+      #drawer .hero h3 { font-size: 24px; font-weight: 800; line-height: 1.15; }
+      #drawer .sci { font-style: italic; }
+      #drawer .sci, #drawer .meta { color: var(--on-pine-soft); }
+      #drawer .meta { margin-top: 4px; font-size: 13px; }
+      #drawer .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; margin: 6px 0; }
+      #drawer .box { padding: 9px 0; border-bottom: 1px solid var(--rule); overflow-wrap: break-word; }
+      #drawer .box b { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+      #drawer .grid:not(.plain) .box { font-size: 17px; font-weight: 700; }
+      #drawer h5 { margin: 18px 0 4px; padding-top: 12px; border-top: 2px solid var(--pine); font-size: 16px; font-weight: 800; }
+      #drawer ul { margin: 0; padding-left: 18px; }
+      #drawer .warn { margin-top: 14px; padding: 10px 12px; border-radius: var(--r-in); background: var(--amber-tint); }
+      #drawer .nophoto, #drawer .credit { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+      @media (max-width: 1150px) {
+        :root { --inputs: 260px; --panel: 340px; }
+        #drawer { right: auto; left: var(--gap); width: min(360px, calc(100% - var(--panel) - 48px)); }
       }
-      #drawer.open {
-        transform: translateX(0);
+      @media (max-width: 760px) {
+        #inputs { left: 10px; right: 10px; top: 10px; width: auto; max-height: 30%; }
+        .leaflet-top.leaflet-left { left: 0; top: 31%; }
+        .brand, .results-title { display: none; }
+        #panel { top: auto; left: 10px; right: 10px; bottom: 22px; width: auto; max-height: 46%; }
+        #drawer { left: 10px; right: 10px; top: 10px; width: auto; }
+        .src-box, .leaflet-bottom.leaflet-left { display: none !important; }
       }
-      #drawer .close {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        width: 34px;
-        height: 34px;
-        border: 0;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.9);
-        font-size: 22px;
-        cursor: pointer;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-      }
-      #drawer .photo {
-        width: 100%;
-        height: 220px;
-        background: #e6efe8;
-        object-fit: cover;
-        display: block;
-      }
-      #drawer .body {
-        padding: 14px 16px 24px;
-      }
-      #drawer h3 {
-        margin: 0;
-        font-size: 20px;
-      }
-      #drawer .sci {
-        color: #666;
-        font-style: italic;
-        margin-bottom: 4px;
-      }
-      #drawer .meta {
-        color: #777;
-        font-size: 12px;
-        margin-bottom: 6px;
-      }
-      #drawer .grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin: 12px 0;
-      }
-      #drawer .box {
-        background: #f2f7f3;
-        border-radius: 8px;
-        padding: 8px 10px;
-      }
-      #drawer .box b {
-        display: block;
-        font-size: 11px;
-        text-transform: uppercase;
-        color: #5a7a62;
-        letter-spacing: 0.04em;
-      }
-      #drawer h5 {
-        margin: 14px 0 4px;
-        font-size: 14px;
-      }
-      #drawer ul {
-        margin: 0;
-        padding-left: 18px;
-      }
-      #drawer .warn {
-        background: #fff4e5;
-        border-radius: 8px;
-        padding: 8px 10px;
-        margin-top: 12px;
-      }
-      #drawer .nophoto {
-        background: #f2f2f2;
-        color: #777;
-        font-size: 12px;
-        border-radius: 8px;
-        padding: 8px 10px;
-        margin: 0 0 10px;
-      }
-      #drawer .credit {
-        font-size: 11px;
-        color: #888;
-        margin-top: 14px;
-      }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     </style>
   </head>
   <body>
+    <noscript>This map tool needs JavaScript. Turn it on and reload the page.</noscript>
     <div id="map"></div>
-    <div id="toast"></div>
+    <div id="toast" role="status"></div>
 
-    <details id="ctx" open>
-      <summary>Planting context</summary>
-      <label for="ctxSite">Site type</label>
-      <select id="ctxSite" disabled>
-        <option value="">Loading…</option>
-      </select>
-      <label for="ctxGoal">Goal</label>
-      <select id="ctxGoal" disabled>
-        <option value="">Loading…</option>
-      </select>
-      <label for="ctxMin">Minimum score (0 to 1)</label>
-      <input
-        id="ctxMin"
-        type="number"
-        min="0"
-        max="1"
-        step="0.05"
-        value="0.4"
-      />
-      <div class="hint" id="ctxMinHint">
-        Species scoring below this are hidden.
-      </div>
-      <details class="more">
-        <summary>More options</summary>
-        <label for="ctxWater">Water available</label>
-        <select id="ctxWater">
-          <option value="">Not specified</option>
-          <option value="true">Yes</option>
-          <option value="false">No</option>
-        </select>
-        <label for="ctxWires">Overhead wires</label>
-        <select id="ctxWires">
-          <option value="">Not specified</option>
-          <option value="true">Yes</option>
-          <option value="false">No</option>
-        </select>
-        <label for="ctxCanyon">Street canyon</label>
-        <select id="ctxCanyon">
-          <option value="">Not specified</option>
-          <option value="true">Yes</option>
-          <option value="false">No</option>
-        </select>
-      </details>
-      <div class="status" id="ctxStatus"></div>
-      <p class="note">
-        Choose before or after marking the map; changes re-run every selection.
-        Anything left as "Not specified" is not used, and is listed in the
-        results.
-      </p>
-      <p class="note">
-        <b>Two boundaries:</b> this map only accepts selections inside the
-        approximate Ring Road outline (red). The server checks them against the
-        Kathmandu Valley boundary, which is a different, larger shape.
-      </p>
-    </details>
+    <aside id="inputs" class="card">
+      <header class="brand card-head">
+        <h1>GreenPrint KTM</h1>
+        <p>Planting recommendations for Kathmandu</p>
+      </header>
+      <section id="ctx" aria-label="Planting settings">
+        <h2>Your inputs</h2>
+        <div class="fields">
+          <label>Site type
+            <select id="ctxSite" disabled><option value="">Loading…</option></select>
+          </label>
+          <label>Goal
+            <select id="ctxGoal" disabled><option value="">Loading…</option></select>
+          </label>
+        </div>
+        <details>
+          <summary>More options</summary>
+          <div class="fields">
+            <label title="Species scoring below this are hidden">Minimum score (0–1)
+              <input id="ctxMin" type="number" min="0" max="1" step="0.05" value="0.4" />
+            </label>
+            <label>Water available
+              <select id="ctxWater">
+                <option value="">Not specified</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </label>
+            <label>Overhead wires
+              <select id="ctxWires">
+                <option value="">Not specified</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </label>
+            <label>Street canyon
+              <select id="ctxCanyon">
+                <option value="">Not specified</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </label>
+          </div>
+        </details>
+        <div class="hint" id="ctxMinHint">Minimum score must be between 0 and 1.</div>
+        <div class="status" id="ctxStatus"></div>
+      </section>
+    </aside>
+
+    <aside id="panel" class="card">
+      <div class="results-title card-head"><h2>Results</h2></div>
+      <div id="view"></div>
+    </aside>
 
     <aside id="drawer">
       <button class="close" id="drawerClose" aria-label="Close">&times;</button>
@@ -679,7 +275,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
     <script>
-      var map = L.map("map").setView([27.7172, 85.324], 13);
+      function token(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+      var map = L.map("map", { zoomSnap: 0.5 }).setView([27.7172, 85.324], 13);
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
@@ -898,12 +497,17 @@
       ];
 
       var boundary = L.polygon(RING_ROAD, {
-        color: "#d63a2f",
-        weight: 2,
-        fillOpacity: 0.03,
+        color: token("--red"),
+        weight: 2.5,
+        opacity: 0.9,
+        fill: false,
         interactive: false,
       }).addTo(map);
-      map.fitBounds(boundary.getBounds());
+      var wide = window.innerWidth > 760; // keep the study area clear of the floating cards
+      map.fitBounds(boundary.getBounds(), {
+        paddingTopLeft: wide ? [window.innerWidth > 1150 ? 380 : 330, 16] : [50, 200],
+        paddingBottomRight: wide ? [window.innerWidth > 1150 ? 410 : 366, 16] : [10, 120],
+      });
 
       function insidePoly(pt, poly) {
         // ray casting
@@ -923,8 +527,21 @@
 
       var toastTimer;
       function showError(msg, ms) {
+        toast(msg, ms, true);
+      }
+      function toast(msg, ms, isError, action, onAction) {
         var t = document.getElementById("toast");
         t.textContent = msg;
+        t.className = isError ? "error" : "";
+        if (action) {
+          var btn = document.createElement("button");
+          btn.textContent = action;
+          btn.onclick = function () {
+            t.style.display = "none";
+            onAction();
+          };
+          t.appendChild(btn);
+        }
         t.style.display = "block";
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
@@ -1009,42 +626,33 @@
           });
       }
 
-      function level(pm) {
-        if (pm <= 12) return { t: "Good", color: "#2e9e4f" };
-        if (pm <= 35.4) return { t: "Moderate", color: "#d4a20a" };
+      function airLevel(pm) {
+        if (pm <= 12) return { t: "Good", cls: "lv-1" };
+        if (pm <= 35.4) return { t: "Moderate", cls: "lv-2" };
         if (pm <= 55.4)
-          return { t: "Unhealthy (sensitive)", color: "#e67e22" };
-        if (pm <= 150.4) return { t: "Unhealthy", color: "#d63a2f" };
-        return { t: "Very unhealthy", color: "#8e2a8e" };
+          return { t: "Unhealthy (sensitive)", cls: "lv-3" };
+        if (pm <= 150.4) return { t: "Unhealthy", cls: "lv-4" };
+        return { t: "Very unhealthy", cls: "lv-5" };
+      }
+
+      function stat(name, value, extra) {
+        return '<div class="stat"><span>' + name + "</span><b>" + value + "</b>" + (extra || "") + "</div>";
       }
 
       function airHtml(d) {
-        var h = "<h5>Air quality now</h5>";
+        var h = '<h5>Air quality now<em class="tip" title="Open-Meteo model estimate (not a ground sensor), averaged over sample points in your selection.">Model estimate</em></h5>';
         var aq = d.aq;
         if (!aq || aq.status === "loading")
-          return (
-            h + '<p><span class="spin"></span>Loading air quality…</p>'
-          );
+          return h + '<div><span class="spin"></span>Loading…</div>';
         if (aq.status === "error")
-          return (
-            h +
-            '<p class="err"><small>Could not load air-quality data.</small></p>'
-          );
-        var lv = level(aq.pm25);
+          return h + '<div class="err">Could not load air-quality data.</div>';
+        var lv = airLevel(aq.pm25);
         return (
           h +
-          "<table><tr><td>PM2.5</td><td>" +
-          aq.pm25.toFixed(1) +
-          " µg/m³ " +
-          '<span class="pill" style="background:' +
-          lv.color +
-          '">' +
-          lv.t +
-          "</span></td></tr>" +
-          "<tr><td>PM10</td><td>" +
-          aq.pm10.toFixed(1) +
-          " µg/m³</td></tr></table>" +
-          "<small>Open-Meteo model estimate (not a ground sensor), averaged over sample points in your selection.</small>"
+          '<div class="stats">' +
+          stat("PM2.5", aq.pm25.toFixed(1) + " µg/m³", '<br><span class="lvl ' + lv.cls + '">' + lv.t + "</span>") +
+          stat("PM10", aq.pm10.toFixed(1) + " µg/m³") +
+          "</div>"
         );
       }
 
@@ -1059,8 +667,7 @@
             d.aq = { status: "error" };
           })
           .then(function () {
-            if (layer.data === d && drawn.hasLayer(layer))
-              renderPopup(layer, false);
+            if (layer.data === d) renderPanel(layer);
           });
       }
 
@@ -1201,14 +808,14 @@
             q.forEach(function (l) {
               if (!l.data || !drawn.hasLayer(l)) return;
               if (optionsReady) {
-                analyzeLayer(l, false);
+                analyzeLayer(l);
               } else {
                 l.data.waiting = false;
                 l.data.loaded = true;
                 l.data.error =
                   "Could not load planting options from the server: " +
                   optionsError;
-                renderPopup(l, false);
+                renderPanel(l);
               }
             });
           });
@@ -1228,12 +835,8 @@
         document.getElementById("ctxMin").classList.toggle("bad", !ok);
         var hint = document.getElementById("ctxMinHint");
         hint.classList.toggle("bad", !ok);
-        hint.textContent = ok
-          ? "Species scoring below this are hidden." +
-            (serverMinDefault != null
-              ? " Server default: " + serverMinDefault + "."
-              : "")
-          : "Enter a number between 0 and 1.";
+        var input = document.getElementById("ctxMin");
+        input.title = serverMinDefault != null ? "Server default: " + serverMinDefault : "";
         return ok;
       }
 
@@ -1254,16 +857,8 @@
       }
 
       // ================= 4. MARKERS + DRAWN SHAPES (shared popup) =================
-      var activeLayer = null; // layer whose popup is open
+      var activeLayer = null; // the selected shape (its results fill the side panel)
       var drawing = false; // true while a draw / edit / delete tool is active
-
-      function barHtml(v) {
-        return (
-          '<span class="bar"><i style="width:' +
-          Math.round(Math.max(0, Math.min(1, v || 0)) * 100) +
-          '%"></i></span>'
-        );
-      }
 
       function recItem(d, rec) {
         // register a recommendation for the drawer, return its index
@@ -1273,16 +868,17 @@
 
       function recLine(d, rec) {
         var k = recItem(d, rec);
+        var top = rec.rank === 1;
         return (
-          '<li><span class="rk">#' +
+          '<li' + (top ? ' class="top"' : "") + '><span class="rk">' +
           esc(rec.rank) +
-          '</span><span><a class="plant-link" data-k="' +
+          '</span><span class="nm"><a class="plant-link" tabindex="0" data-k="' +
           k +
           '">' +
           esc(rec.common_name || rec.scientific_name) +
-          "</a> <small><i>" +
+          "</a>" + (top ? '<span class="best">Best match for this site</span>' : "") + "<small><i>" +
           esc(rec.scientific_name) +
-          "</i> · " +
+          "</i>, " +
           esc(rec.growth_form) +
           '</small></span><span class="sc">' +
           num(rec.score, 2) +
@@ -1306,7 +902,7 @@
         var s = res.sources && res.sources[kind];
         var can = s && s.points && s.points.length;
         var attrs = can
-          ? ' class="hl-row" data-src="' + kind + '" data-part="' + (res.component || 0) + '"'
+          ? ' class="hl-row" tabindex="0" data-src="' + kind + '" data-part="' + (res.component || 0) + '"'
           : "";
         var chip = s ? '<span class="exp-chip">' + esc(s.total_in_range) + " in range</span>" : "";
         var cells =
@@ -1337,41 +933,32 @@
 
       function partHtml(d, res, multi) {
         var h = '<div class="part">';
-        if (multi) h += "<b>Part " + ((res.component || 0) + 1) + "</b>";
-        (res.warnings || []).forEach(function (w) {
-          h += "<div><small>" + esc(w) + "</small></div>";
-        });
+        if (multi) h += '<b class="part-title">Part ' + ((res.component || 0) + 1) + "</b>";
+        var notes = (res.warnings || []).map(esc);
         if (res.error)
           return h + '<p class="err">' + esc(res.error) + "</p></div>";
         if (!res.site)
-          return (
-            h +
-            '<p class="err">The server returned no site analysis for this part.</p></div>'
-          );
+          return h + '<p class="err">The server returned no site analysis for this part.</p></div>';
 
         var site = res.site,
           sc = site.scores || {},
           b = site.boundary || {};
         if (b.status === "partial")
-          h +=
-            "<div><small>" +
-            esc(b.message) +
-            " Only that part is scored.</small></div>";
+          h += '<div class="notice">' + esc(b.message) + " Only that part is scored.</div>";
 
+        var about =
+          "Model scores, not measurements. 0 to 1 against the whole valley: 1 means at or above the valley's " +
+          "95th-percentile modelled exposure. Modelled from industry and road data.";
         h +=
-          "<h5>Modelled exposure (not measured PM2.5)</h5>" +
+          '<h5>Modelled exposure<em class="tip" title="' + esc(about) + '">Not measured</em></h5>' +
           '<table class="exp">' +
           srcRow(res, "industrial", "Industrial", sc.industrial) +
           srcRow(res, "traffic", "Traffic", sc.traffic) +
           srcRow(res, "combined", "Combined load", sc.pollution_load).replace("exp-name", "exp-name exp-total") +
           srcRow(res, "receptor", "Sensitive places", sc.receptor == null ? null : sc.receptor) +
-          "</table>" +
-          '<div class="exp-hint"><i></i><span>Hover a row to see those places on the map as red dots. Click to keep them showing.</span></div>' +
-          "<small>Model scores, not measurements. 0 to 1 against the whole valley: 1 means at or above the valley's " +
-          "95th-percentile modelled exposure. Modelled from industry and road data.</small>";
+          "</table>";
         h += sourceNote(res);
 
-        h += "<h5>Soil</h5>";
         if (site.soil) {
           var sh = site.soil.shares || {};
           var shares = Object.keys(sh)
@@ -1380,157 +967,188 @@
             })
             .join(", ");
           h +=
-            "<div>Dominant: <b>" +
-            esc(site.soil.dominant) +
-            "</b><br><small>" +
-            shares +
-            (shares ? "<br>" : "") +
-            esc(site.soil.source) +
-            "</small></div>";
+            '<h5>Soil</h5><div class="soil"><b>' + esc(site.soil.dominant) + "</b>" +
+            (shares ? " <span>(" + shares + ")</span>" : "") + "</div>";
         } else {
-          h += "<div><small>No soil data available.</small></div>";
+          h += '<h5>Soil</h5><div class="soil"><span>No soil data available.</span></div>';
         }
-        h +=
-          "<div><small>Analysed area " +
-          fmtArea(site.area_m2) +
-          ", narrowest width about " +
-          num(site.min_width_m, 0) +
-          " m" +
-          (site.site_type ? " · site type " + esc(label(site.site_type)) : "") +
-          " · goal " +
-          esc(label(site.goal)) +
-          "</small></div>";
 
         var recs = res.recommendations || [],
           f = res.filter || {};
         var minShown = f.min_score != null ? f.min_score : d.minScore;
-        h += "<h5>Recommended plants (" + recs.length + ")</h5>";
+        h += "<h5>Recommended plants<em>" + recs.length + " scoring " + num(minShown, 2) + "+</em></h5>";
         if (!recs.length) {
           h +=
-            "<div><small>No species scored at least " +
+            "<div>No species scored at least " +
             num(minShown, 2) +
             " for this site" +
             (f.eligible
-              ? " (" +
-                esc(f.eligible) +
-                " passed the engine's filters, but none reached that score)"
+              ? " (" + esc(f.eligible) + " passed the engine's filters, but none reached that score)"
               : " (no species passed the engine's filters for this site)") +
-            ". Try lowering the minimum score or changing the site type or goal.</small></div>";
+            ". Try lowering the minimum score or changing the site type or goal.</div>";
         } else {
-          h +=
-            "<small>Engine score 0 to 1, best first. Showing species scoring at least " +
-            num(minShown, 2) +
-            '. These are model scores, not measured outcomes. Tap a plant for details.</small><ul class="plist">' +
-            recs
-              .slice(0, 10)
-              .map(function (r) {
-                return recLine(d, r);
-              })
-              .join("") +
-            "</ul>";
-          if (recs.length > 10) {
+          var list = function (items) {
+            return '<ul class="plist">' + items.map(function (r) { return recLine(d, r); }).join("") + "</ul>";
+          };
+          h += list(recs.slice(0, 5));
+          if (recs.length > 5)
             h +=
-              "<details><summary>Show " +
-              (recs.length - 10) +
-              ' more</summary><ul class="plist">' +
-              recs
-                .slice(10)
-                .map(function (r) {
-                  return recLine(d, r);
-                })
-                .join("") +
-              "</ul></details>";
-          }
+              '<details data-key="more' + (res.component || 0) + '"><summary>Show ' + (recs.length - 5) + " more</summary>" +
+              list(recs.slice(5)) + "</details>";
         }
 
         if ((res.palette || []).length) {
           h +=
-            '<h5>Suggested mix</h5><ul class="plist">' +
+            '<details data-key="mix' + (res.component || 0) + '"><summary>Suggested mix</summary><ul class="plist mix">' +
             res.palette
               .map(function (p) {
                 var k = recItem(d, p);
                 return (
-                  '<li><span class="rk">' +
-                  esc(p.layer) +
-                  '</span><span><a class="plant-link" data-k="' +
-                  k +
-                  '">' +
+                  '<li><span class="rk">' + esc(p.layer) +
+                  '</span><span class="nm"><a class="plant-link" tabindex="0" data-k="' + k + '">' +
                   esc(p.common_name || p.scientific_name) +
-                  '</a></span><span class="sc">' +
-                  num(p.score, 2) +
-                  "</span></li>"
+                  '</a></span><span class="sc">' + num(p.score, 2) + "</span></li>"
                 );
               })
               .join("") +
-            "</ul>";
+            "</ul></details>";
         }
 
-        if ((res.inputs_missing || []).length) {
-          h +=
-            "<div><small><b>Not provided / not available:</b> " +
-            res.inputs_missing.map(esc).join(", ") +
-            "</small></div>";
-        }
-        if (res.template) {
-          h +=
-            "<details><summary>Planting template: " +
-            esc(res.template.title) +
-            "</summary><small>" +
+        // everything secondary lives here, collapsed
+        var fine = "";
+        notes.forEach(function (n) { fine += "<div>" + n + "</div>"; });
+        fine +=
+          "<div>Analysed area " + fmtArea(site.area_m2) + ", narrowest width about " + num(site.min_width_m, 0) + " m" +
+          (site.site_type ? ". Site type: " + esc(label(site.site_type)) : "") +
+          ". Goal: " + esc(label(site.goal)) + ".</div>";
+        fine += "<div>" + esc(about) + "</div>";
+        fine += "<div>Plant scores come from the engine and are not measured outcomes.</div>";
+        if (site.soil && site.soil.source) fine += "<div>Soil source: " + esc(site.soil.source) + "</div>";
+        if ((res.inputs_missing || []).length)
+          fine += "<div><b>Not provided / not available:</b> " + res.inputs_missing.map(esc).join(", ") + "</div>";
+        if (res.template)
+          fine +=
+            "<div><b>Planting template: " + esc(res.template.title) + "</b><br>" +
             (res.template.status ? esc(res.template.status) + "<br>" : "") +
-            (res.template.cautions || [])
-              .map(function (c) {
-                return "&bull; " + esc(c);
-              })
-              .join("<br>") +
-            "</small></details>";
-        }
-        if (res.note)
-          h += "<div><small><i>" + esc(res.note) + "</i></small></div>";
+            "<ul>" + (res.template.cautions || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
+            "</div>";
+        if (res.note) fine += "<div><i>" + esc(res.note) + "</i></div>";
+        h +=
+          '<details data-key="fine' + (res.component || 0) + '"><summary>Analysis notes' +
+          (notes.length ? " (" + notes.length + (notes.length > 1 ? " warnings)" : " warning)") : "") +
+          '</summary><div class="fine">' + fine + "</div></details>";
         return h + "</div>";
       }
 
-      function popupHtml(layer) {
+      function panelHtml(layer) {
         var d = layer.data;
         d.items = [];
         var html =
-          '<div class="info"><h4>' +
-          esc(d.title) +
-          "</h4><table>" +
-          d.rows +
-          "</table>";
+          '<div class="info"><div class="head"><h4>' + esc(d.title) +
+          '</h4><button class="del-mark" title="Delete this selection">Delete<kbd>Del</kbd></button></div>' +
+          '<div class="stats">' + d.rows + "</div>";
         html += airHtml(d);
         if (!d.loaded) {
           html +=
             '<p><span class="spin"></span>' +
-            (d.waiting
-              ? "Loading planting options from the server…"
-              : "Analysing with the GreenPrint engine…") +
+            (d.waiting ? "Loading planting options…" : "Analysing…") +
             "</p>";
         } else if (d.error) {
-          html +=
-            '<p class="err">Recommendations unavailable: ' +
-            esc(d.error) +
-            "</p>";
+          html += '<p class="err">Recommendations unavailable: ' + esc(d.error) + "</p>";
         } else {
           d.results.forEach(function (res) {
             html += partHtml(d, res, d.results.length > 1);
           });
         }
-        return html + '<button class="del-mark">Delete</button></div>';
+        return html + "</div>";
       }
 
-      function renderPopup(layer, open) {
+      var EMPTY_HTML =
+        '<div class="empty"><h4>Select a place to analyse</h4>' +
+        "<p>Draw an area with the tools on the map, or click the map to drop a pin. Selections must be inside the red Ring Road line.</p>" +
+        '<div class="keys">' +
+        "<span><kbd>Del</kbd></span><span>Delete the selection</span>" +
+        "<span><kbd>Ctrl</kbd> <kbd>Z</kbd></span><span>Bring it back</span>" +
+        "<span><kbd>Esc</kbd></span><span>Deselect or cancel drawing</span>" +
+        "</div></div>";
+
+      var view = document.getElementById("view");
+      var shownLayer = null; // what the panel currently displays
+
+      // redraws the panel if `layer` is the selected one; other shapes just keep their data
+      function renderPanel(layer) {
+        if (layer !== activeLayer) return;
+        var same = shownLayer === layer;
+        var scroll = view.scrollTop;
+        var open = {};
+        if (same)
+          view.querySelectorAll("details[open]").forEach(function (el) {
+            open[el.getAttribute("data-key")] = true;
+          });
         clearSources();
-        if (!layer.getPopup()) layer.bindPopup("", { maxWidth: 340 });
-        layer.setPopupContent(popupHtml(layer));
-        if (open) {
-          layer.openPopup();
-          activeLayer = layer;
+        view.innerHTML = layer ? panelHtml(layer) : EMPTY_HTML;
+        view.querySelectorAll("details").forEach(function (el) {
+          if (open[el.getAttribute("data-key")]) el.open = true;
+        });
+        view.scrollTop = same ? scroll : 0;
+        shownLayer = layer;
+        if (layer && srcPinned) {
+          var row = view.querySelector(
+            'tr[data-part="' + srcPinned.comp + '"][data-src="' + srcPinned.kind + '"]',
+          );
+          if (row) {
+            row.classList.add("pinned");
+            showSources(srcPinned.comp, srcPinned.kind);
+          }
         }
       }
 
+      // ---- selection ----
+      var BASE_STYLE = { color: token("--leaf"), opacity: 0.9, weight: 2, fillOpacity: 0.08, dashArray: null };
+      var SELECTED_STYLE = { color: token("--selected"), opacity: 1, weight: 3.5, fillOpacity: 0.16, dashArray: null };
+
+      function paint(layer, on) {
+        if (layer.setStyle) layer.setStyle(on ? SELECTED_STYLE : BASE_STYLE);
+        else if (layer._icon) L.DomUtil[on ? "addClass" : "removeClass"](layer._icon, "is-selected");
+      }
+
+      function select(layer) {
+        if (activeLayer && activeLayer !== layer) {
+          paint(activeLayer, false);
+          srcPinned = null;
+          closeDrawer();
+        }
+        if (!layer) srcPinned = null;
+        activeLayer = layer;
+        if (layer) {
+          paint(layer, true);
+          if (layer.bringToFront) layer.bringToFront();
+        }
+        renderPanel(layer);
+      }
+
+      var trash = []; // deleted shapes, newest last (for undo)
+      function removeSelected() {
+        var layer = activeLayer;
+        if (!layer) return;
+        paint(layer, false);
+        drawn.removeLayer(layer);
+        trash.push(layer);
+        closeDrawer();
+        select(null);
+        toast("Selection deleted", 5000, false, "Undo", undoDelete);
+      }
+      function undoDelete() {
+        var layer = trash.pop();
+        if (!layer) return;
+        document.getElementById("toast").style.display = "none";
+        drawn.addLayer(layer);
+        select(layer);
+        analyzeLayer(layer); // settings may have changed while it was gone
+      }
+
       // POST /api/recommend: send the layer's geometry + the chosen context, then show the answer
-      function analyzeLayer(layer, open) {
+      function analyzeLayer(layer) {
         var d = layer.data,
           ticket = ++d.ticket;
         if (!d.aq) fetchAir(layer); // air quality is fetched once per shape (not on context changes)
@@ -1543,7 +1161,7 @@
         if (!optionsReady) {
           d.waiting = true;
           if (waiting.indexOf(layer) < 0) waiting.push(layer);
-          renderPopup(layer, open);
+          renderPanel(layer);
           loadOptions();
           return;
         }
@@ -1552,11 +1170,11 @@
         if (ms === null) {
           d.loaded = true;
           d.error = "The minimum score must be a number between 0 and 1.";
-          renderPopup(layer, open);
+          renderPanel(layer);
           return;
         }
 
-        renderPopup(layer, open);
+        renderPanel(layer);
         d.minScore = ms;
         var body = settings();
         body.geometry = d.geometry;
@@ -1568,7 +1186,7 @@
             if (!j || !Array.isArray(j.results) || !j.results.length) {
               d.loaded = true;
               d.error = "The server returned no results for this selection.";
-              renderPopup(layer, false);
+              renderPanel(layer);
               return;
             }
             d.results = j.results;
@@ -1576,14 +1194,14 @@
             d.results.forEach(function (r) {
               if (r.error) showError(r.error, 6000);
             });
-            renderPopup(layer, false);
+            renderPanel(layer);
           })
           .catch(function (e) {
             if (ticket !== d.ticket) return;
             d.error = e.message;
             d.loaded = true;
             showError(e.message, 7000);
-            renderPopup(layer, false);
+            renderPanel(layer);
           });
       }
 
@@ -1632,13 +1250,7 @@
         if (k === "marker") {
           c = layer.getLatLng();
           title = "Marked location";
-          rows =
-            "<tr><td>Latitude</td><td>" +
-            c.lat.toFixed(5) +
-            "</td></tr>" +
-            "<tr><td>Longitude</td><td>" +
-            c.lng.toFixed(5) +
-            "</td></tr>";
+          rows = stat("Latitude", c.lat.toFixed(5)) + stat("Longitude", c.lng.toFixed(5));
           check = [c];
           air = [c];
           geometry = { type: "Point", coordinates: [c.lng, c.lat] };
@@ -1659,18 +1271,9 @@
           geometry = { type: "Polygon", coordinates: [ringCoords(verts)] };
           title = "Selected circle";
           rows =
-            "<tr><td>Radius</td><td>" +
-            fmtLen(r) +
-            "</td></tr>" +
-            "<tr><td>Size</td><td>" +
-            fmtArea(Math.PI * r * r) +
-            "</td></tr>" +
-            "<tr><td>Centre</td><td>" +
-            c.lat.toFixed(4) +
-            ", " +
-            c.lng.toFixed(4) +
-            "</td></tr>" +
-            "<tr><td>Analysed as</td><td>24-sided polygon</td></tr>";
+            stat("Radius", fmtLen(r)) +
+            stat("Size", fmtArea(Math.PI * r * r)) +
+            stat("Centre", c.lat.toFixed(4) + ", " + c.lng.toFixed(4));
         } else {
           // rectangle or polygon
           var ring = layer.getLatLngs()[0];
@@ -1681,14 +1284,8 @@
           geometry = { type: "Polygon", coordinates: [ringCoords(ring)] };
           title = k === "rectangle" ? "Selected area" : "Selected polygon";
           rows =
-            "<tr><td>Size</td><td>" +
-            fmtArea(L.GeometryUtil.geodesicArea(ring)) +
-            "</td></tr>" +
-            "<tr><td>Centre</td><td>" +
-            c.lat.toFixed(4) +
-            ", " +
-            c.lng.toFixed(4) +
-            "</td></tr>";
+            stat("Size", fmtArea(L.GeometryUtil.geodesicArea(ring))) +
+            stat("Centre", c.lat.toFixed(4) + ", " + c.lng.toFixed(4));
         }
         return {
           title: title,
@@ -1708,6 +1305,7 @@
         });
         if (!ok) {
           drawn.removeLayer(layer);
+          if (layer === activeLayer) select(null);
           showError(
             d.kind === "marker"
               ? "Please choose a location inside the Ring Road outline shown on the map."
@@ -1730,42 +1328,76 @@
           minScore: null,
           ticket: prev ? prev.ticket : 0,
         };
-        analyzeLayer(layer, true);
+        if (!layer.selectable) {
+          layer.selectable = true;
+          layer.on("click", function () {
+            if (drawing) return;
+            // let go of any form field, so Del acts on the shape just clicked
+            if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+            select(layer);
+          });
+        }
+        select(layer);
+        analyzeLayer(layer);
       }
 
-      // ---- click on the map = quick marker ----
+      // ---- click on empty map: deselect first; with nothing selected, drop a pin ----
       map.on("click", function (e) {
         if (drawing) return; // ignore clicks while drawing / editing
+        if (activeLayer) {
+          select(null);
+          return;
+        }
         var m = L.marker(e.latlng);
         drawn.addLayer(m);
         setupLayer(m);
       });
 
-      // ---- drawing toolbar (polygon, rectangle, circle, marker, edit, delete) ----
-      var shape = { color: "#1f9d55", weight: 2, bubblingMouseEvents: false };
+      // ---- drawing toolbar (polygon, rectangle, circle, marker, edit) ----
+      var shape = { color: token("--leaf"), weight: 2, fillOpacity: 0.08, bubblingMouseEvents: false };
 
-      map.addControl(
-        new L.Control.Draw({
-          draw: {
-            polyline: false,
-            polygon: { allowIntersection: false, shapeOptions: shape },
-            rectangle: { shapeOptions: shape },
-            circle: { shapeOptions: shape },
-            marker: true,
-            circlemarker: false,
-          },
-          edit: { featureGroup: drawn },
-        }),
-      );
+      var drawControl = new L.Control.Draw({
+        draw: {
+          polyline: false,
+          polygon: { allowIntersection: false, shapeOptions: shape },
+          // showArea off: Leaflet.draw 1.0.4 throws "type is not defined" while measuring rectangles
+          rectangle: { shapeOptions: shape, showArea: false },
+          circle: { shapeOptions: shape },
+          marker: true,
+          circlemarker: false,
+        },
+        // deleting is done with the Del key or the panel button
+        edit: { featureGroup: drawn, remove: false },
+      });
+      map.addControl(drawControl);
+
+      var styleControl = L.control({ position: "bottomleft" });
+      styleControl.onAdd = function () {
+        var btn = L.DomUtil.create("button", "map-style");
+        btn.textContent = "Simple map";
+        L.DomEvent.disableClickPropagation(btn);
+        btn.onclick = function () {
+          var quiet = map.getContainer().classList.toggle("quiet");
+          btn.textContent = quiet ? "Detailed map" : "Simple map";
+        };
+        return btn;
+      };
+      styleControl.addTo(map);
 
       // pause the "click = marker" behaviour while a tool is active
-      ["DRAWSTART", "EDITSTART", "DELETESTART"].forEach(function (n) {
-        map.on(L.Draw.Event[n], function () {
-          drawing = true;
-        });
+      var drawingPolygon = false;
+      map.on(L.Draw.Event.DRAWSTART, function (e) {
+        drawing = true;
+        drawingPolygon = e.layerType === "polygon";
+        select(null);
       });
-      ["DRAWSTOP", "EDITSTOP", "DELETESTOP"].forEach(function (n) {
-        map.on(L.Draw.Event[n], function () {
+      map.on(L.Draw.Event.EDITSTART, function () {
+        drawing = true;
+        select(null);
+      });
+      [L.Draw.Event.DRAWSTOP, L.Draw.Event.EDITSTOP].forEach(function (n) {
+        map.on(n, function () {
+          drawingPolygon = false;
           setTimeout(function () {
             drawing = false;
           }, 150);
@@ -1782,18 +1414,46 @@
         e.layers.eachLayer(setupLayer);
       });
 
-      map.on(L.Draw.Event.DELETED, function () {
-        closeDrawer();
-      });
+      // ---- keyboard shortcuts ----
+      document.addEventListener("keydown", function (e) {
+        var t = e.target;
+        var typing = t && (/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable);
 
-      map.on("popupopen", function (e) {
-        activeLayer = e.popup._source;
+        if (e.key === "Escape") {
+          if (typing) t.blur();
+          else if (drawer.classList.contains("open")) closeDrawer();
+          else if (!drawing) select(null); // Leaflet.draw cancels drawing on Esc by itself
+          return;
+        }
+        if (typing) return; // never delete a shape while someone is editing a field
+
+        if (e.key === "Delete" || e.key === "Backspace") {
+          if (drawingPolygon) {
+            // while drawing a polygon: step back one corner
+            e.preventDefault();
+            var mode = drawControl._toolbars.draw._activeMode;
+            if (mode && mode.handler._markers && mode.handler._markers.length > 1)
+              mode.handler.deleteLastVertex();
+          } else if (!drawing && activeLayer && !e.repeat) {
+            e.preventDefault();
+            removeSelected();
+          }
+        } else if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z") {
+          if (!drawing && trash.length) {
+            e.preventDefault();
+            undoDelete();
+          }
+        } else if ((e.key === "Enter" || e.key === " ") && t.matches && t.matches(".plant-link, tr.hl-row")) {
+          e.preventDefault();
+          t.click();
+        }
       });
 
       // ================= SOURCE HIGHLIGHTS (red dots) =================
       // Hover the Industrial / Traffic / Sensitive places row in the popup and the places that feed
       // that score light up as red dots. Click the row to keep them showing. The points come from
       // "sources" in the /api/recommend answer.
+      map.createPane("sources").style.zIndex = 450; // always above the drawn shapes
       var srcLayer = L.layerGroup().addTo(map);
       var srcPinned = null; // {comp, kind} while the user has clicked a row
       var SRC_TEXT = {
@@ -1801,7 +1461,7 @@
         traffic: "Busy-road points",
         receptor: "Schools, hospitals and similar places",
       };
-      var srcBox = L.control({ position: "bottomright" });
+      var srcBox = L.control({ position: "bottomleft" });
       srcBox.onAdd = function () {
         this._div = L.DomUtil.create("div", "src-box");
         this._div.style.display = "none";
@@ -1825,25 +1485,23 @@
         s.points.forEach(function (p) {
           counts[p.category] = (counts[p.category] || 0) + 1;
         });
-        var chips = Object.keys(counts)
+        var cats = Object.keys(counts)
           .sort(function (a, b) {
             return counts[b] - counts[a];
           })
-          .slice(0, 5)
+          .slice(0, 3)
           .map(function (c) {
-            return "<span>" + esc(cap(c)) + "<b>" + counts[c] + "</b></span>";
+            return "<div><span>" + esc(cap(c)) + "</span><b>" + counts[c] + "</b></div>";
           })
           .join("");
         return (
-          '<div class="sb-head"><i></i>' + SRC_TEXT[kind] + "</div>" +
-          '<div class="sb-main"><span class="sb-num">' + esc(s.total_in_range) + "</span>" +
-          '<span class="sb-sub">within ' + Math.round(s.cutoff_m).toLocaleString() + " m of this site</span></div>" +
-          (chips ? '<div class="sb-cats">' + chips + "</div>" : "") +
-          '<div class="sb-foot">' +
+          '<div class="sb-head">' + SRC_TEXT[kind] + "</div>" +
+          '<div><span class="sb-num">' + esc(s.total_in_range) + "</span>" +
+          '<span class="sb-sub">within ' + Math.round(s.cutoff_m).toLocaleString() + " m</span></div>" +
+          (cats ? '<div class="sb-cats">' + cats + "</div>" : "") +
           (s.shown < s.total_in_range
-            ? "Showing the strongest " + esc(s.shown) + ". "
-            : "") +
-          "Hover a dot for details.</div>"
+            ? '<div class="sb-foot">Map and breakdown cover the strongest ' + esc(s.shown) + ".</div>"
+            : "")
         );
       }
 
@@ -1859,7 +1517,7 @@
         var s = res && res.sources && res.sources[kind];
         if (!s || !s.points || !s.points.length) return;
         var road = kind === "traffic";
-        var r = road ? 4.5 : 8;
+        var r = road ? 4 : 6.5;
 
         // soft glow under every dot first, so no glow ever covers a neighbouring dot
         if (!road)
@@ -1867,9 +1525,10 @@
             L.circleMarker([p.lat, p.lon], {
               radius: r + 7,
               stroke: false,
-              fillColor: "#ef4444",
+              fillColor: token("--red"),
               fillOpacity: 0.16,
               interactive: false,
+              pane: "sources",
               className: "src-halo",
             }).addTo(srcLayer);
           });
@@ -1877,26 +1536,32 @@
         s.points.forEach(function (p) {
           var base = {
             radius: r,
-            color: "#ffffff",
+            color: token("--white"),
             weight: road ? 1.5 : 2.5,
-            fillColor: "#ef4444",
+            fillColor: token("--red"),
             fillOpacity: road ? 0.88 : 1,
             className: road ? "src-dot" : "src-dot src-big",
+            pane: "sources",
+            bubblingMouseEvents: false, // clicking a dot must not deselect or drop a pin
           };
           var dot = L.circleMarker([p.lat, p.lon], base);
           dot.bindTooltip(
             "<b>" + esc(p.name || cap(p.category)) + "</b><span>" +
-              (p.name ? esc(cap(p.category)) + " · " : "") +
+              (p.name ? esc(cap(p.category)) + ", " : "") +
               (p.distance_m > 0 ? esc(p.distance_m) + " m from the site" : "inside the site") +
               "</span>",
             { className: "src-tip", direction: "top", offset: [0, -6], opacity: 1 },
           );
+          // (moving a dot to the front on hover made the browser miss "mouseout", leaving names stuck)
           dot.on("mouseover", function () {
+            srcLayer.eachLayer(function (other) {
+              if (other !== dot && other.closeTooltip) other.closeTooltip();
+            });
             dot.setStyle({ radius: r + 3, weight: base.weight + 1 });
-            dot.bringToFront();
           });
-          dot.on("mouseout", function () {
-            dot.setStyle({ radius: r, weight: base.weight });
+          dot.on("mouseout click", function (e) {
+            if (e.type === "mouseout") dot.setStyle({ radius: r, weight: base.weight });
+            if (e.type === "mouseout") dot.closeTooltip();
           });
           dot.addTo(srcLayer);
         });
@@ -1910,7 +1575,7 @@
           ? e.target.closest("tr[data-src]")
           : null;
       }
-      var mapEl = document.getElementById("map");
+      var mapEl = view; // the exposure rows live in the side panel
       mapEl.addEventListener("mouseover", function (e) {
         var row = rowOf(e);
         if (row)
@@ -1942,11 +1607,6 @@
           showSources(comp, kind);
         }
       });
-      map.on("popupclose", function () {
-        srcPinned = null;
-        clearSources();
-      });
-
       // changing the planting context re-runs every selection with the new settings
       function rerunAll() {
         drawn.eachLayer(function (l) {
@@ -1972,23 +1632,23 @@
         rerunAll();
       });
 
-      // clicks inside the popup (delegated, because the popup HTML is rebuilt)
-      document.getElementById("map").addEventListener("click", function (e) {
-        var link = e.target.closest(".plant-link");
+      // clicks inside the panel (delegated, because its HTML is rebuilt)
+      view.addEventListener("click", function (e) {
+        var row = e.target.closest(".plist li");
+        var link = row && row.querySelector(".plant-link");
         if (link) {
           e.preventDefault();
           var rec =
             activeLayer &&
             activeLayer.data &&
             activeLayer.data.items[+link.getAttribute("data-k")];
-          if (rec) openPlant(rec);
+          if (rec) {
+            openPlant(rec);
+            markPlant(row);
+          }
           return;
         }
-        if (e.target.closest(".del-mark") && activeLayer) {
-          drawn.removeLayer(activeLayer);
-          activeLayer = null;
-          closeDrawer();
-        }
+        if (e.target.closest(".del-mark")) removeSelected();
       });
 
       // ================= 5. PLANT DETAIL DRAWER =================
@@ -1996,7 +1656,14 @@
       var dPhoto = document.getElementById("dPhoto");
       var dBody = document.getElementById("dBody");
 
+      function markPlant(row) {
+        view.querySelectorAll(".plist li.active").forEach(function (li) {
+          li.classList.remove("active");
+        });
+        if (row) row.classList.add("active");
+      }
       function closeDrawer() {
+        markPlant(null);
         drawer.classList.remove("open");
       }
       document
@@ -2027,26 +1694,24 @@
           .map(function (k) {
             return esc(label(k)) + " ×" + num(p.factors[k], 2);
           })
-          .join(" · ");
+          .join(", ");
 
         dBody.innerHTML =
-          (hasPhoto
-            ? ""
-            : '<div class="nophoto">No image available for this species yet.</div>') +
-          "<h3>" +
+          '<div class="hero"><h3>' +
           esc(p.common_name || p.scientific_name) +
           "</h3>" +
           '<div class="sci">' +
           esc(p.scientific_name) +
           "</div>" +
           '<div class="meta">' +
-          (p.nepali_name ? esc(p.nepali_name) + " · " : "") +
+          (p.nepali_name ? esc(p.nepali_name) + ", " : "") +
           esc(p.growth_form) +
-          " · layer: " +
+          ", layer: " +
           esc(p.layer) +
-          " · tier " +
+          ", tier " +
           esc(p.tier) +
-          "</div>" +
+          "</div></div>" +
+          (hasPhoto ? "" : '<div class="nophoto">No image available for this species yet.</div>') +
           '<div class="grid">' +
           '<div class="box"><b>Engine score</b>' +
           num(p.score, 3) +
@@ -2077,7 +1742,7 @@
                 .join("") +
               "</ul></div>"
             : "") +
-          '<h5>Planting details</h5><div class="grid">' +
+          '<h5>Planting details</h5><div class="grid plain">' +
           '<div class="box"><b>Spacing</b>' +
           esc(spacing(pl.spacing_m)) +
           "</div>" +
@@ -2098,7 +1763,7 @@
             : "") +
           "</div>" +
           "</div>" +
-          '<div class="box" style="margin-top:8px"><b>Planting unit</b>' +
+          '<div class="box"><b>Planting unit</b>' +
           esc(pl.unit || "n/a") +
           "</div>" +
           (hasPhoto
@@ -2109,6 +1774,7 @@
       }
 
       // ================= 6. START =================
+      view.innerHTML = EMPTY_HTML;
       loadOptions();
     </script>
   </body>
