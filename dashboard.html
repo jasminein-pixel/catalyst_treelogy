@@ -719,6 +719,105 @@
         return String(id).replace(/_/g, " ");
       }
 
+      // ================= AIR QUALITY (Open-Meteo, free, no key) =================
+      // points = array of L.LatLng; returns the average PM over them
+      function getPM(points) {
+        var url =
+          "https://air-quality-api.open-meteo.com/v1/air-quality" +
+          "?latitude=" +
+          points
+            .map(function (p) {
+              return p.lat.toFixed(4);
+            })
+            .join(",") +
+          "&longitude=" +
+          points
+            .map(function (p) {
+              return p.lng.toFixed(4);
+            })
+            .join(",") +
+          "&current=pm2_5,pm10";
+        return fetch(url)
+          .then(function (r) {
+            if (!r.ok) throw new Error("air quality " + r.status);
+            return r.json();
+          })
+          .then(function (d) {
+            if (!Array.isArray(d)) d = [d];
+            var pm25 = 0,
+              pm10 = 0,
+              n = 0;
+            d.forEach(function (x) {
+              if (
+                x.current &&
+                x.current.pm2_5 != null &&
+                x.current.pm10 != null
+              ) {
+                pm25 += x.current.pm2_5;
+                pm10 += x.current.pm10;
+                n++;
+              }
+            });
+            if (!n) throw new Error("no data");
+            return { pm25: pm25 / n, pm10: pm10 / n };
+          });
+      }
+
+      function level(pm) {
+        if (pm <= 12) return { t: "Good", color: "#2e9e4f" };
+        if (pm <= 35.4) return { t: "Moderate", color: "#d4a20a" };
+        if (pm <= 55.4)
+          return { t: "Unhealthy (sensitive)", color: "#e67e22" };
+        if (pm <= 150.4) return { t: "Unhealthy", color: "#d63a2f" };
+        return { t: "Very unhealthy", color: "#8e2a8e" };
+      }
+
+      function airHtml(d) {
+        var h = "<h5>Air quality now</h5>";
+        var aq = d.aq;
+        if (!aq || aq.status === "loading")
+          return (
+            h + '<p><span class="spin"></span>Loading air quality…</p>'
+          );
+        if (aq.status === "error")
+          return (
+            h +
+            '<p class="err"><small>Could not load air-quality data.</small></p>'
+          );
+        var lv = level(aq.pm25);
+        return (
+          h +
+          "<table><tr><td>PM2.5</td><td>" +
+          aq.pm25.toFixed(1) +
+          " µg/m³ " +
+          '<span class="pill" style="background:' +
+          lv.color +
+          '">' +
+          lv.t +
+          "</span></td></tr>" +
+          "<tr><td>PM10</td><td>" +
+          aq.pm10.toFixed(1) +
+          " µg/m³</td></tr></table>" +
+          "<small>Open-Meteo model estimate (not a ground sensor), averaged over sample points in your selection.</small>"
+        );
+      }
+
+      function fetchAir(layer) {
+        var d = layer.data;
+        d.aq = { status: "loading" };
+        getPM(d.air)
+          .then(function (aq) {
+            d.aq = { status: "ok", pm25: aq.pm25, pm10: aq.pm10 };
+          })
+          .catch(function () {
+            d.aq = { status: "error" };
+          })
+          .then(function () {
+            if (layer.data === d && drawn.hasLayer(layer))
+              renderPopup(layer, false);
+          });
+      }
+
       // ================= 3. BACKEND CALLS =================
       // The page is served by server.py, so these are same-origin relative URLs.
       function apiMessage(body, status) {
@@ -1118,6 +1217,7 @@
           "</h4><table>" +
           d.rows +
           "</table>";
+        html += airHtml(d);
         if (!d.loaded) {
           html +=
             '<p><span class="spin"></span>' +
@@ -1151,6 +1251,7 @@
       function analyzeLayer(layer, open) {
         var d = layer.data,
           ticket = ++d.ticket;
+        if (!d.aq) fetchAir(layer); // air quality is fetched once per shape (not on context changes)
         d.loaded = false;
         d.error = null;
         d.results = null;
@@ -1235,14 +1336,16 @@
         return ring;
       }
 
-      // title, popup rows, points to check against the Ring Road outline, and the GeoJSON geometry to send
+      // title, popup rows, points to check against the Ring Road outline, the GeoJSON geometry to send,
+      // and the sample points used for the air-quality lookup
       function describe(layer) {
         var k = kindOf(layer),
           c,
           rows = "",
           title,
           check,
-          geometry;
+          geometry,
+          air;
 
         if (k === "marker") {
           c = layer.getLatLng();
@@ -1255,6 +1358,7 @@
             c.lng.toFixed(5) +
             "</td></tr>";
           check = [c];
+          air = [c];
           geometry = { type: "Point", coordinates: [c.lng, c.lat] };
         } else if (k === "circle") {
           c = layer.getLatLng();
@@ -1269,6 +1373,7 @@
             );
           }
           check = [c].concat(verts);
+          air = [c, verts[0], verts[6], verts[12], verts[18]];
           geometry = { type: "Polygon", coordinates: [ringCoords(verts)] };
           title = "Selected circle";
           rows =
@@ -1289,6 +1394,7 @@
           var ring = layer.getLatLngs()[0];
           c = layer.getBounds().getCenter();
           check = withMidpoints(ring, true);
+          air = [c].concat(ring.slice(0, 4));
           if (k === "rectangle") check.push(c);
           geometry = { type: "Polygon", coordinates: [ringCoords(ring)] };
           title = k === "rectangle" ? "Selected area" : "Selected polygon";
@@ -1307,6 +1413,7 @@
           rows: rows,
           check: check,
           geometry: geometry,
+          air: air,
           kind: k,
         };
       }
@@ -1331,6 +1438,8 @@
           title: d.title,
           rows: d.rows,
           geometry: d.geometry,
+          air: d.air,
+          aq: null,
           loaded: false,
           error: null,
           results: null,
