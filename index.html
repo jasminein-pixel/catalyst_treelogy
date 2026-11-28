@@ -3,314 +3,320 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GreenPrint</title>
+  <title>GreenPrint KTM</title>
   <link rel="icon" type="image/png" href="logo1.png">
-  
   <meta name="description" content="GREENPRINT KTM recommends tree, shrub and groundcover species for any point or area in the Kathmandu Valley, using road, industry and soil data, and explains every score.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Public+Sans:wght@400;500;600&display=swap">
   <style>
-    /* small additions for the Problem block, logo and notes (existing design untouched) */
-    .logo-img { width: 42px; height: 42px; border-radius: 12px; object-fit: contain; display: block; flex-shrink: 0; }
-    .gp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
-    .gp-card { background: #f2f7f3; border: 1px solid #dbe8de; border-radius: 14px; padding: 20px 20px 22px; color: #1d2b22; }
-    .gp-card .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1f7a3d; margin-bottom: 8px; }
-    .gp-card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; }
-    .gp-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #3d4f43; }
-    .gp-quote { margin: 32px 0 0; padding: 18px 22px; border-left: 4px solid #1f7a3d; background: #eef6f0; border-radius: 0 12px 12px 0; font-size: 18px; font-weight: 600; line-height: 1.5; color: #1d2b22; }
-    .gp-list { margin: 14px 0 0; padding-left: 20px; line-height: 1.7; }
-    .gp-note { margin-top: 14px; font-size: 13px; line-height: 1.5; opacity: .75; }
-  
-  /* ===== HERO (new) ===== */
-/* ===== HERO v2 ===== */
-#home.hero { position:relative; overflow:hidden; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-start; padding:0;
-  background:#06150d; text-align:center; }
-.hx-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.28; filter:saturate(1.2); }
-#home.hero::after { content:""; position:absolute; inset:0; pointer-events:none;
-  background:
-    radial-gradient(800px 400px at 50% 35%, rgba(74,222,128,.22), transparent 65%),
-    linear-gradient(to bottom, rgba(6,21,13,.55) 0%, rgba(6,21,13,.85) 70%, #06150d 100%); }
-.hx-inner { position:relative; z-index:2; max-width:900px; margin:0 auto; padding:110px 24px 0; }
-.hx-pill { display:inline-block; padding:7px 16px; border-radius:999px; font-size:13px; font-weight:600; letter-spacing:.06em;
-  color:#86efac; background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.35); }
-.hx-title { margin:22px 0 18px; font-size:clamp(40px,7.5vw,84px); line-height:1.02; font-weight:800; letter-spacing:-.03em; color:#fff; }
-.hx-title em { font-style:normal; background:linear-gradient(90deg,#4ade80,#d9f99d); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.hx-sub { margin:0 auto 32px; max-width:560px; font-size:19px; line-height:1.55; color:#c5d8cb; }
-.hx-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+/* hallmark v2.0.0 | genre: atmospheric-editorial | theme: custom, original GreenPrint greens kept (theme.mjs and references/ unavailable, hand-derived) | deal: manual | shape: video-backdrop hero with inputs strip, then ruled ledgers | signature: the Kathmandu vegetation timelapse behind the hero */
+/* critique: the dark video hero and the roads, industry, soil strip are the original idea, kept; the risk is a text-only middle, broken up by the 30 m figure, a dark steps band and the sources table. */
+/* waive: 13 (hero text) for the four-label inputs strip, the original idea the user asked to keep; four short labels, no extra sentences. */
 
-/* flow strip: inputs -> output */
-.hx-flow { position:relative; z-index:2; width:100%; max-width:980px; margin:56px auto 0; padding:0 24px 56px;
-  display:grid; grid-template-columns:repeat(3,1fr) auto 1.2fr; gap:12px; align-items:stretch; }
-.hx-chip { padding:16px 14px; border-radius:16px; text-align:left; color:#e8f5ec;
-  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
-.hx-chip i { font-style:normal; font-size:22px; }
-.hx-chip b { display:block; margin-top:6px; font-size:15px; }
-.hx-chip span { font-size:12px; color:#9fb8a8; }
-.hx-arrow { align-self:center; font-size:26px; color:#4ade80; }
-.hx-chip.out { background:linear-gradient(135deg,rgba(34,197,94,.35),rgba(190,242,100,.2)); border-color:rgba(74,222,128,.55); }
-.hx-chip.out b { font-size:17px; }
+:root {
+  --g10: #06150d;
+  --g9: #0b2e1e;
+  --g8: #14532d;
+  --g6: #16a34a;
+  --g5: #22c55e;
+  --g4: #4ade80;
+  --g1: #dcfce7;
+  --white: #ffffff;
+  --bg: #f6faf7;
+  --ink: #10231a;
+  --mut: #5b6b62;
+  --line: #e3ece6;
+  --mint: #cfe7d8;
+  --mint-2: #a7c4b2;
+  --line-dark: #2c5a42;
 
-.hx-stats { position:relative; z-index:2; display:flex; justify-content:center; gap:46px; flex-wrap:wrap; padding:0 24px 40px; color:#9fb8a8; font-size:13px; }
-.hx-stats b { display:block; font-size:30px; font-weight:800; color:#fff; line-height:1.1; }
+  /* semantic, light by default */
+  --surface: var(--white);
+  --fg: var(--ink);
+  --fg-2: var(--mut);
+  --rule: var(--line);
+  --accent: var(--g8);
 
-@media (max-width:820px){
-  .hx-flow { grid-template-columns:1fr 1fr; }
-  .hx-arrow { display:none; }
-  .hx-chip.out { grid-column:1 / -1; }
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --max: 1180px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --gap: clamp(24px, 4vw, 64px);
+  --space-section: clamp(72px, 10vw, 136px);
+  --radius: 8px;
+}
+.alt { --surface: var(--bg); }
+.dark { --surface: var(--g9); --fg: var(--white); --fg-2: var(--mint-2); --rule: var(--line-dark); --accent: var(--g4); }
+.hero.dark { --surface: var(--g10); --fg-2: var(--mint); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { overflow-x: clip; margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.6 var(--font-body); }
+[hidden] { display: none !important; }
+img, video { max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -9999px; top: 8px; padding: 10px 16px; background: var(--g10); color: var(--white); border-radius: var(--radius); z-index: 10; }
+.skip:focus { left: var(--gutter); }
+
+.section { background: var(--surface); color: var(--fg); padding-block: var(--space-section); }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; color: var(--fg); margin: 0; overflow-wrap: break-word; min-width: 0; }
+h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.1; letter-spacing: -.01em; margin-bottom: 20px; }
+h3 { font-size: 1.5rem; line-height: 1.25; }
+.sub { color: var(--fg-2); max-width: 38ch; margin: 0; }
+
+/* controls */
+.btn { display: inline-block; min-height: 44px; padding: .75rem 1.5rem; background: var(--g5); color: var(--g10); border: 0; border-radius: var(--radius); font: 600 1rem/1.4 var(--font-body); text-decoration: none; cursor: pointer; transition: transform .15s ease; }
+.btn:hover { background: var(--g4); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.sm { min-height: 40px; padding: .5rem 1.1rem; font-size: .9375rem; }
+.textlink { font-weight: 500; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+
+/* hero */
+.hero { position: relative; overflow: clip; background: var(--surface); color: var(--fg); text-align: center; }
+.hx-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 55%, var(--g10)); }
+.hero > .wrap { position: relative; z-index: 2; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; text-align: left; }
+.brand { display: flex; align-items: center; gap: 12px; font: 400 1.375rem/1 var(--font-display); text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: var(--radius); object-fit: contain; display: block; }
+.nav ul { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav a:not(.btn) { font-size: .9375rem; text-decoration: none; }
+.nav a:not(.btn):hover { color: var(--g4); text-decoration: underline; }
+
+.hx-body { padding-block: clamp(40px, 8vh, 96px) 40px; }
+.hero h1 { font-size: clamp(2.5rem, 6.2vw, 5.25rem); line-height: 1.04; letter-spacing: -.015em; margin: 0 auto 24px; }
+.hero h1 span { display: block; }
+.lede { font-size: 1.1875rem; max-width: 40ch; color: var(--fg-2); margin: 0 auto 32px; }
+.actions { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+.hx-flow { list-style: none; margin: clamp(40px, 7vh, 72px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); text-align: left; max-width: 900px; }
+.hx-flow li { border-top: 1px solid var(--rule); padding-top: 14px; }
+.hx-flow li:last-child { border-top-color: var(--g4); }
+.hx-flow b { display: block; font: 400 1.375rem/1.25 var(--font-display); color: var(--fg); }
+.hx-flow span { font-size: .9375rem; color: var(--fg-2); }
+.hx-note { display: flex; justify-content: center; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-block: 24px 28px; font-size: .9375rem; color: var(--fg-2); }
+
+/* sections */
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); align-items: start; }
+.sticky { position: sticky; top: 32px; }
+
+.ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.ledger li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); padding-block: 28px; border-bottom: 1px solid var(--rule); }
+.ledger p { margin: 0; color: var(--fg-2); }
+.pull { margin: clamp(48px, 7vw, 96px) 0 0; max-width: 22ch; font: 400 clamp(1.75rem, 3.4vw, 3rem)/1.15 var(--font-display); letter-spacing: -.005em; }
+
+.fig { margin: 40px 0 12px; font: 400 clamp(5rem, 12vw, 9.5rem)/.9 var(--font-display); letter-spacing: -.03em; color: var(--accent); }
+.fig-cap { max-width: 28ch; color: var(--fg-2); margin: 0; }
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 20px; padding-block: 24px; border-bottom: 1px solid var(--rule); }
+.steps li::before { counter-increment: s; content: counter(s); font: 400 2rem/1 var(--font-display); color: var(--accent); }
+.steps h3 { margin-bottom: 6px; }
+.steps p { margin: 0; color: var(--fg-2); max-width: 52ch; }
+
+.table-wrap { overflow-x: auto; margin-top: 40px; }
+table { width: 100%; border-collapse: collapse; min-width: 480px; }
+th, td { text-align: left; vertical-align: top; padding: 22px 24px 22px 0; border-bottom: 1px solid var(--rule); }
+thead th { font-weight: 500; font-size: .9375rem; color: var(--fg-2); border-bottom-color: var(--fg); padding-block: 12px; }
+tbody th { width: 30%; font: 400 1.5rem/1.25 var(--font-display); }
+td { color: var(--fg-2); }
+.count { display: block; margin-top: 6px; color: var(--accent); font-weight: 500; }
+
+.statements { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.statements li { padding-block: 28px; border-bottom: 1px solid var(--rule); font: 400 clamp(1.5rem, 2.8vw, 2.25rem)/1.2 var(--font-display); max-width: 30ch; }
+
+.close { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); align-items: end; }
+.close h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 1.05; margin: 0; }
+.close p { margin: 0 0 28px; color: var(--fg-2); }
+
+.footer { padding-block: 64px 40px; }
+.footer .mark { font: 400 clamp(2.5rem, 7vw, 5.5rem)/1 var(--font-display); color: var(--fg); margin: 0 0 32px; }
+.footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 0; padding: 0; }
+.footer .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: .9375rem; color: var(--fg-2); }
+.footer .fine p { margin: 0; }
+
+@media (max-width: 860px) {
+  .split, .close, .ledger li { grid-template-columns: minmax(0, 1fr); }
+  .ledger li { gap: 8px; }
+  .nav li:not(:last-child) { display: none; }
+  .hx-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .sticky { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+  .btn:hover { transform: none; }
 }
   </style>
 </head>
 <body>
-  <nav class="topbar" id="topbar">
-    <a class="brand" href="index.html"><img src="logo.png" alt="GREENPRINT KTM" class="logo-img"><span>GreenPrint</span></a>
-    <div class="links">
-      <a href="#problem">The problem</a>
-      <a href="#vegetation">Why it matters</a>
-      <a href="#project-type">Our solution</a>
-      <a href="#how">How it works</a>
-      <a href="#about">Who it's for</a>
-      <a href="dashboard.html" class="cta">Open dashboard</a>
-    </div>
-  </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero" id="home">
-  <video class="hx-video" src="ktm.mp4" autoplay muted loop playsinline preload="metadata"></video>
-
-  <div class="hx-inner">
-    
-    <h1 class="hx-title" data-aos="fade-up" data-aos-delay="100">Kathmandu is choking.<br>Plant where it <em>matters</em>.</h1>
-    <p class="hx-sub" data-aos="fade-up" data-aos-delay="200">Pick a spot. We read the road, industry and soil, then tell you which species to plant, and why.</p>
-    <div class="hx-btns" data-aos="fade-up" data-aos-delay="300">
-      <a href="dashboard.html" class="btn primary">Try the dashboard</a>
-      <a href="#problem" class="btn ghost">See the problem</a>
-    </div>
-  </div>
-
-  <div class="hx-flow" data-aos="fade-up" data-aos-delay="400">
-    <div class="hx-chip"><i>🛣️</i><b>Roads</b><span>traffic exposure</span></div>
-    <div class="hx-chip"><i>🏭</i><b>Industry</b><span>chimneys, factories</span></div>
-    <div class="hx-chip"><i>🪨</i><b>Soil</b><span>what the ground supports</span></div>
-    <div class="hx-arrow">→</div>
-    <div class="hx-chip out"><i>🌳</i><b>Right species</b><span>ranked, with reasons</span></div>
-  </div>
-</header>
-
-  </div>
-</header>
-  <!-- The problem -->
-  <section class="section" id="problem">
+  <header class="hero dark" id="home">
+    <video class="hx-video" id="ktmVideo" src="ktm.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Timelapse of vegetation cover in Kathmandu over the years"></video>
     <div class="wrap">
-      <span class="eyebrow dark">The problem</span>
-      <h2>Greening Kathmandu needs more than "plant more trees"</h2>
-      <p class="sub">Dust, traffic and industry affect the air in the Kathmandu Valley, and its green cover keeps shrinking. Greening can help, but choosing which species to plant where is often done without data.</p>
-
-      <div class="gp-grid">
-        <article class="gp-card" data-aos="fade-up">
-          <span class="tag">Problem 1</span>
-          <h3>Every site is different</h3>
-          <p>Traffic, nearby industry and soil change from one street to the next. One species list cannot fit them all.</p>
-        </article>
-        <article class="gp-card" data-aos="fade-up" data-aos-delay="100">
-          <span class="tag">Problem 2</span>
-          <h3>Choices lack evidence</h3>
-          <p>Species are often picked by habit or availability, not by how well they suit the site and its conditions.</p>
-        </article>
-        <article class="gp-card" data-aos="fade-up" data-aos-delay="200">
-          <span class="tag">Problem 3</span>
-          <h3>The wrong species wastes the effort</h3>
-          <p>A giant tree beside a narrow road, an invasive one, or one that cannot take the site's conditions fails or causes harm.</p>
-        </article>
-      </div>
-
-      <p class="gp-quote" data-aos="fade-up">Without data, planting is hope. With data, it becomes a plan.</p>
-    </div>
-  </section>
-
-  <!-- Vegetation timelapse -->
-  <section class="section timelapse" id="vegetation">
-    <div class="wrap">
-      <span class="eyebrow dark">Kathmandu over time</span>
-      <h2>Our green cover is shrinking while the city grows</h2>
-      <p class="sub">Vegetation cover in Kathmandu over the years. Darker green means more vegetation.</p>
-      <div class="video-box" data-aos="zoom-in">
-        <video id="ndviVideo" src="ktm.mp4" muted loop playsinline preload="metadata"></video>
-      </div>
-      <p class="caption">Vegetation timelapse of Kathmandu</p>
-    </div>
-  </section>
-
-  <!-- Solution -->
-  <section class="section how-dark" id="project-type">
-    <div class="wrap">
-      <span class="eyebrow">Our solution</span>
-      <h2>A recommendation engine that suggests the right species for each site</h2>
-      <p class="sub">GREENPRINT KTM is not just a map. It is a rule-based engine that reads the conditions of a site, removes species that do not suit it, scores the rest, and shows why. Drag or use the arrows.</p>
-
-      <div class="carousel" id="carousel2">
-        <div class="ring" id="ring2">
-          <article class="ccard"><i>🗺️</i><h3>Read the site</h3><p>It measures road and industrial exposure around your selection and checks the soil underneath it.</p></article>
-          <article class="ccard"><i>📊</i><h3>Filter and score</h3><p>Unsafe or unsuitable species are removed. The rest are scored from 0 to 1.</p></article>
-          <article class="ccard"><i>🌳</i><h3>Explain every result</h3><p>Each species comes with its reasons, safety flags, soil fit and a photo when one is available.</p></article>
-        </div>
-      </div>
-      <div class="car-nav">
-        <button id="prev2" aria-label="Previous">←</button>
-        <button id="next2" aria-label="Next">→</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works: 3D circular carousel -->
-  <section class="section how-dark" id="how">
-    <div class="wrap">
-      <span class="eyebrow">How it works</span>
-      <h2>From a spot on the map to a species list in four steps</h2>
-      <p class="sub">Open the dashboard, mark a point or draw an area, and get the answer. Drag, click a card, or use the arrows.</p>
-
-      <div class="carousel" id="carousel">
-        <div class="ring" id="ring">
-          <article class="ccard"><i>1</i><h3>Select</h3><p>Click a point or draw an area on the map. A single point is analysed as a 30 m × 30 m square.</p></article>
-          <article class="ccard"><i>2</i><h3>Analyse</h3><p>The engine measures road and industrial exposure near the site and intersects it with the soil map.</p></article>
-          <article class="ccard"><i>3</i><h3>Filter and score</h3><p>Species that fail safety or suitability rules are removed. The rest are scored from 0 to 1, including how well they fit the soil.</p></article>
-          <article class="ccard"><i>4</i><h3>Recommend</h3><p>You get ranked species with a photo, reasons, safety flags and a soil explanation for each.</p></article>
-        </div>
-      </div>
-      <div class="car-nav">
-        <button id="prevBtn" aria-label="Previous">←</button>
-        <button id="nextBtn" aria-label="Next">→</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="wrap two">
-      <div data-aos="fade-up">
-        <span class="eyebrow dark">Who it's for</span>
-        <h2>Built for the people who decide what Kathmandu plants</h2>
-        <p>Municipal authorities and planners get ranked, explained species recommendations for any site. Communities and schools get a practical guide to what suits their own street or plot.</p>
-        <ul class="gp-list">
-          <li>Recommendations come with reasons, safety flags and a soil explanation.</li>
-          <li>Anything the data does not state is shown as unknown, never assumed.</li>
-          <li>A photo is shown only when it matches the exact species.</li>
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="index.html"><img src="logo.png" alt=""><span>GreenPrint</span></a>
+        <ul>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#sources">What it reads</a></li>
+          <li><a class="btn sm" href="dashboard.html">Open the dashboard</a></li>
         </ul>
-        <p class="gp-note">The species database is a draft. Confidence levels are carried into the score and shown with each result.</p>
+      </nav>
+
+      <div class="hx-body">
+        <h1><span>Kathmandu is choking.</span> <span>Plant where it matters.</span></h1>
+        <p class="lede">Pick a spot. We read road, industry and soil, then name species.</p>
+        <div class="actions">
+          <a class="btn" href="dashboard.html">Open the dashboard</a>
+          <a class="textlink" href="#problem">See the problem</a>
+        </div>
+
+        <ul class="hx-flow" aria-label="What goes in and what comes out">
+          <li><b>Roads</b><span>traffic exposure</span></li>
+          <li><b>Industry</b><span>chimneys, factories</span></li>
+          <li><b>Soil</b><span>what the ground supports</span></li>
+          <li><b>Right species</b><span>ranked, with reasons</span></li>
+        </ul>
       </div>
-      <ul class="sources" data-aos="fade-up" data-aos-delay="150">
-        <li><b>Species</b> Curated species database</li>
-        <li><b>Roads</b> Road points with road tier</li>
-        <li><b>Industry</b> Chimneys, factories, fuel stations</li>
-        <li><b>Soil</b> Ring Road soil polygons</li>
-      </ul>
+
+      <div class="hx-note">
+        <span>Behind: vegetation cover in Kathmandu over the years. Darker green is more vegetation.</span>
+        <button class="linkbtn" id="videoToggle" type="button" hidden>Pause video</button>
+      </div>
     </div>
-  </section>
+  </header>
 
-  <footer>GREENPRINT KTM · Hackathon 2026 · Map data &copy; OpenStreetMap contributors</footer>
+  <main id="main">
+    <section class="section alt" id="problem">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2>Greening needs more than &ldquo;plant more trees&rdquo;</h2>
+            <p class="sub">Dust, traffic and industry foul the valley&rsquo;s air while its green cover shrinks. Which species goes where is too often decided without data.</p>
+          </div>
+          <ul class="ledger">
+            <li>
+              <h3>Every site is different</h3>
+              <p>Traffic, industry and soil change street to street. One species list cannot fit them all.</p>
+            </li>
+            <li>
+              <h3>Choices lack evidence</h3>
+              <p>Species are picked by habit or availability, not by how well they suit the site.</p>
+            </li>
+            <li>
+              <h3>The wrong tree wastes the effort</h3>
+              <p>A giant beside a narrow road, an invasive, or one that cannot take the conditions fails or does harm.</p>
+            </li>
+          </ul>
+        </div>
+        <p class="pull">Without data, planting is hope. With data, it becomes a plan.</p>
+      </div>
+    </section>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <section class="section dark" id="how">
+      <div class="wrap split">
+        <div class="sticky">
+          <h2>From a spot on the map to a ranked species list</h2>
+          <p class="fig" aria-hidden="true">30 m</p>
+          <p class="fig-cap">A single point is analysed as a 30 m &times; 30 m square. Draw an area for more.</p>
+        </div>
+        <ol class="steps">
+          <li><div><h3>Select</h3><p>Click a point or draw an area on the map.</p></div></li>
+          <li><div><h3>Analyse</h3><p>The engine measures road and industrial exposure nearby and intersects it with the soil map.</p></div></li>
+          <li><div><h3>Filter and score</h3><p>Species that fail safety or suitability rules are removed. The rest are scored from 0 to 1.</p></div></li>
+          <li><div><h3>Recommend</h3><p>Ranked species arrive with a photo, reasons, safety flags and a soil explanation.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt" id="sources">
+      <div class="wrap">
+        <h2>Four layers, read for every site</h2>
+        <p class="sub">The engine is rule-based, so every score can be traced to what it read.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Layer</th><th scope="col">What it holds</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Species</th><td>A curated database. It is a draft, and each confidence level carries into the score.<span class="count" id="speciesCount" hidden></span></td></tr>
+              <tr><th scope="row">Roads</th><td>Road points, each with a road tier.</td></tr>
+              <tr><th scope="row">Industry</th><td>Chimneys, factories and fuel stations.</td></tr>
+              <tr><th scope="row">Soil</th><td>Valley soil polygons, intersected with your selection.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="promise">
+      <div class="wrap">
+        <h2>Every result shows its working</h2>
+        <ul class="statements">
+          <li>Reasons, safety flags and a soil explanation come with every recommendation.</li>
+          <li>Anything the data does not state is shown as unknown, never assumed.</li>
+          <li>A photo appears only when it matches the exact species.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="about" style="--surface: var(--g1)">
+      <div class="wrap close">
+        <h2>Built for the people who decide what Kathmandu plants</h2>
+        <div>
+          <p>Planners and municipal authorities get ranked, explained recommendations for any site. Communities and schools get a practical guide to their own street or plot.</p>
+          <a class="btn" href="dashboard.html">Open the dashboard</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section dark">
+    <div class="wrap">
+      <p class="mark">GreenPrint KTM</p>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#sources">What it reads</a></li>
+      </ul>
+      <div class="fine">
+        <p>Hackathon 2026</p>
+        <p>Map data &copy; OpenStreetMap contributors</p>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    AOS.init({ duration: 800, once: true, offset: 80 });
+    // Hero video: pausable, and still for people who prefer reduced motion.
+    (function () {
+      var v = document.getElementById('ktmVideo'), b = document.getElementById('videoToggle');
+      if (!v || !b) return;
+      b.hidden = false;
+      var sync = function () { b.textContent = v.paused ? 'Play video' : 'Pause video'; };
+      v.addEventListener('play', sync); v.addEventListener('pause', sync);
+      b.addEventListener('click', function () { if (v.paused) { v.play().catch(function () {}); } else { v.pause(); } });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause();
+      sync();
+    })();
 
-    // video: play when it scrolls into view
-    const v = document.getElementById('ndviVideo');
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    }, { threshold: 0.3 }).observe(v);
-
-    // hero stats count-up
-    function countUp(el, target, suffix) {
-      let t0 = null;
-      const run = ts => {
-        t0 ??= ts;
-        const p = Math.min((ts - t0) / 1500, 1);
-        el.textContent = Math.round(target * p) + suffix;
-        if (p < 1) requestAnimationFrame(run);
-      };
-      requestAnimationFrame(run);
-    }
-    document.querySelectorAll('.hero-stats b').forEach(el => {
-      const target = parseFloat(el.textContent);
-      if (isNaN(target)) return;
-      countUp(el, target, el.textContent.replace(/[0-9.]/g, ''));
-    });
-
-    // real species numbers from the backend (works when the page is opened through server.py)
+    // Real species numbers from the backend (shown only when served by server.py).
     fetch('/api/options')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(o => {
-        countUp(document.getElementById('statSpecies'), o.species_count, '');
-        countUp(document.getElementById('statImages'), o.species_with_image, '');
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (o) {
+        var el = document.getElementById('speciesCount');
+        if (!el || typeof o.species_count !== 'number') return;
+        var t = 'Currently ' + o.species_count + ' species';
+        if (typeof o.species_with_image === 'number') t += ', ' + o.species_with_image + ' with a photo';
+        el.textContent = t + '.'; el.hidden = false;
       })
-      .catch(() => {});
-
-    // navbar scroll
-    const nav = document.getElementById('topbar');
-    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
-
-    // ---------- 3D circular carousel (reusable) ----------
-function initCarousel(stageId, ringId, prevId, nextId) {
-  const stage = document.getElementById(stageId);
-  const ring = document.getElementById(ringId);
-  const cards = [...ring.children];
-  const n = cards.length, step = 360 / n;
-  let rot = 0, R = 260, dragging = false, startX = 0, startRot = 0, moved = 0, auto = true;
-
-  function layout() {
-    const w = cards[0].offsetWidth;
-    R = w / 2 / Math.tan(Math.PI / n) + 90;
-    cards.forEach((c, i) => c.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`);
-    render();
-  }
-  function render() {
-    ring.style.transform = `translateZ(${-R}px) rotateY(${rot}deg)`;
-    cards.forEach((c, i) => {
-      let d = ((i * step + rot) % 360 + 540) % 360 - 180;
-      const a = Math.abs(d) / 180;
-      c.style.opacity = (1 - a * 0.85).toFixed(2);
-      c.classList.toggle('front', Math.abs(d) < step / 2);
-    });
-  }
-  function snap(to) {
-    rot = to !== undefined ? to : Math.round(rot / step) * step;
-    ring.style.transition = 'transform .7s cubic-bezier(.2,.8,.2,1)';
-    render();
-  }
-  const go = dir => { auto = false; snap(Math.round(rot / step) * step - dir * step); };
-
-  stage.addEventListener('pointerdown', e => {
-    dragging = true; moved = 0; startX = e.clientX; startRot = rot; auto = false;
-    ring.style.transition = 'none'; stage.setPointerCapture(e.pointerId);
-  });
-  stage.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
-    rot = startRot + dx * 0.35; render();
-  });
-  const end = e => {
-    if (!dragging) return; dragging = false;
-    if (moved < 6) {
-      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.ccard');
-      if (el && ring.contains(el)) { const i = cards.indexOf(el); snap(-i * step + Math.round((rot + i * step) / 360) * 360); return; }
-    }
-    snap();
-  };
-  stage.addEventListener('pointerup', end);
-  stage.addEventListener('pointercancel', end);
-
-  document.getElementById(prevId).onclick = () => go(-1);
-  document.getElementById(nextId).onclick = () => go(1);
-
-  setInterval(() => { if (auto && !document.hidden) { rot -= step; snap(rot); } }, 3500);
-
-  addEventListener('resize', layout);
-  layout();
-}
-
-initCarousel('carousel',  'ring',  'prevBtn', 'nextBtn');   // How it works
-initCarousel('carousel2', 'ring2', 'prev2',   'next2');     // What we built
+      .catch(function () {});
   </script>
 </body>
 </html>
