@@ -22,6 +22,45 @@
     .gp-quote { margin: 32px 0 0; padding: 18px 22px; border-left: 4px solid #1f7a3d; background: #eef6f0; border-radius: 0 12px 12px 0; font-size: 18px; font-weight: 600; line-height: 1.5; color: #1d2b22; }
     .gp-list { margin: 14px 0 0; padding-left: 20px; line-height: 1.7; }
     .gp-note { margin-top: 14px; font-size: 13px; line-height: 1.5; opacity: .75; }
+  
+  /* ===== HERO (new) ===== */
+/* ===== HERO v2 ===== */
+#home.hero { position:relative; overflow:hidden; min-height:100vh; display:flex; flex-direction:column; justify-content:flex-start; padding:0;
+  background:#06150d; text-align:center; }
+.hx-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.28; filter:saturate(1.2); }
+#home.hero::after { content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(800px 400px at 50% 35%, rgba(74,222,128,.22), transparent 65%),
+    linear-gradient(to bottom, rgba(6,21,13,.55) 0%, rgba(6,21,13,.85) 70%, #06150d 100%); }
+.hx-inner { position:relative; z-index:2; max-width:900px; margin:0 auto; padding:110px 24px 0; }
+.hx-pill { display:inline-block; padding:7px 16px; border-radius:999px; font-size:13px; font-weight:600; letter-spacing:.06em;
+  color:#86efac; background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.35); }
+.hx-title { margin:22px 0 18px; font-size:clamp(40px,7.5vw,84px); line-height:1.02; font-weight:800; letter-spacing:-.03em; color:#fff; }
+.hx-title em { font-style:normal; background:linear-gradient(90deg,#4ade80,#d9f99d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hx-sub { margin:0 auto 32px; max-width:560px; font-size:19px; line-height:1.55; color:#c5d8cb; }
+.hx-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+/* flow strip: inputs -> output */
+.hx-flow { position:relative; z-index:2; width:100%; max-width:980px; margin:56px auto 0; padding:0 24px 56px;
+  display:grid; grid-template-columns:repeat(3,1fr) auto 1.2fr; gap:12px; align-items:stretch; }
+.hx-chip { padding:16px 14px; border-radius:16px; text-align:left; color:#e8f5ec;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+.hx-chip i { font-style:normal; font-size:22px; }
+.hx-chip b { display:block; margin-top:6px; font-size:15px; }
+.hx-chip span { font-size:12px; color:#9fb8a8; }
+.hx-arrow { align-self:center; font-size:26px; color:#4ade80; }
+.hx-chip.out { background:linear-gradient(135deg,rgba(34,197,94,.35),rgba(190,242,100,.2)); border-color:rgba(74,222,128,.55); }
+.hx-chip.out b { font-size:17px; }
+
+.hx-stats { position:relative; z-index:2; display:flex; justify-content:center; gap:46px; flex-wrap:wrap; padding:0 24px 40px; color:#9fb8a8; font-size:13px; }
+.hx-stats b { display:block; font-size:30px; font-weight:800; color:#fff; line-height:1.1; }
+
+@media (max-width:820px){
+  .hx-flow { grid-template-columns:1fr 1fr; }
+  .hx-arrow { display:none; }
+  .hx-chip.out { grid-column:1 / -1; }
+}
   </style>
 </head>
 <body>
@@ -38,17 +77,29 @@
   </nav>
 
   <header class="hero" id="home">
-    <div class="hero-inner">
-      <span class="eyebrow" data-aos="fade-down">Data-driven urban greening for Kathmandu</span>
-      <h1 data-aos="fade-up" data-aos-delay="100">Kathmandu is choking.<br>Plant where it <em>matters</em>.</h1>
-      <p class="lead" data-aos="fade-up" data-aos-delay="200">Trees are planted every year, but not always the right species for the site. GREENPRINT KTM takes a point or an area you select on the map and recommends the tree, shrub and groundcover species that suit it, using road, industry and soil data, and explains every score.</p>
-      <div class="hero-btns" data-aos="fade-up" data-aos-delay="300">
-        <a href="dashboard.html" class="btn primary">Try the dashboard</a>
-        <a href="#problem" class="btn ghost">See the problem</a>
-      </div>
-    </div>
-  </header>
+  <video class="hx-video" src="ktm.mp4" autoplay muted loop playsinline preload="metadata"></video>
 
+  <div class="hx-inner">
+    <span class="hx-pill" data-aos="fade-down">GREENPRINT KTM · Kathmandu Valley</span>
+    <h1 class="hx-title" data-aos="fade-up" data-aos-delay="100">Kathmandu is choking.<br>Plant where it <em>matters</em>.</h1>
+    <p class="hx-sub" data-aos="fade-up" data-aos-delay="200">Pick a spot. We read the road, industry and soil, then tell you which species to plant, and why.</p>
+    <div class="hx-btns" data-aos="fade-up" data-aos-delay="300">
+      <a href="dashboard.html" class="btn primary">Try the dashboard</a>
+      <a href="#problem" class="btn ghost">See the problem</a>
+    </div>
+  </div>
+
+  <div class="hx-flow" data-aos="fade-up" data-aos-delay="400">
+    <div class="hx-chip"><i>🛣️</i><b>Roads</b><span>traffic exposure</span></div>
+    <div class="hx-chip"><i>🏭</i><b>Industry</b><span>chimneys, factories</span></div>
+    <div class="hx-chip"><i>🪨</i><b>Soil</b><span>what the ground supports</span></div>
+    <div class="hx-arrow">→</div>
+    <div class="hx-chip out"><i>🌳</i><b>Right species</b><span>ranked, with reasons</span></div>
+  </div>
+</header>
+
+  </div>
+</header>
   <!-- The problem -->
   <section class="section" id="problem">
     <div class="wrap">
