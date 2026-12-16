@@ -109,19 +109,22 @@ The server needs `engine/Paths.txt` and the data files in `data/`. It stops with
 
 ## Data files
 
+The engine reads its data files through `engine/Paths.txt`. On this branch, the engine uses `data/Valley Data/`, `data/SpeciesData.json` and `data/Plant Images/`.
+
 | File | Contents |
 |---|---|
-| `SpeciesData.json` | Species records (ids like `KTM-SP-001`) with scores, site suitability, risks, soil preference and labour data. Records with `KTM-EX-` ids are excluded species and are never loaded. |
-| `roads.json` | Road points with `road_name`, `road_tier`, `tier_level`, `latitude`, `longitude`. |
-| `industry.json` | Places with a `category` (chimney, factory, fuel station and so on) and coordinates. |
-| `ringroad_soil_polygons.geojson` | GeoJSON features whose properties include `soil_name` and `soil_class`, with Polygon or MultiPolygon geometry. |
-| `Plant Images/` | Image files named after the species. See [Plant images](#plant-images). |
+| `data/SpeciesData.json` | Species database with 59 species. Top-level keys: `metadata`, `sources`, `species`, `excluded_or_restricted_species` and `planting_templates`. A species record has an id like `KTM-SP-001`, scientific and common names, `scores_0to1`, `site_suitability` for the 13 site types, `water_sun_soil`, `risks_and_nuisances`, `planting_spec` and `labour_and_cost`. |
+| `data/Valley Data/valley.txt` | Valley boundary, as `[longitude, latitude]` points. |
+| `data/Valley Data/Valley_points.json` | 1498 industrial and pollution sources in `places`. Each has a `category` (10 categories, for example `brick kiln`, `chimney` and `fuel station`), `latitude` and `longitude`. |
+| `data/Valley Data/Valley_roads.json` | 10243 road points in `points`. Each has `road_name`, `road_tier` (`trunk`, `primary`, `secondary` or `tertiary`), `tier_level`, `latitude` and `longitude`. |
+| `data/Valley Data/Valley_receptors.json` | 3612 sensitive places in `places` (schools, hospitals, clinics, colleges, kindergartens and universities). Each has `category`, `latitude` and `longitude`. |
+| `data/Valley Data/valleysoil.json` | Soil map in `polygons` (4 entries). Each has `soil_name`, `soil_class` and a GeoJSON `geometry` (Polygon or MultiPolygon). |
+| `data/Ring Road Data/` | The same kind of data for the Ring Road: `ringRoad.txt`, `ringroad_roads.json`, `RingroadIndustryData.json` and `ringRoadsoil.json`. The engine does not read these files on this branch. |
+| `data/Plant Images/` | 55 photos for 55 of the 59 species. See [Plant images](#plant-images). |
 
-Check the species file at any time:
+`excluded_or_restricted_species` has 13 entries: 10 with `exclusion_type` `hard_exclude_invasive_or_legal` and 3 with `soft_exclude_performance_or_health`. These 13 species are not in the `species` list.
 
-```bash
-python engine/engine.py check --species data/SpeciesData.json
-```
+To check that the files load, start the server and open `http://localhost:8000/api/options`. It returns `species_count` (59) and `species_with_image` (55).
 
 ## How the engine works
 
@@ -201,101 +204,175 @@ With the default soil weight of `0.10`, a site entirely on a mismatching soil lo
 
 ## Plant images
 
-`engine/plant_images.py` indexes every image under `Data/Plant Images`, including subfolders.
+`server.py` matches images to species. The engine itself adds no image fields. The server adds `image_url` and `image_path` to each recommendation and to each item in `palette`.
+
+The server reads only the files directly inside `data/Plant Images/`. It does not look in subfolders.
 
 Supported extensions: `.jpg`, `.jpeg`, `.jfif`, `.png`, `.webp`, `.gif`, `.avif`, `.bmp`, `.svg`.
 
-A species gets an image only when the **full scientific name** (or its `KTM-SP-xxx` id) equals:
+A species gets an image only when the file name without its extension equals its **full scientific name** after normalisation. Normalisation does this:
 
-- the file name, or
-- the name of the folder containing the file
+- it uses lowercase letters
+- it removes accents
+- it replaces each run of characters other than letters and numbers with one space
+- it trims spaces from both ends
 
-Case, spaces, underscores, hyphens, accents and a trailing number are ignored, so all of these match *Ficus religiosa*:
+So all of these files match *Ficus religiosa*:
 
 ```
 Ficus religiosa.jpg
-ficus_religiosa_2.PNG
-Ficus religiosa/leaf.webp
+ficus_religiosa.png
+Ficus-religiosa.jpg
 ```
 
-A file named only `Ficus.jpg` matches nothing. The same genus is not enough. When no file matches, `image_path` is `null`.
+These files match nothing:
 
-To see which species have images and which files matched nothing:
+- `Ficus.jpg` (genus only)
+- `ficus_religiosa_2.png` (the trailing ` 2` stays after normalisation)
+- `Ficus religiosa/leaf.webp` (subfolders are not read)
+- `KTM-SP-001.jpg` (ids are not used)
 
-```bash
-python engine/engine.py images --species data/SpeciesData.json
-```
+When two files share the same normalised name, the first file in sorted order wins. When no file matches, `image_url` and `image_path` are `null`.
 
-The API serves the folder at `/plant-images`, so `image_path` values such as `/plant-images/Ficus%20religiosa.jpg` can be used straight in an `<img src>` (prefix them with the backend address).
+On this branch, the folder has 55 files and they match 55 of the 59 species. The four species with no image are *Magnolia kisopa*, *Hedera nepalensis*, *Dendrocalamus hamiltonii* and *Bambusa nutans*.
+
+The server serves the folder at `/plant-images/<file>`, so an `image_url` such as `/plant-images/Nerium_oleander.jpg` works directly in an `<img src>`.
+
+To see how many species have an image, open `http://localhost:8000/api/options` and read `species_count` and `species_with_image`.
 
 ## Command line
 
-Run from the `engine/` folder.
+On this branch, the engine has no command-line tool with options. You can run the demo scripts or call the engine from Python.
+
+From the `engine/` folder, these scripts each run a demo with a sample polygon:
 
 ```bash
-# Recommendations for one point
-python engine.py recommend --species ../data/SpeciesData.json \
-  --roads ../data/roads.json --industry ../data/industry.json \
-  --soil ../data/ringroad_soil_polygons.geojson \
-  --lat 27.7414 --lon 85.3383
-
-# Recommendations for selected areas and road lines (GeoJSON file)
-python engine.py recommend ... --geometry selection.geojson
-
-# A planting plan for many sites
-python engine.py plan ... --sites sites.json
-
-# Which species have images
-python engine.py images --species ../data/SpeciesData.json
+cd engine
+python recommend.py        # prints a ranked species list
+python exposureScore.py    # prints the exposure scores as JSON
+python checkBoundary.py    # checks three sample polygons against the valley boundary
 ```
 
-| Option | Meaning |
-|---|---|
-| `--min-score` | Minimum score to show (default 0.60) |
-| `--soil-weight` | Weight of soil in the score (default 0.10, 0 turns it off) |
-| `--top N` | Show at most N results (default: all above the threshold) |
-| `--site-type` | Force a site type instead of inferring it |
-| `--sheltered` | Allow frost-tender species |
-| `--wires` | Overhead wires present |
-| `--images` | Image folder (default: found automatically) |
+`python checkBoundary.py [path]` reads the boundary from the path you give. Without a path, it reads the boundary named in `engine/Paths.txt`.
 
-`recommend` prints one result per selected site.
+To call the engine from Python, run this from the `engine/` folder:
+
+```python
+from recommend import Recommender
+
+rec = Recommender(paths_file="Paths.txt")
+result = rec.recommend(
+    [[85.314, 27.704], [85.319, 27.704], [85.319, 27.708], [85.314, 27.708]],
+    site_type="roadside_strip",
+    goal="dust",
+    top_n=5,
+)
+for item in result["recommendations"]:
+    print(item["rank"], item["scientific_name"], item["score"])
+```
+
+The polygon is a list of `[longitude, latitude]` pairs. Results come from `Engine.score_polygon` in `engine/exposureScore.py`.
+
+`Recommender.recommend` takes these arguments:
+
+| Argument | Meaning |
+|---|---|
+| `polygon` | List of `[longitude, latitude]` pairs |
+| `site_type` | One of the 13 site types, for example `roadside_strip`, `median`, `park_open_space` or `school_ground`. `None` (default) skips the site-type factor. |
+| `goal` | `balanced` (default), `dust`, `shade`, `biodiversity` or `low_maintenance` |
+| `top_n` | Most recommendations to return (default `10`) |
+| `water_available` | `True`, `False` or `None`. `False` lowers the score of species that need more water. |
+| `overhead_wires` | `True` removes species that are not wire-compatible. |
+| `street_canyon` | `True` applies the street-canyon factor. |
+
+The function returns a dict. When the polygon is outside the valley, the dict has an `error` key and a `site` key. Otherwise it has `site`, `weights_used`, `recommendations`, `palette`, `template`, `excluded`, `inputs_used`, `inputs_missing` and `note`.
 
 ## Web API
 
 Run from the repository root:
 
 ```bash
-uvicorn backend.app:app --reload
+python server.py
 ```
 
-Interactive documentation is at `http://localhost:8000/docs`.
+The server listens on `http://localhost:8000`. You can also start it with `uvicorn server:app --port 8000`.
 
-### `POST /recommend`
+Interactive documentation is at `http://localhost:8000/api/docs`. The schema is at `http://localhost:8000/api/openapi.json`.
 
-The user chooses how many points to select. Send any number of points, and optionally road lines or areas as GeoJSON.
+| Method and path | Purpose |
+|---|---|
+| `GET /`, `GET /index.html` | Home page |
+| `GET /dashboard.html` | Map dashboard |
+| `GET /style.css`, `/logo.png`, `/logo1.png`, `/ktm.mp4` | Files used by the pages |
+| `GET /plant-images/<file>` | Plant image files from `data/Plant Images/` |
+| `GET /api/options` | Site types with descriptions, goals, `min_score_default` (`0.4`), `point_square_m` (`30`), `species_count` (`59`) and `species_with_image` (`55`) |
+| `POST /api/recommend` | Recommendations for one GeoJSON selection |
+| `GET /api/debug/sources?lon=&lat=&size_m=` | Helper for one square, not shown in the docs. `size_m` is 50 to 5000 (default `1500`). It lists the industrial, traffic and receptor points around the spot. |
+
+Only the frontend files in the server's list are served. Other files in the repo, including `engine/` and the rest of `data/`, are not served.
+
+### `POST /api/recommend`
+
+The request body has one required field, `geometry`, and these optional fields:
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `geometry` | GeoJSON object | none | A `Point`, `Polygon` or `MultiPolygon`, or a `Feature` that contains one. Coordinates are `[longitude, latitude]`. |
+| `site_type` | string | none | A site type id from `/api/options`. Without it, the site-type factor is skipped. |
+| `goal` | string | `balanced` | `balanced`, `dust`, `shade`, `biodiversity` or `low_maintenance` |
+| `water_available` | boolean | none | `false` lowers the score of species with a higher water need |
+| `overhead_wires` | boolean | none | `true` applies the overhead-wire rules |
+| `street_canyon` | boolean | none | `true` applies the street-canyon factor |
+| `top_n` | integer 1 to 500 | none (no cap) | Most recommendations per part |
+| `min_score` | number 0 to 1 | `0.4` | Recommendations below this score are removed |
+
+How the server reads the selection:
+
+- A `Point` is analysed as a 30 m × 30 m square around the point. `warnings` says so.
+- A `Polygon` uses its outer ring only. Holes are ignored, with a warning.
+- A `MultiPolygon` gives one result per part, for up to 50 parts. A ring can have up to 5000 vertices.
+- For each part, the server asks the engine for all species, then keeps the species with `score` at or above `min_score`, then limits the list to `top_n`. It also adds `image_url` and `image_path` to each recommendation and to each item in `palette`.
+
+Example request:
 
 ```json
 {
-  "points": [
-    {"latitude": 27.7414, "longitude": 85.3384},
-    {"latitude": 27.7500, "longitude": 85.3400}
-  ],
-  "geometries": [
-    {"type": "LineString", "coordinates": [[85.3385, 27.7414], [85.3405, 27.7414]]}
-  ],
-  "min_score": 0.6,
-  "soil_weight": 0.1
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[85.314, 27.704], [85.316, 27.704], [85.316, 27.706], [85.314, 27.706], [85.314, 27.704]]]
+  },
+  "site_type": "roadside_strip",
+  "goal": "dust",
+  "min_score": 0.5,
+  "top_n": 3
 }
 ```
 
-Optional fields: `site_type`, `top`, `sheltered`, `wires`.
+The answer is `{"results": [...]}` with one entry per part. An example entry for this request, with some fields shortened:
 
-The response is `{"results": [...]}` with one entry per selection, points first and then geometries. An empty or invalid selection returns HTTP 422.
+```json
+{
+  "component": 0,
+  "input_kind": "polygon",
+  "warnings": [],
+  "site": {
+    "boundary": {"status": "inside", "score": 1.0},
+    "scores": {"industrial": 0.744, "traffic": 1.0, "receptor": 0.302, "pollution_load": 0.872},
+    "soil": {"dominant": "clay loam", "shares": {"clay loam": 1.0}},
+    "area_m2": 43589,
+    "min_width_m": 197,
+    "site_type": "roadside_strip",
+    "goal": "dust"
+  },
+  "filter": {"min_score": 0.5, "top_n": 3, "eligible": 49, "at_or_above_min_score": 16, "returned": 3}
+}
+```
 
-### Static images
+Each recommendation has `id`, `scientific_name`, `common_name`, `nepali_name`, `growth_form`, `layer`, `tier`, `score`, `base_score`, `factors`, `reasons`, `cautions`, `planting`, `rank`, `image_url` and `image_path`. For the request above, the first recommendation is *Nerium oleander* with score `0.794` and `image_url` `/plant-images/Nerium_oleander.jpg`.
 
-`GET /plant-images/<file>` serves the `Plant Images` folder.
+Other keys in an entry: `weights_used`, `recommendations`, `palette`, `template`, `excluded`, `inputs_used`, `inputs_missing`, `note` and `sources`. `sources` holds the industrial, traffic and receptor points that the dashboard draws on the map. `analysed_ring` holds the ring that the server analysed.
+
+When a part is outside the valley, its entry has `error` and `site` instead of the recommendations. A missing `geometry`, an unsupported type such as `LineString`, an unknown `site_type` or `goal`, a bad coordinate, or a polygon with fewer than 3 distinct points returns HTTP 422.
 
 ## What a recommendation looks like
 
@@ -327,24 +404,60 @@ A site result also contains `eligible_count`, `returned_count`, `below_min_score
 
 ## Configuration
 
-Defaults live at the top of `engine/engine.py`:
+| Where | What it sets |
+|---|---|
+| `engine/Paths.txt` | Paths to the boundary, industrial, traffic, soil, receptor and species files, and the cache file |
+| `engine/recommend.py`, `CONFIG` | Score weights, goals, risk and soil weight for the recommender |
+| `engine/exposureScore.py`, `CONFIG` | Exposure ranges, sample sizes and soil rules |
+| `server.py` constants at the top | Server limits and the default minimum score |
+
+`engine/recommend.py`, `CONFIG`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `soil_weight` | `0.3` | Largest score loss from a soil mismatch (0.3 = 30%) |
+| `site_factor` | good 1.0, conditional 0.75, unrated 0.6, avoid 0.0 | Multiplier for the species' rating for the site type. `avoid` removes the species. |
+| `water_factor_when_dry` | low 1.0, moderate 0.8, high 0.5 | Multiplier when `water_available` is `false` |
+| `wire_factor` | yes 1.0, with_pruning 0.75, no 0.0 | Multiplier when `overhead_wires` is `true`. `no` removes the species. |
+| `canyon_factor` | yes 1.0, conditional 0.75, no 0.5 | Multiplier when `street_canyon` is `true` |
+| `receptor_risk_weight` | `0.6` | Size of the risk penalty from sensitive places |
+| `toxic_exclude_receptor` | `0.4` | Highly toxic species are removed when the receptor score is at or above this value |
+| `palette_min_ratio` | `0.75` | `palette` keeps species that score at least this share of the best score |
+| `palette_layers`, `palette_canopy_count` | `canopy`, `hedge`, `shrub`, `ground`, `climber`; 2 canopy species | Shape of the mixed planting list |
+| `goals` | `balanced`, `dust`, `shade`, `biodiversity`, `low_maintenance` | Score weight changes for each goal |
+| `pollution_boosts`, `pollution_relaxes` | dust, pollution tolerance, winter foliage; ecological value, low maintenance, water efficiency | Components that go up or down with pollution |
+
+`engine/exposureScore.py`, `CONFIG`:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `decay_power` | `2` | How fast a source's effect falls with distance |
+| `scale_percentile` | `95` | The valley value that maps to a score of 1.0 |
+| `reference_spacing_m` | `250` | Grid spacing for the valley-wide baseline |
+| `sample_step_m`, `max_samples` | `30`, `400` | Spacing and most sample points in a polygon |
+| `industrial` | cut-off 1000 m, `dedupe_m` 50 | Reach of industrial sources, and the distance at which a chimney near a kiln or factory is merged |
+| `traffic` | cut-off 200 m | Reach of road points |
+| `receptor` | cut-off 300 m | Reach of sensitive places |
+| `pollution_load_weights` | industrial 0.5, traffic 0.5 | How industrial and traffic scores mix into `pollution_load` |
+| `soil.max_samples` | `80` | Most soil lookups per polygon |
+| `soil.aliases`, `soil.similarity_overrides`, `soil.zero_similarity_distance` | — | How soil names map to the 12 USDA texture classes, and how similar two soils are |
+
+`server.py`:
 
 | Constant | Default | Meaning |
 |---|---|---|
-| `MIN_SCORE` | 0.60 | Minimum score to return |
-| `SOIL_WEIGHT` | 0.10 | Maximum score loss from soil mismatch |
-| `ROADSIDE_M` | 30 | Distance in metres that counts as roadside |
-| `CONDITIONAL_FACTOR` | 0.75 | Multiplier for conditional site ratings |
-| `CANYON_FACTOR` | 0.85 | Multiplier for conditional street-canyon fit |
+| `POINT_SQUARE_M` | `30.0` | Side of the square used for a `Point` |
+| `MIN_SCORE_DEFAULT` | `0.4` | Default `min_score` for `POST /api/recommend` |
+| `MAX_PARTS` | `50` | Most parts in a `MultiPolygon` |
+| `MAX_VERTICES` | `5000` | Most vertices in a ring |
+| `SOURCE_LIMIT` | `300` | Most source points returned per layer in `sources` |
 
-The API reads these environment variables:
+Data paths:
 
-| Variable | Purpose |
-|---|---|
-| `GP_DATA_DIR` | Data folder (default: `data` or `Data` in the repository) |
-| `GP_IMAGES_DIR` | Image folder (default: `Plant Images` inside the data folder) |
-| `GP_ROADS`, `GP_INDUSTRY`, `GP_SOIL` | Paths to the roads, industry and soil files |
-| `GP_CORS` | Allowed origins, comma separated (default: any) |
+- `engine/Paths.txt` is the path file. Relative paths in it are read from the folder that holds the file.
+- `server.py` always uses `engine/Paths.txt`. It reads no environment variables.
+- The engine reads one environment variable: `GREENPRINT_PATHS`. It names a paths file to use instead of the default.
+- `checkBoundary.load_paths` looks for lowercase `paths.txt` next to the script when no path file is given. The file in this repo is `Paths.txt`. The engine scripts work on macOS and Windows, where file names ignore case. On Linux, set `GREENPRINT_PATHS=engine/Paths.txt` or pass the paths file to `Recommender(paths_file=...)`.
 
 ## Tests
 
