@@ -52,23 +52,29 @@ This repository is a public copy. The original project is kept at `sunwaycatalys
 .
 ├── README.md
 ├── requirements.txt
-├── backend/
-│   └── app.py                    FastAPI app: static images + POST /recommend
-├── data/ (or Data/)
+├── server.py                     FastAPI app: web pages, plant images and the API
+├── index.html                    Home page
+├── dashboard.html                Map dashboard
+├── style.css                     Styles for both pages
+├── logo.png, logo1.png           Site logos
+├── ktm.mp4                       Video on the home page
+├── app.js                        Earlier demo script, not used by the pages
+├── GreenPrint KTM.pdf            Project presentation
+├── data/
 │   ├── SpeciesData.json          Species database
 │   ├── Plant Images/             One or more photos per species
-│   ├── roads.json                Road points (name, tier, coordinates)
-│   ├── industry.json             Industrial / pollution-source places
-│   └── ringroad_soil_polygons.geojson   Soil map polygons
+│   ├── Valley Data/              Valley boundary, roads, industry, receptors and soil
+│   ├── Ring Road Data/           Ring Road boundary, roads, industry and soil
+│   └── VegetationTimelapse.mp4   Video file, not used by the pages
 └── engine/
-    ├── engine.py                 Recommendation engine and command line
-    ├── soil_geometry.py          Geometry-based soil analysis
-    ├── plant_images.py           Species-to-image matching
-    ├── test_engine.py            Unit tests
-    └── test_7_coordinates.py     Seven-coordinate trial script
+    ├── recommend.py              Recommendation engine (Recommender class)
+    ├── exposureScore.py          Exposure scores for a polygon (Engine class)
+    ├── checkBoundary.py          Checks whether a polygon is inside the valley
+    ├── Paths.txt                 Paths to the data files
+    └── reference_cache.json      Valley-wide baseline cache (rebuilt when deleted)
 ```
 
-The data folder may be called `data` or `Data`. The code finds it either way.
+`engine/Paths.txt` maps each data file to its place in `data/`. Relative paths in that file are read from the `engine/` folder.
 
 ## Installation
 
@@ -80,9 +86,26 @@ pip install -r requirements.txt
 
 | Package | Used for |
 |---|---|
-| shapely, pyproj, numpy | Soil geometry: intersections and metre-accurate areas and lengths |
-| fastapi, uvicorn | The web API |
-| httpx, pytest | Testing the API and the engine |
+| fastapi, uvicorn | The web server in `server.py` |
+| pydantic | Request checks in `server.py` |
+
+`requirements.txt` also lists shapely, pyproj, numpy, requests, httpx and pytest. The code on this branch does not import them.
+
+Start the app from the repository root:
+
+```bash
+python server.py
+```
+
+The server listens on `http://localhost:8000`. Open these pages:
+
+| Address | Page |
+|---|---|
+| `http://localhost:8000/` | Home page |
+| `http://localhost:8000/dashboard.html` | Map dashboard |
+| `http://localhost:8000/api/docs` | API test page |
+
+The server needs `engine/Paths.txt` and the data files in `data/`. It stops with an error when `engine/Paths.txt` is missing.
 
 ## Data files
 
@@ -325,14 +348,24 @@ The API reads these environment variables:
 
 ## Tests
 
+Branch `main` has no test files, so `pytest` finds nothing to run. To check the engine, run the built-in demo scripts from the `engine/` folder:
+
 ```bash
 cd engine
-python -m pytest test_engine.py
+python recommend.py        # prints a recommendation for a sample polygon
+python exposureScore.py    # prints the exposure scores for a sample polygon
+python checkBoundary.py    # checks three sample polygons against the valley boundary
 ```
 
-The tests use synthetic species, so they check the engine's logic rather than the real data. They cover site inference, filtering, ranking, soil geometry (including holes, partial coverage and roads), weighted soil compatibility, the score threshold and image matching.
+To check the web server, start it with `python server.py` from the repository root, open `http://localhost:8000/api/docs`, and send a test request:
 
-`test_7_coordinates.py` is a manual trial script. It expects `SpeciesData.json` next to it, so it is not part of the test suite.
+```bash
+curl -X POST http://localhost:8000/api/recommend \
+  -H "Content-Type: application/json" \
+  -d '{"geometry": {"type": "Point", "coordinates": [85.314, 27.704]}}'
+```
+
+The answer is a JSON object with a `results` list. Each result has the site scores, the ranked species and the reasons for each score.
 
 ## Limitations and assumptions
 
