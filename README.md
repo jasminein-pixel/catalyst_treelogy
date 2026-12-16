@@ -6,6 +6,18 @@ GreenPrint KTM is built around a curated species database (`data/SpeciesData.jso
 
 ---
 
+## Team
+
+GreenPrint KTM was built by three people for a hackathon:
+
+- **Jasmine Shrestha** ([@jasminein-pixel](https://github.com/jasminein-pixel))
+- **Rahul Shrestha** ([@arkybruh7](https://github.com/arkybruh7))
+- **Kreetika Shrestha** ([@kriitikat](https://github.com/kriitikat))
+
+This repository is a public copy. The original project is kept at `sunwaycatalyst/catalyst_treelogy`.
+
+---
+
 ## Contents
 
 1. [What it does](#what-it-does)
